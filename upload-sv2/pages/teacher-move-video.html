@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản lý video động tác - SportCoach</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="teacher-move-video" data-role-required="teacher" data-title="Thư viện video động tác" data-subtitle="Quản lý video mẫu 7 môn thể thao THPT, mốc thời gian từng bước và trạng thái hiển thị">
+  <div class="app-layout">
+    <aside class="sidebar" id="appSidebar" aria-label="Thanh điều hướng chính"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="main-wrapper">
+      <header class="topbar" id="appTopbar"></header>
+
+      <main class="main-content">
+        <section class="page-header">
+          <div class="page-header-info">
+            <h1>Thư viện video động tác mẫu</h1>
+            <p>Thêm, chỉnh sửa thông tin video, mốc thời gian hướng dẫn từng bước và bật/tắt trạng thái Vô hiệu hóa.</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn btn-outline" id="moveSimulateErrorBtn">Mô phỏng lỗi tải</button>
+            <button type="button" class="btn btn-primary" id="openCreateMoveBtn">Thêm video động tác</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="filter-bar">
+            <div class="filter-item filter-search">
+              <label class="form-label" for="moveSearchInput">Tìm kiếm video</label>
+              <input type="search" id="moveSearchInput" class="form-control" placeholder="Tìm theo tên động tác, mô tả kỹ thuật...">
+            </div>
+            <div class="filter-item">
+              <label class="form-label" for="moveSportFilter">Môn thể thao</label>
+              <select id="moveSportFilter" class="form-select">
+                <option value="all">Tất cả 7 môn</option>
+              </select>
+            </div>
+            <div class="filter-item">
+              <label class="form-label" for="moveDifficultyFilter">Độ khó</label>
+              <select id="moveDifficultyFilter" class="form-select">
+                <option value="all">Tất cả độ khó</option>
+                <option value="Cơ bản">Cơ bản</option>
+                <option value="Trung bình">Trung bình</option>
+                <option value="Nâng cao">Nâng cao</option>
+              </select>
+            </div>
+            <div class="filter-item">
+              <label class="form-label" for="moveStatusFilter">Trạng thái</label>
+              <select id="moveStatusFilter" class="form-select">
+                <option value="all">Tất cả</option>
+                <option value="active">Đang hoạt động</option>
+                <option value="disabled">Vô hiệu hóa</option>
+              </select>
+            </div>
+          </div>
+          <div class="card-body" id="movesContainer"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="moveModalBackdrop" aria-hidden="true">
+    <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="moveModalTitle">
+      <div class="modal-header">
+        <h2 class="modal-title" id="moveModalTitle">Thêm video động tác</h2>
+        <button type="button" class="modal-close" id="closeMoveModalBtn" aria-label="Đóng hộp thoại">&times;</button>
+      </div>
+      <form id="moveForm" novalidate>
+        <div class="modal-body">
+          <input type="hidden" id="moveIdInput">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="moveTitleInput">Tên động tác <span class="form-required">*</span></label>
+              <input type="text" id="moveTitleInput" class="form-control" placeholder="Ví dụ: Giao cầu trái tay thấp lưới" required>
+              <span class="form-error" id="moveTitleError">Vui lòng nhập tên động tác (tối thiểu 4 ký tự).</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="moveSportInput">Môn thể thao <span class="form-required">*</span></label>
+              <select id="moveSportInput" class="form-select" required></select>
+              <span class="form-error" id="moveSportError">Vui lòng chọn môn thể thao.</span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="moveDifficultyInput">Độ khó <span class="form-required">*</span></label>
+              <select id="moveDifficultyInput" class="form-select" required>
+                <option value="Cơ bản">Cơ bản</option>
+                <option value="Trung bình">Trung bình</option>
+                <option value="Nâng cao">Nâng cao</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="moveDurationInput">Thời lượng (mm:ss) <span class="form-required">*</span></label>
+              <input type="text" id="moveDurationInput" class="form-control" placeholder="03:45" value="03:30" required>
+              <span class="form-error" id="moveDurationError">Định dạng thời lượng hợp lệ là mm:ss (ví dụ 03:45).</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="moveUrlInput">Đường dẫn video <span class="form-required">*</span></label>
+              <input type="url" id="moveUrlInput" class="form-control" placeholder="https://www.youtube.com/embed/..." required>
+              <span class="form-error" id="moveUrlError">Vui lòng nhập URL video hợp lệ (http/https).</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="moveDescInput">Mô tả kỹ thuật <span class="form-required">*</span></label>
+            <textarea id="moveDescInput" class="form-textarea" rows="3" placeholder="Mô tả tư thế chuẩn bị, điểm tiếp xúc và lưu ý an toàn..." required></textarea>
+            <span class="form-error" id="moveDescError">Vui lòng nhập mô tả kỹ thuật.</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="moveStepsInput">Mốc thời gian từng bước (mỗi dòng: mm:ss | Tên bước) <span class="form-required">*</span></label>
+            <textarea id="moveStepsInput" class="form-textarea" rows="4" placeholder="00:15 | Tư thế chuẩn bị&#10;01:10 | Thực hiện động tác chính&#10;02:30 | Kết thúc và hồi vị" required></textarea>
+            <span class="form-error" id="moveStepsError">Vui lòng nhập ít nhất 1 mốc thời gian hợp lệ (ví dụ: 00:15 | Tư thế chuẩn bị).</span>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="cancelMoveModalBtn">Hủy</button>
+          <button type="submit" class="btn btn-primary" id="saveMoveBtn">Lưu video</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/teacher.js"></script>
+</body>
+</html>
