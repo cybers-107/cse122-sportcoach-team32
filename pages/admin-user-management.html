@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản lý người dùng - SportCoach</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="admin-user-management" data-role-required="admin" data-title="Quản lý người dùng" data-subtitle="Quản lý tài khoản Giáo viên & Học sinh, phân bổ khối lớp 10/11/12 và lưu trữ">
+  <div class="app-layout">
+    <aside class="sidebar" id="appSidebar" aria-label="Thanh điều hướng chính"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="main-wrapper">
+      <header class="topbar" id="appTopbar"></header>
+
+      <main class="main-content">
+        <section class="page-header">
+          <div class="page-header-info">
+            <h1>Quản lý tài khoản người dùng</h1>
+            <p>Thêm mới, chỉnh sửa thông tin, gán khối lớp 10/11/12, khóa tạm thời hoặc chuyển lưu trữ tài khoản Giáo viên và Học sinh.</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn btn-outline" id="refreshUsersBtn">Làm mới</button>
+            <button type="button" class="btn btn-primary" id="openAddUserBtn">+ Thêm tài khoản</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Danh sách Giáo viên & Học sinh</h2>
+              <p class="card-subtitle">Hỗ trợ lọc đa điều kiện theo vai trò, khối lớp và trạng thái tài khoản</p>
+            </div>
+            <div class="page-actions" id="userSummaryBadges"></div>
+          </div>
+
+          <div class="filter-bar">
+            <div class="filter-item filter-search">
+              <label class="form-label" for="userSearchInput">Tìm kiếm</label>
+              <input type="search" id="userSearchInput" class="form-control" placeholder="Họ tên, email, mã tài khoản hoặc lớp...">
+            </div>
+            <div class="filter-item">
+              <label class="form-label" for="userRoleFilter">Vai trò</label>
+              <select id="userRoleFilter" class="form-select">
+                <option value="all">Tất cả vai trò</option>
+                <option value="teacher">Giáo viên</option>
+                <option value="student">Học sinh</option>
+              </select>
+            </div>
+            <div class="filter-item">
+              <label class="form-label" for="userGradeFilter">Khối lớp</label>
+              <select id="userGradeFilter" class="form-select">
+                <option value="all">Tất cả khối</option>
+                <option value="10">Khối 10</option>
+                <option value="11">Khối 11</option>
+                <option value="12">Khối 12</option>
+              </select>
+            </div>
+            <div class="filter-item">
+              <label class="form-label" for="userStatusFilter">Trạng thái</label>
+              <select id="userStatusFilter" class="form-select">
+                <option value="all">Tất cả trạng thái</option>
+                <option value="active">Hoạt động</option>
+                <option value="pending">Đang chờ</option>
+                <option value="disabled">Vô hiệu hóa</option>
+                <option value="archived">Lưu trữ</option>
+              </select>
+            </div>
+            <div class="filter-actions">
+              <button type="button" class="btn btn-outline" id="resetUserFilterBtn">Xóa lọc</button>
+            </div>
+          </div>
+
+          <div class="card-body" id="userTableContainer"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="userModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="userModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="userModalTitle">Thêm tài khoản mới</h2>
+        <button type="button" class="modal-close" data-close-modal="userModal" aria-label="Đóng hộp thoại">&times;</button>
+      </div>
+      <form id="userForm" novalidate>
+        <div class="modal-body">
+          <input type="hidden" id="userIdInput">
+
+          <div class="form-group">
+            <label class="form-label" for="userNameInput">Họ và tên <span class="form-required">*</span></label>
+            <input type="text" id="userNameInput" class="form-control" placeholder="VD: Nguyễn Minh Anh" required>
+            <span class="form-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="userEmailInput">Địa chỉ Email <span class="form-required">*</span></label>
+            <input type="email" id="userEmailInput" class="form-control" placeholder="VD: anh.nm@sportcoach.edu.vn" required>
+            <span class="form-error"></span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="userRoleInput">Vai trò <span class="form-required">*</span></label>
+              <select id="userRoleInput" class="form-select" required>
+                <option value="student">Học sinh</option>
+                <option value="teacher">Giáo viên</option>
+              </select>
+              <span class="form-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="userGradeInput">Khối lớp <span class="form-required">*</span></label>
+              <select id="userGradeInput" class="form-select" required>
+                <option value="10">Khối 10</option>
+                <option value="11">Khối 11</option>
+                <option value="12">Khối 12</option>
+              </select>
+              <span class="form-error"></span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="userClassInput">Lớp / Tổ phụ trách <span class="form-required">*</span></label>
+              <input type="text" id="userClassInput" class="form-control" placeholder="VD: 10A1 hoặc Tổ GDTC - Khối 10" required>
+              <span class="form-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="userStatusInput">Trạng thái tài khoản</label>
+              <select id="userStatusInput" class="form-select">
+                <option value="active">Hoạt động</option>
+                <option value="pending">Đang chờ duyệt</option>
+                <option value="disabled">Vô hiệu hóa</option>
+                <option value="archived">Lưu trữ</option>
+              </select>
+              <span class="form-error"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="userSpecialtyInput">Bộ môn thể thao chuyên trách / đăng ký</label>
+            <input type="text" id="userSpecialtyInput" class="form-control" placeholder="VD: Cầu lông, Điền kinh, Bóng đá cơ bản">
+            <span class="form-hint">Ghi nhận môn học chính để hỗ trợ thống kê giảng dạy và luyện tập.</span>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal="userModal">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu thông tin</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="assignGradeModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="assignGradeModalTitle">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2 class="modal-title" id="assignGradeModalTitle">Gán khối lớp nhanh</h2>
+        <button type="button" class="modal-close" data-close-modal="assignGradeModal" aria-label="Đóng hộp thoại">&times;</button>
+      </div>
+      <form id="assignGradeForm" novalidate>
+        <div class="modal-body">
+          <input type="hidden" id="assignUserIdInput">
+          <p class="text-sm text-muted" style="margin-bottom: 1rem;">Tài khoản: <strong id="assignUserDisplay"></strong></p>
+
+          <div class="form-group">
+            <label class="form-label" for="assignGradeSelect">Chọn khối lớp mới <span class="form-required">*</span></label>
+            <select id="assignGradeSelect" class="form-select" required>
+              <option value="10">Khối 10</option>
+              <option value="11">Khối 11</option>
+              <option value="12">Khối 12</option>
+            </select>
+            <span class="form-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="assignClassInput">Lớp / Nhóm phụ trách <span class="form-required">*</span></label>
+            <input type="text" id="assignClassInput" class="form-control" placeholder="VD: 11A2" required>
+            <span class="form-error"></span>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal="assignGradeModal">Hủy</button>
+          <button type="submit" class="btn btn-primary">Cập nhật khối lớp</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="confirmUserActionModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2 class="modal-title" id="confirmModalTitle">Xác nhận thao tác</h2>
+        <button type="button" class="modal-close" data-close-modal="confirmUserActionModal" aria-label="Đóng hộp thoại">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmActionMessage"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close-modal="confirmUserActionModal">Hủy bỏ</button>
+        <button type="button" class="btn btn-danger" id="confirmActionBtn">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/admin.js"></script>
+</body>
+</html>
