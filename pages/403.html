@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>403 - Không có quyền truy cập - SportCoach</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="error-403" data-role-required="any">
+  <main class="error-page">
+    <section class="error-card" aria-labelledby="error403Title">
+      <div class="error-code code-forbidden">403</div>
+      <span class="badge badge-rejected">Từ chối truy cập</span>
+      <h1 class="error-title section-spacer" id="error403Title">Bạn không có quyền truy cập trang này</h1>
+      <p class="error-desc">
+        Tài khoản hiện tại không đủ phân quyền để xem hoặc thao tác chức năng quản trị trên SportCoach. Vui lòng quay về trang chính phù hợp với vai trò của bạn.
+      </p>
+      <div class="error-role-box">
+        <span>Vai trò hiện tại:</span>
+        <strong id="currentRoleLabel">Khách</strong>
+      </div>
+      <div class="error-actions">
+        <a href="../index.html" class="btn btn-primary" id="roleHomeLink">Quay về trang chính theo vai trò</a>
+        <a href="settings.html" class="btn btn-outline">Đi tới Cài đặt</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

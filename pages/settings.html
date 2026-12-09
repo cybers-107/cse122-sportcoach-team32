@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cài đặt hệ thống - SportCoach</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="settings" data-role-required="any" data-title="Cài đặt hiển thị & Thông báo" data-subtitle="Tùy biến giao diện sáng/tối, cỡ chữ và kênh nhận thông báo">
+  <div class="app-layout">
+    <aside class="sidebar" id="appSidebar" aria-label="Thanh điều hướng chính"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="main-wrapper">
+      <header class="topbar" id="appTopbar"></header>
+
+      <main class="main-content">
+        <section class="page-header">
+          <div class="page-header-info">
+            <h1>Cài đặt giao diện & Thông báo</h1>
+            <p>Tùy chỉnh trải nghiệm hiển thị trên tất cả màn hình SportCoach và quản lý thông báo theo nhu cầu cá nhân.</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn btn-outline" id="resetSettingsBtn">Khôi phục mặc định</button>
+          </div>
+        </section>
+
+        <form id="settingsForm" novalidate>
+          <div class="grid grid-2">
+            <section class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Chế độ giao diện (Sáng / Tối)</h2>
+                  <p class="card-subtitle">Chuyển đổi chủ đề phù hợp với môi trường học tập và giảng dạy</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="theme-picker">
+                  <button type="button" class="theme-option" data-theme-choice="light">
+                    <div class="theme-preview theme-preview-light" aria-hidden="true">
+                      <span class="tp-side"></span>
+                      <span class="tp-main"></span>
+                    </div>
+                    <strong>Giao diện Sáng</strong>
+                    <span class="text-sm text-muted">Tương phản cao, rõ nét ngoài trời và phòng học</span>
+                  </button>
+                  <button type="button" class="theme-option" data-theme-choice="dark">
+                    <div class="theme-preview theme-preview-dark" aria-hidden="true">
+                      <span class="tp-side"></span>
+                      <span class="tp-main"></span>
+                    </div>
+                    <strong>Giao diện Tối</strong>
+                    <span class="text-sm text-muted">Giảm mỏi mắt khi soạn giáo án vào buổi tối</span>
+                  </button>
+                </div>
+
+                <div class="setting-row section-spacer">
+                  <div class="setting-info">
+                    <h3>Cỡ chữ hiển thị</h3>
+                    <p>Điều chỉnh kích thước chữ đồng bộ toàn bộ bảng, thẻ và biểu mẫu</p>
+                  </div>
+                  <div class="segmented-control" role="group" aria-label="Chọn cỡ chữ">
+                    <button type="button" class="segmented-btn" data-fontsize-choice="small">Nhỏ</button>
+                    <button type="button" class="segmented-btn" data-fontsize-choice="medium">Mặc định</button>
+                    <button type="button" class="segmented-btn" data-fontsize-choice="large">Lớn</button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Tùy chọn thông báo</h2>
+                  <p class="card-subtitle">Chọn loại thông báo bạn muốn nhận trong quá trình sử dụng</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="setting-row">
+                  <div class="setting-info">
+                    <h3>Thông báo qua Email</h3>
+                    <p>Nhận tóm tắt lịch dạy, cập nhật giáo án và thông báo từ nhà trường</p>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="notifEmail">
+                    <span class="switch-slider"></span>
+                  </label>
+                </div>
+
+                <div class="setting-row">
+                  <div class="setting-info">
+                    <h3>Nhắc lịch luyện tập định kỳ</h3>
+                    <p>Gửi nhắc nhở ghi nhận nhật ký luyện tập thể lực hàng tuần</p>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="notifReminder">
+                    <span class="switch-slider"></span>
+                  </label>
+                </div>
+
+                <div class="setting-row">
+                  <div class="setting-info">
+                    <h3>Cảnh báo hệ thống & trạng thái tài khoản</h3>
+                    <p>Thông báo khi cấu hình môn thể thao hoặc quyền truy cập thay đổi</p>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="notifSystem">
+                    <span class="switch-slider"></span>
+                  </label>
+                </div>
+
+                <div class="setting-row">
+                  <div class="setting-info">
+                    <h3>Báo cáo tổng hợp cuối tuần</h3>
+                    <p>Nhận thống kê lượt luyện tập và tiến độ theo 7 môn thể thao THPT</p>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="notifWeekly">
+                    <span class="switch-slider"></span>
+                  </label>
+                </div>
+              </div>
+              <div class="card-footer">
+                <span class="text-sm text-muted">Cài đặt được lưu trực tiếp trên trình duyệt</span>
+                <button type="submit" class="btn btn-primary">Lưu cài đặt</button>
+              </div>
+            </section>
+          </div>
+        </form>
+
+        <section class="card section-spacer">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Chuyển nhanh phiên vai trò (Kiểm thử điều hướng)</h2>
+              <p class="card-subtitle">Chuyển đổi vai trò đăng nhập trong LocalStorage để kiểm tra thanh điều hướng và phân quyền 403</p>
+            </div>
+            <span class="badge badge-primary" id="settingsCurrentRoleBadge">Quản trị viên</span>
+          </div>
+          <div class="card-body">
+            <div class="page-actions">
+              <button type="button" class="btn btn-outline" data-switch-role="guest">Khách</button>
+              <button type="button" class="btn btn-outline" data-switch-role="student">Học sinh</button>
+              <button type="button" class="btn btn-outline" data-switch-role="teacher">Giáo viên</button>
+              <button type="button" class="btn btn-outline" data-switch-role="admin">Quản trị viên</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bảng điều khiển quản trị - SportCoach</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="admin-dashboard" data-role-required="admin" data-title="Bảng điều khiển Quản trị viên" data-subtitle="Tổng quan học sinh, giáo viên, giáo án 7 môn thể thao THPT và nhật ký hệ thống">
+  <div class="app-layout">
+    <aside class="sidebar" id="appSidebar" aria-label="Thanh điều hướng chính"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="main-wrapper">
+      <header class="topbar" id="appTopbar"></header>
+
+      <main class="main-content">
+        <section class="page-header">
+          <div class="page-header-info">
+            <h1>Tổng quan hệ thống SportCoach</h1>
+            <p>Theo dõi nhanh quy mô người dùng khối 10–12, phân bổ giáo án 7 môn thể thao THPT và hoạt động luyện tập trong tuần.</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn btn-outline" id="simulateDashboardErrorBtn">Mô phỏng lỗi tải</button>
+            <button type="button" class="btn btn-outline" id="refreshDashboardBtn">Làm mới dữ liệu</button>
+            <a href="admin-user-management.html" class="btn btn-primary">Quản lý tài khoản</a>
+          </div>
+        </section>
+
+        <section class="grid grid-4" id="dashboardStatsGrid" aria-label="Chỉ số tổng quan"></section>
+
+        <section class="grid-dashboard section-spacer">
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Thống kê theo 7 môn thể thao THPT</h2>
+                <p class="card-subtitle">Số lượng giáo án hiện hành và lượt luyện tập ghi nhận trong tuần</p>
+              </div>
+              <div class="filter-actions">
+                <label class="sr-only" for="chartMetricSelect">Chọn tiêu chí biểu đồ</label>
+                <select id="chartMetricSelect" class="form-select">
+                  <option value="lessons">Số giáo án theo môn</option>
+                  <option value="sessions">Lượt tập luyện tuần này</option>
+                </select>
+              </div>
+            </div>
+            <div class="card-body" id="sportChartContainer"></div>
+            <div class="card-footer">
+              <span class="text-sm text-muted">Đồng bộ tự động với danh mục cấu hình 7 môn thể thao</span>
+              <a href="admin-sport-config.html" class="btn btn-outline btn-sm">Cấu hình môn & thiết bị</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Phân bổ theo khối lớp</h2>
+                <p class="card-subtitle">Số lượng học sinh, giáo viên và trạng thái tài khoản khối 10, 11, 12</p>
+              </div>
+            </div>
+            <div class="card-body" id="gradeBreakdownContainer"></div>
+            <div class="card-footer">
+              <span class="text-sm text-muted">Cập nhật theo dữ liệu quản lý người dùng</span>
+              <a href="admin-user-management.html" class="btn btn-outline btn-sm">Gán khối lớp</a>
+            </div>
+          </article>
+        </section>
+
+        <section class="card section-spacer">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Nhật ký hoạt động hệ thống</h2>
+              <p class="card-subtitle">Lịch sử thay đổi tài khoản, cấu hình 7 môn học và sự kiện vận hành mới nhất</p>
+            </div>
+          </div>
+          <div class="filter-bar">
+            <div class="filter-item filter-search">
+              <label class="form-label" for="logSearchInput">Tìm kiếm nhật ký</label>
+              <input type="search" id="logSearchInput" class="form-control" placeholder="Tìm theo nội dung, người thực hiện...">
+            </div>
+            <div class="filter-item">
+              <label class="form-label" for="logCategoryFilter">Phân loại hoạt động</label>
+              <select id="logCategoryFilter" class="form-select">
+                <option value="all">Tất cả hoạt động</option>
+                <option value="user">Quản lý người dùng</option>
+                <option value="sport">Cấu hình môn thể thao</option>
+                <option value="system">Hệ thống & Cài đặt</option>
+              </select>
+            </div>
+          </div>
+          <div class="card-body" id="activityLogContainer"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/admin.js"></script>
+</body>
+</html>

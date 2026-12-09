@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cấu hình 7 môn thể thao THPT - SportCoach</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="admin-sport-config" data-role-required="admin" data-title="Cấu hình 7 môn thể thao THPT" data-subtitle="Thiết lập số tiết/tuần, định mức thiết bị sân bãi và trạng thái vô hiệu hóa môn học">
+  <div class="app-layout">
+    <aside class="sidebar" id="appSidebar" aria-label="Thanh điều hướng chính"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="main-wrapper">
+      <header class="topbar" id="appTopbar"></header>
+
+      <main class="main-content">
+        <section class="page-header">
+          <div class="page-header-info">
+            <h1>Cấu hình danh mục 7 môn thể thao THPT</h1>
+            <p>Quản lý Cầu lông, Bóng đá cơ bản, Điền kinh, Bóng chuyền, Bóng rổ, Đá cầu và Thể dục nhịp điệu cùng số tiết học và định mức dụng cụ sân bãi.</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn btn-outline" id="restoreDefaultSportsBtn">Khôi phục cấu hình chuẩn</button>
+          </div>
+        </section>
+
+        <section class="grid grid-4" id="sportSummaryStats" aria-label="Thống kê cấu hình môn học"></section>
+
+        <section class="card section-spacer">
+          <div class="filter-bar">
+            <div class="filter-item filter-search">
+              <label class="form-label" for="sportSearchInput">Tìm kiếm môn học hoặc thiết bị</label>
+              <input type="search" id="sportSearchInput" class="form-control" placeholder="VD: Cầu lông, cọc tiêu, đồng hồ bấm giờ, quả cầu đá...">
+            </div>
+            <div class="filter-item">
+              <label class="form-label" for="sportStatusFilter">Trạng thái môn</label>
+              <select id="sportStatusFilter" class="form-select">
+                <option value="all">Tất cả trạng thái</option>
+                <option value="active">Đang hoạt động</option>
+                <option value="disabled">Đang vô hiệu hóa</option>
+              </select>
+            </div>
+            <div class="filter-item">
+              <label class="form-label" for="sportGradeFilter">Khối lớp áp dụng</label>
+              <select id="sportGradeFilter" class="form-select">
+                <option value="all">Tất cả khối lớp</option>
+                <option value="10">Khối 10</option>
+                <option value="11">Khối 11</option>
+                <option value="12">Khối 12</option>
+              </select>
+            </div>
+            <div class="filter-actions">
+              <button type="button" class="btn btn-outline" id="resetSportFilterBtn">Xóa lọc</button>
+            </div>
+          </div>
+
+          <div class="card-body" id="sportConfigGrid"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="sportConfigModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="sportModalTitle">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h2 class="modal-title" id="sportModalTitle">Cấu hình môn thể thao</h2>
+        <button type="button" class="modal-close" data-close-modal="sportConfigModal" aria-label="Đóng hộp thoại">&times;</button>
+      </div>
+      <form id="sportConfigForm" novalidate>
+        <div class="modal-body">
+          <input type="hidden" id="sportIdInput">
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="sportPeriodsInput">Số tiết học / tuần <span class="form-required">*</span></label>
+              <input type="number" id="sportPeriodsInput" class="form-control" min="1" max="6" required>
+              <span class="form-hint">Theo chương trình GDPT cấp THPT thường là 2 tiết/tuần.</span>
+              <span class="form-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="sportWeeksInput">Số tuần thực dạy / năm học <span class="form-required">*</span></label>
+              <input type="number" id="sportWeeksInput" class="form-control" min="4" max="35" required>
+              <span class="form-error"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <span class="form-label">Khối lớp áp dụng <span class="form-required">*</span></span>
+            <div class="checkbox-group">
+              <label class="form-check">
+                <input type="checkbox" name="sportGrades" value="10">
+                <span>Khối 10</span>
+              </label>
+              <label class="form-check">
+                <input type="checkbox" name="sportGrades" value="11">
+                <span>Khối 11</span>
+              </label>
+              <label class="form-check">
+                <input type="checkbox" name="sportGrades" value="12">
+                <span>Khối 12</span>
+              </label>
+            </div>
+            <span class="form-error" id="sportGradeError"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="sportVenueInput">Tiêu chuẩn sân bãi <span class="form-required">*</span></label>
+            <input type="text" id="sportVenueInput" class="form-control" placeholder="VD: Nhà thi đấu đa năng, sân tiêu chuẩn..." required>
+            <span class="form-error"></span>
+          </div>
+
+          <div class="form-group">
+            <div class="flex-between">
+              <span class="form-label">Định mức thiết bị sân bãi / lớp <span class="form-required">*</span></span>
+              <button type="button" class="btn btn-outline btn-sm" id="addEquipmentRowBtn">+ Thêm thiết bị</button>
+            </div>
+            <div id="equipmentListEditor" style="margin-top: 0.45rem;"></div>
+            <span class="form-error" id="equipmentEditorError"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="sportNotesInput">Ghi chú chương trình & an toàn tập luyện</label>
+            <textarea id="sportNotesInput" class="form-textarea" placeholder="Mô tả nội dung trọng tâm hoặc yêu cầu an toàn..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal="sportConfigModal">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu cấu hình môn học</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/admin.js"></script>
+</body>
+</html>
