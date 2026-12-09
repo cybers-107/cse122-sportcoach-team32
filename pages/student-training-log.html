@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nhật ký luyện tập - SportCoach</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <style>
+    .stopwatch-box {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      text-align: center;
+      margin-bottom: 1.25rem;
+    }
+    .stopwatch-display {
+      font-size: 2.35rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--color-primary);
+      margin: 0.4rem 0 0.9rem;
+    }
+    .advice-banner {
+      background-color: var(--color-primary-soft);
+      border: 1px solid var(--color-primary);
+      color: var(--color-primary-text);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem 1rem;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body data-page="student-training-log" data-role-required="student" data-title="Nhật ký luyện tập" data-subtitle="Đồng hồ bấm giờ tập luyện và ghi nhận buổi tập cá nhân">
+  <div class="app-layout">
+    <aside class="sidebar" id="appSidebar" aria-label="Thanh điều hướng chính"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="main-wrapper">
+      <header class="topbar" id="appTopbar"></header>
+
+      <main class="main-content">
+        <section class="page-header">
+          <div class="page-header-info">
+            <h1>Nhật ký luyện tập &amp; Đồng hồ bấm giờ</h1>
+            <p>Đo thời gian thực hành trực tiếp, lưu nhật ký theo 7 môn THPT và nhận lời khuyên thể lực tự động.</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn btn-outline" id="trainingLogErrorBtn">Mô phỏng lỗi tải</button>
+            <a href="student-progress.html" class="btn btn-outline">Xem biểu đồ tiến độ</a>
+          </div>
+        </section>
+
+        <section class="grid-dashboard">
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title" id="logFormTitle">Ghi nhật ký buổi tập mới</h2>
+                <p class="card-subtitle">Sử dụng đồng hồ bấm giờ hoặc nhập số liệu luyện tập</p>
+              </div>
+              <span class="badge badge-info" id="logFormModeBadge">Tạo mới</span>
+            </div>
+            <div class="card-body">
+              <div class="stopwatch-box">
+                <span class="text-sm text-muted">Đồng hồ bấm giờ tập luyện</span>
+                <div class="stopwatch-display" id="stopwatchDisplay">00:00:00</div>
+                <div class="flex-between flex-wrap" style="justify-content: center; gap: 0.5rem;">
+                  <button type="button" class="btn btn-primary btn-sm" id="swStartBtn">Bắt đầu</button>
+                  <button type="button" class="btn btn-warning btn-sm" id="swPauseBtn">Tạm dừng</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="swResetBtn">Đặt lại</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="swApplyBtn">Áp dụng vào phút tập</button>
+                </div>
+              </div>
+
+              <form id="trainingLogForm" novalidate>
+                <input type="hidden" id="logEditId" value="">
+
+                <div class="form-row">
+                  <div class="form-group" id="logSportGroup">
+                    <label class="form-label" for="logSportId">Môn học THPT <span class="form-required">*</span></label>
+                    <select id="logSportId" class="form-select" required>
+                      <option value="">-- Chọn môn học --</option>
+                    </select>
+                    <p class="form-error hidden" id="logSportError">Vui lòng chọn 1 trong 7 môn thể chất.</p>
+                  </div>
+
+                  <div class="form-group" id="logDateGroup">
+                    <label class="form-label" for="logDate">Ngày luyện tập <span class="form-required">*</span></label>
+                    <input type="date" id="logDate" class="form-control" required>
+                    <p class="form-error hidden" id="logDateError">Vui lòng chọn ngày luyện tập hợp lệ.</p>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group" id="logMetricGroup">
+                    <label class="form-label" for="logMetricValue">Quãng chạy (m) hoặc số lượt kỹ thuật <span class="form-required">*</span></label>
+                    <input type="number" id="logMetricValue" class="form-control" min="1" max="20000" placeholder="vd: 400 (m) hoặc 30 (lượt)" required>
+                    <p class="form-error hidden" id="logMetricError">Giá trị phải lớn hơn 0 và không vượt quá 20.000.</p>
+                  </div>
+
+                  <div class="form-group" id="logDurationGroup">
+                    <label class="form-label" for="logDuration">Thời gian tập (phút) <span class="form-required">*</span></label>
+                    <input type="number" id="logDuration" class="form-control" min="1" max="240" placeholder="vd: 35" required>
+                    <p class="form-error hidden" id="logDurationError">Thời gian tập hợp lệ từ 1 đến 240 phút.</p>
+                  </div>
+                </div>
+
+                <div class="form-group" id="logSummaryGroup">
+                  <label class="form-label" for="logSummary">Nội dung bài tập đã thực hiện <span class="form-required">*</span></label>
+                  <textarea id="logSummary" class="form-textarea" placeholder="Mô tả bài tập, số vòng chạy hoặc kỹ thuật đã rèn luyện..." required></textarea>
+                  <p class="form-error hidden" id="logSummaryError">Vui lòng mô tả nội dung ít nhất 8 ký tự.</p>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="logSelfNote">Cảm nhận / Điểm cần cải thiện</label>
+                  <input type="text" id="logSelfNote" class="form-control" placeholder="vd: Cần giữ nhịp thở đều hơn ở vòng cuối">
+                </div>
+
+                <div class="flex-between flex-wrap">
+                  <button type="submit" class="btn btn-primary" id="logSubmitBtn">Lưu nhật ký tập luyện</button>
+                  <button type="button" class="btn btn-outline hidden" id="logCancelEditBtn">Hủy chỉnh sửa</button>
+                </div>
+              </form>
+
+              <div class="advice-banner hidden" id="logAutoAdviceBox" role="status"></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Lịch sử buổi tập của bạn</h2>
+                <p class="card-subtitle">Nhấn "Sửa" để cập nhật số liệu buổi tập đã ghi</p>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="logReloadBtn">Làm mới</button>
+            </div>
+            <div class="card-body" id="studentTrainingLogsContainer"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/student.js"></script>
+</body>
+</html>

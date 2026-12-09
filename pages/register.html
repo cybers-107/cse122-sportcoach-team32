@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng ký tài khoản - SportCoach</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <style>
+    .auth-shell {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      background: radial-gradient(circle at top right, var(--color-primary-soft), transparent 45%), var(--bg-body);
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 560px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-lg);
+    }
+    .auth-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin-bottom: 1.1rem;
+    }
+  </style>
+</head>
+<body data-page="register" data-role-required="any" data-title="Đăng ký tài khoản" data-subtitle="Tạo tài khoản Học sinh hoặc Giáo viên khối THPT">
+  <main class="auth-shell">
+    <section class="auth-card" aria-label="Biểu mẫu đăng ký">
+      <a href="../index.html" class="auth-brand">
+        <span class="brand-mark">SC</span>
+        <span>
+          <strong>SportCoach</strong>
+          <span class="brand-sub">Giáo dục thể chất THPT</span>
+        </span>
+      </a>
+
+      <h1 class="card-title" style="font-size: 1.45rem;">Đăng ký tài khoản mới</h1>
+      <p class="card-subtitle" style="margin-bottom: 1.25rem;">Hỗ trợ học sinh và giáo viên GDTC các khối lớp 10, 11, 12.</p>
+
+      <div id="registerAlertBox" class="hidden" role="alert" style="margin-bottom: 1rem;"></div>
+
+      <form id="registerForm" novalidate>
+        <div class="form-row">
+          <div class="form-group" id="regNameGroup">
+            <label class="form-label" for="regName">Họ và tên <span class="form-required">*</span></label>
+            <input type="text" id="regName" class="form-control" placeholder="vd: Nguyễn Văn An" required>
+            <p class="form-error hidden" id="regNameError">Họ tên phải có ít nhất 2 ký tự.</p>
+          </div>
+
+          <div class="form-group" id="regRoleGroup">
+            <label class="form-label" for="regRole">Vai trò <span class="form-required">*</span></label>
+            <select id="regRole" class="form-select" required>
+              <option value="student">Học sinh</option>
+              <option value="teacher">Giáo viên</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group" id="regEmailGroup">
+          <label class="form-label" for="regEmail">Email trường học <span class="form-required">*</span></label>
+          <input type="email" id="regEmail" class="form-control" placeholder="vd: an.nv10a1@sportcoach.edu.vn" required>
+          <p class="form-error hidden" id="regEmailError">Vui lòng nhập email hợp lệ.</p>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group" id="regGradeGroup">
+            <label class="form-label" for="regGrade">Khối lớp THPT <span class="form-required">*</span></label>
+            <select id="regGrade" class="form-select" required>
+              <option value="">-- Chọn khối lớp --</option>
+              <option value="10">Khối 10</option>
+              <option value="11">Khối 11</option>
+              <option value="12">Khối 12</option>
+            </select>
+            <p class="form-error hidden" id="regGradeError">Vui lòng chọn khối lớp 10, 11 hoặc 12.</p>
+          </div>
+
+          <div class="form-group" id="regClassGroup">
+            <label class="form-label" for="regClassName">Lớp / Tổ chuyên môn <span class="form-required">*</span></label>
+            <input type="text" id="regClassName" class="form-control" placeholder="vd: 10A1 hoặc Tổ GDTC" required>
+            <p class="form-error hidden" id="regClassError">Vui lòng nhập tên lớp hoặc tổ chuyên môn.</p>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group" id="regPasswordGroup">
+            <label class="form-label" for="regPassword">Mật khẩu <span class="form-required">*</span></label>
+            <input type="password" id="regPassword" class="form-control" placeholder="Tối thiểu 6 ký tự" required>
+            <p class="form-error hidden" id="regPasswordError">Mật khẩu phải từ 6 ký tự trở lên.</p>
+          </div>
+
+          <div class="form-group" id="regConfirmGroup">
+            <label class="form-label" for="regConfirmPassword">Xác nhận mật khẩu <span class="form-required">*</span></label>
+            <input type="password" id="regConfirmPassword" class="form-control" placeholder="Nhập lại mật khẩu" required>
+            <p class="form-error hidden" id="regConfirmError">Mật khẩu xác nhận không khớp.</p>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%;" id="registerSubmitBtn">Hoàn tất đăng ký</button>
+      </form>
+
+      <div class="flex-between flex-wrap" style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+        <a href="login.html" class="btn btn-ghost btn-sm">Đã có tài khoản? Đăng nhập</a>
+        <a href="../index.html" class="btn btn-ghost btn-sm">Về trang chủ</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/auth.js"></script>
+</body>
+</html>

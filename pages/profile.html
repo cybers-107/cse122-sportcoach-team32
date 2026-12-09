@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hồ sơ cá nhân - SportCoach</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="profile" data-role-required="any" data-title="Hồ sơ cá nhân" data-subtitle="Xem và cập nhật thông tin cá nhân, khối lớp và chỉ số thể chất">
+  <div class="app-layout">
+    <aside class="sidebar" id="appSidebar" aria-label="Thanh điều hướng chính"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="main-wrapper">
+      <header class="topbar" id="appTopbar"></header>
+
+      <main class="main-content">
+        <section class="page-header">
+          <div class="page-header-info">
+            <h1>Hồ sơ cá nhân</h1>
+            <p>Cập nhật thông tin tài khoản, khối lớp 10/11/12 và chỉ số chiều cao, cân nặng để theo dõi thể lực.</p>
+          </div>
+          <div class="page-actions">
+            <a href="settings.html" class="btn btn-outline">Cài đặt hiển thị</a>
+          </div>
+        </section>
+
+        <div id="profileStateContainer"></div>
+
+        <section class="grid-dashboard hidden" id="profileContentGrid">
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Thông tin tài khoản</h2>
+                <p class="card-subtitle">Chỉnh sửa thông tin cá nhân và chỉ số cơ thể</p>
+              </div>
+              <span class="badge badge-primary" id="profileRoleBadge">Học sinh</span>
+            </div>
+            <div class="card-body">
+              <form id="profileForm" novalidate>
+                <div class="form-row">
+                  <div class="form-group" id="profNameGroup">
+                    <label class="form-label" for="profName">Họ và tên <span class="form-required">*</span></label>
+                    <input type="text" id="profName" class="form-control" required>
+                    <p class="form-error hidden" id="profNameError">Họ tên không được để trống.</p>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="profEmail">Email tài khoản</label>
+                    <input type="email" id="profEmail" class="form-control" disabled>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label" for="profGrade">Khối lớp THPT</label>
+                    <select id="profGrade" class="form-select">
+                      <option value="">Không áp dụng</option>
+                      <option value="10">Khối 10</option>
+                      <option value="11">Khối 11</option>
+                      <option value="12">Khối 12</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="profClassName">Lớp / Đơn vị</label>
+                    <input type="text" id="profClassName" class="form-control" placeholder="vd: 10A1">
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group" id="profHeightGroup">
+                    <label class="form-label" for="profHeight">Chiều cao (cm) <span class="form-required">*</span></label>
+                    <input type="number" id="profHeight" class="form-control" min="100" max="230" step="1" placeholder="vd: 168" required>
+                    <p class="form-error hidden" id="profHeightError">Chiều cao hợp lệ từ 100 đến 230 cm.</p>
+                  </div>
+                  <div class="form-group" id="profWeightGroup">
+                    <label class="form-label" for="profWeight">Cân nặng (kg) <span class="form-required">*</span></label>
+                    <input type="number" id="profWeight" class="form-control" min="25" max="180" step="0.5" placeholder="vd: 56" required>
+                    <p class="form-error hidden" id="profWeightError">Cân nặng hợp lệ từ 25 đến 180 kg.</p>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="profSpecialty">Môn thể thao yêu thích / Chuyên môn</label>
+                  <input type="text" id="profSpecialty" class="form-control" placeholder="vd: Cầu lông, Bóng đá cơ bản">
+                </div>
+
+                <button type="submit" class="btn btn-primary" id="profSaveBtn">Lưu cập nhật hồ sơ</button>
+              </form>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Chỉ số thể chất (BMI)</h2>
+                <p class="card-subtitle">Tự động tính từ chiều cao và cân nặng đã lưu</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="sport-meta-grid">
+                <div class="sport-meta-box">
+                  <span class="sport-meta-label">Chỉ số BMI</span>
+                  <span class="sport-meta-value" id="profBmiValue">--</span>
+                </div>
+                <div class="sport-meta-box">
+                  <span class="sport-meta-label">Phân loại thể trạng</span>
+                  <span class="sport-meta-value" id="profBmiCategory">--</span>
+                </div>
+              </div>
+              <p class="text-sm text-muted" id="profBmiAdvice">
+                Cập nhật chiều cao và cân nặng để nhận gợi ý vận động phù hợp với thể trạng học sinh THPT.
+              </p>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/auth.js"></script>
+</body>
+</html>

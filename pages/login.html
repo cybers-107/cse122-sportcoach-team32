@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng nhập - SportCoach</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <style>
+    .auth-shell {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      background: radial-gradient(circle at top right, var(--color-primary-soft), transparent 45%), var(--bg-body);
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 480px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-lg);
+    }
+    .auth-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin-bottom: 1.25rem;
+    }
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 1.25rem 0;
+      color: var(--text-light);
+      font-size: 0.8rem;
+    }
+    .auth-divider::before,
+    .auth-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background-color: var(--border-color);
+    }
+    .demo-role-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.6rem;
+    }
+    @media (max-width: 576px) {
+      .demo-role-grid {
+        grid-template-columns: 1fr;
+      }
+      .auth-card {
+        padding: 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body data-page="login" data-role-required="any" data-title="Đăng nhập" data-subtitle="Truy cập hệ thống SportCoach">
+  <main class="auth-shell">
+    <section class="auth-card" aria-label="Biểu mẫu đăng nhập">
+      <a href="../index.html" class="auth-brand">
+        <span class="brand-mark">SC</span>
+        <span>
+          <strong>SportCoach</strong>
+          <span class="brand-sub">Giáo dục thể chất THPT</span>
+        </span>
+      </a>
+
+      <h1 class="card-title" style="font-size: 1.45rem;">Đăng nhập hệ thống</h1>
+      <p class="card-subtitle" style="margin-bottom: 1.25rem;">Nhập email và mật khẩu để vào không gian học tập hoặc giảng dạy.</p>
+
+      <div id="loginAlertBox" class="hidden" role="alert" style="margin-bottom: 1rem;"></div>
+
+      <form id="loginForm" novalidate>
+        <div class="form-group" id="loginEmailGroup">
+          <label class="form-label" for="loginEmail">Email tài khoản <span class="form-required">*</span></label>
+          <input type="email" id="loginEmail" class="form-control" placeholder="vd: huy.ng10a1@sportcoach.edu.vn" required>
+          <p class="form-error hidden" id="loginEmailError">Vui lòng nhập địa chỉ email hợp lệ.</p>
+        </div>
+
+        <div class="form-group" id="loginPasswordGroup">
+          <label class="form-label" for="loginPassword">Mật khẩu <span class="form-required">*</span></label>
+          <input type="password" id="loginPassword" class="form-control" placeholder="Nhập ít nhất 6 ký tự" required>
+          <p class="form-error hidden" id="loginPasswordError">Mật khẩu phải có ít nhất 6 ký tự.</p>
+        </div>
+
+        <div class="flex-between flex-wrap" style="margin-bottom: 1rem;">
+          <a href="forgot-password.html" class="text-sm" style="color: var(--color-primary); font-weight: 600;">Quên mật khẩu?</a>
+          <a href="register.html" class="text-sm" style="color: var(--color-primary); font-weight: 600;">Chưa có tài khoản? Đăng ký</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%;" id="loginSubmitBtn">Đăng nhập</button>
+      </form>
+
+      <div class="auth-divider"><span>Hoặc đăng nhập nhanh vai trò mẫu</span></div>
+
+      <div class="demo-role-grid">
+        <button type="button" class="btn btn-outline btn-sm quick-login-btn" data-role="student">Học sinh</button>
+        <button type="button" class="btn btn-outline btn-sm quick-login-btn" data-role="teacher">Giáo viên</button>
+        <button type="button" class="btn btn-outline btn-sm quick-login-btn" data-role="admin">Quản trị viên</button>
+      </div>
+
+      <div class="flex-between flex-wrap" style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+        <a href="visitor-sport-overview.html" class="btn btn-ghost btn-sm">Xem thử với vai trò Khách</a>
+        <a href="../index.html" class="btn btn-ghost btn-sm">Về trang chủ</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/auth.js"></script>
+</body>
+</html>

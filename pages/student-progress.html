@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tiến độ thể lực - SportCoach</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <style>
+    .canvas-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .progress-canvas {
+      width: 100%;
+      max-width: 100%;
+      display: block;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+    }
+  </style>
+</head>
+<body data-page="student-progress" data-role-required="student" data-title="Tiến độ thể lực" data-subtitle="Biểu đồ đường và cột theo dõi luyện tập qua từng tuần">
+  <div class="app-layout">
+    <aside class="sidebar" id="appSidebar" aria-label="Thanh điều hướng chính"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="main-wrapper">
+      <header class="topbar" id="appTopbar"></header>
+
+      <main class="main-content">
+        <section class="page-header">
+          <div class="page-header-info">
+            <h1>Biểu đồ tiến độ luyện tập qua từng tuần</h1>
+            <p>Trực quan hóa thời gian tập, quãng chạy và số lượt kỹ thuật đạt chuẩn theo 7 môn thể thao THPT.</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn btn-outline" id="progressErrorBtn">Mô phỏng lỗi tải</button>
+            <a href="student-training-log.html" class="btn btn-primary">Ghi thêm buổi tập</a>
+          </div>
+        </section>
+
+        <section class="filter-bar" aria-label="Bộ lọc môn học">
+          <div class="filter-item">
+            <label class="form-label" for="progressSportFilter">Lọc theo 7 môn thể thao THPT</label>
+            <select id="progressSportFilter" class="form-select">
+              <option value="all">Tất cả 7 môn thể thao</option>
+            </select>
+          </div>
+          <div class="filter-actions">
+            <button type="button" class="btn btn-outline" id="progressResetFilterBtn">Xem tất cả</button>
+          </div>
+        </section>
+
+        <section class="grid grid-3" id="progressSummaryGrid" aria-label="Tóm tắt tiến độ"></section>
+
+        <section id="progressStateContainer" class="section-spacer"></section>
+
+        <section class="grid-dashboard section-spacer" id="progressChartsGrid">
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Biểu đồ cột: Thời gian tập theo tuần (phút)</h2>
+                <p class="card-subtitle">Tổng số phút rèn luyện qua từng tuần học</p>
+              </div>
+              <span class="badge badge-primary">Biểu đồ cột</span>
+            </div>
+            <div class="card-body">
+              <div class="canvas-wrap">
+                <canvas id="durationBarCanvas" class="progress-canvas" width="560" height="280"></canvas>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Biểu đồ đường: Quãng chạy &amp; Lượt kỹ thuật</h2>
+                <p class="card-subtitle">Xu hướng cải thiện sức bền và độ ổn định kỹ thuật</p>
+              </div>
+              <span class="badge badge-accent">Biểu đồ đường</span>
+            </div>
+            <div class="card-body">
+              <div class="canvas-wrap">
+                <canvas id="performanceLineCanvas" class="progress-canvas" width="560" height="280"></canvas>
+              </div>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/student.js"></script>
+</body>
+</html>
