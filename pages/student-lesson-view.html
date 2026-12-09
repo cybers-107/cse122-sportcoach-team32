@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giáo án &amp; Video động tác - SportCoach</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <style>
+    .video-stage {
+      background: linear-gradient(145deg, #0f172a, #1e293b);
+      color: #f8fafc;
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+    }
+    .video-timeline-bar {
+      width: 100%;
+      height: 8px;
+      border-radius: var(--radius-full);
+      background-color: rgba(255, 255, 255, 0.16);
+      overflow: hidden;
+      margin: 0.9rem 0;
+    }
+    .video-timeline-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #10b981, #34d399);
+      transition: width 0.25s linear;
+    }
+    .phase-btn-group,
+    .speed-btn-group,
+    .court-tab-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .phase-btn.is-active,
+    .speed-btn.is-active,
+    .court-tab-btn.is-active {
+      background-color: var(--color-primary);
+      color: #ffffff;
+      border-color: var(--color-primary);
+    }
+    .quiz-item {
+      padding: 1rem;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-subtle);
+      margin-bottom: 0.9rem;
+    }
+    .quiz-option {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.45rem 0.65rem;
+      border-radius: var(--radius-xs);
+      cursor: pointer;
+      font-size: 0.88rem;
+      margin-top: 0.35rem;
+    }
+    .quiz-option:hover {
+      background-color: var(--bg-surface);
+    }
+  </style>
+</head>
+<body data-page="student-lesson-view" data-role-required="student" data-title="Giáo án & Video động tác" data-subtitle="Học kỹ thuật step-by-step, sơ đồ sân SVG, flashcard và trắc nghiệm">
+  <div class="app-layout">
+    <aside class="sidebar" id="appSidebar" aria-label="Thanh điều hướng chính"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="main-wrapper">
+      <header class="topbar" id="appTopbar"></header>
+
+      <main class="main-content">
+        <section class="page-header">
+          <div class="page-header-info">
+            <h1>Học giáo án tuần trực quan</h1>
+            <p>Kết hợp điều khiển video theo giai đoạn động tác, sơ đồ sân SVG tương tác, flashcard và trắc nghiệm lỗi thường gặp.</p>
+          </div>
+          <div class="page-actions">
+            <select id="lessonPlanSelect" class="form-select" aria-label="Chọn giáo án tuần"></select>
+            <button type="button" class="btn btn-outline" id="lessonViewErrorBtn">Mô phỏng lỗi tải</button>
+          </div>
+        </section>
+
+        <div id="lessonPlanInfoContainer"></div>
+
+        <section class="grid-dashboard section-spacer">
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">1. Video động tác điều khiển Step-by-Step</h2>
+                <p class="card-subtitle" id="videoMoveSubtitle">Chọn giai đoạn động tác và tốc độ phát phù hợp</p>
+              </div>
+              <span class="badge badge-primary" id="videoSpeedBadge">1x</span>
+            </div>
+            <div class="card-body">
+              <div class="video-stage">
+                <div class="flex-between flex-wrap">
+                  <div>
+                    <span class="badge badge-info" id="videoPhaseBadge">Giai đoạn 1/4</span>
+                    <h3 id="videoPhaseTitle" style="color: #ffffff; margin-top: 0.5rem;">Tư thế chuẩn bị</h3>
+                  </div>
+                  <span id="videoTimeText" style="font-variant-numeric: tabular-nums; font-weight: 700; color: #6ee7b7;">00:00 / 00:40</span>
+                </div>
+                <p id="videoPhaseDesc" style="color: #cbd5e1; margin-top: 0.5rem; font-size: 0.9rem;">
+                  Đứng chân rộng bằng vai, hạ nhẹ trọng tâm, mắt hướng về phía trước.
+                </p>
+                <div class="video-timeline-bar">
+                  <div class="video-timeline-fill" id="videoTimelineFill"></div>
+                </div>
+                <div class="flex-between flex-wrap" style="gap: 0.75rem;">
+                  <div class="phase-btn-group">
+                    <button type="button" class="btn btn-primary btn-sm" id="videoPlayPauseBtn">Play</button>
+                    <button type="button" class="btn btn-outline btn-sm" id="videoResetBtn" style="color: #f8fafc; border-color: rgba(255,255,255,0.35);">Về đầu</button>
+                  </div>
+                  <div class="speed-btn-group" role="group" aria-label="Chọn tốc độ phát">
+                    <button type="button" class="btn btn-outline btn-sm speed-btn" data-speed="0.5" style="color: #f8fafc; border-color: rgba(255,255,255,0.3);">0.5x</button>
+                    <button type="button" class="btn btn-outline btn-sm speed-btn is-active" data-speed="1" style="color: #f8fafc; border-color: rgba(255,255,255,0.3);">1x</button>
+                    <button type="button" class="btn btn-outline btn-sm speed-btn" data-speed="1.5" style="color: #f8fafc; border-color: rgba(255,255,255,0.3);">1.5x</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="section-spacer">
+                <p class="form-label">Nhảy nhanh tới từng giai đoạn động tác:</p>
+                <div class="phase-btn-group" id="videoPhaseButtons">
+                  <button type="button" class="btn btn-outline btn-sm phase-btn is-active" data-phase="0">1. Tư thế chuẩn bị</button>
+                  <button type="button" class="btn btn-outline btn-sm phase-btn" data-phase="1">2. Đưa vợt / chân</button>
+                  <button type="button" class="btn btn-outline btn-sm phase-btn" data-phase="2">3. Tiếp xúc cầu / bóng</button>
+                  <button type="button" class="btn btn-outline btn-sm phase-btn" data-phase="3">4. Kết thúc</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">2. Sơ đồ sân tập SVG tương tác</h2>
+                <p class="card-subtitle">Di chuột hoặc chạm vào các điểm mốc để xem hướng dẫn vị trí và hướng di chuyển</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="court-tab-group" style="margin-bottom: 0.9rem;" role="tablist" aria-label="Chọn loại sân tập">
+                <button type="button" class="btn btn-outline btn-sm court-tab-btn is-active" data-court="badminton">Sân Cầu lông</button>
+                <button type="button" class="btn btn-outline btn-sm court-tab-btn" data-court="football">Sân Bóng đá cơ bản</button>
+                <button type="button" class="btn btn-outline btn-sm court-tab-btn" data-court="volleyball">Sân Bóng chuyền</button>
+                <button type="button" class="btn btn-outline btn-sm court-tab-btn" data-court="track">Đường chạy Điền kinh</button>
+              </div>
+
+              <div class="svg-diagram-wrapper" id="courtSvgWrapper">
+                <div class="svg-tooltip" id="courtSvgTooltip"></div>
+                <svg id="courtSvgCanvas" viewBox="0 0 600 320" width="100%" height="auto" role="img" aria-label="Sơ đồ sân tập tương tác"></svg>
+              </div>
+              <p class="text-sm text-muted mt-xs" id="courtActiveNote">
+                Chạm vào điểm mốc màu cam trên sân để xem chi tiết kỹ thuật.
+              </p>
+            </div>
+          </article>
+        </section>
+
+        <section class="card section-spacer">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">3. Thẻ Flashcard kỹ thuật (Nhấn để lật)</h2>
+              <p class="card-subtitle">Ghi nhớ nhanh điểm mấu chốt và lỗi sai cần tránh ở 4 môn trọng tâm</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="flashcard-grid" id="studentFlashcardGrid"></div>
+          </div>
+        </section>
+
+        <section class="card section-spacer">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Trắc nghiệm nhanh ôn lỗi thường gặp</h2>
+              <p class="card-subtitle">Chọn đáp án đúng cho 4 câu hỏi và chấm điểm ngay</p>
+            </div>
+            <span class="badge badge-info" id="quizResultBadge">Chưa nộp bài</span>
+          </div>
+          <div class="card-body">
+            <form id="studentQuizForm">
+              <div id="studentQuizList"></div>
+              <div class="flex-between flex-wrap">
+                <button type="submit" class="btn btn-primary" id="quizSubmitBtn">Chấm điểm ngay</button>
+                <button type="button" class="btn btn-outline" id="quizResetBtn">Làm lại trắc nghiệm</button>
+              </div>
+            </form>
+            <div id="quizFeedbackBox" class="hidden" style="margin-top: 1rem;"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/student.js"></script>
+</body>
+</html>

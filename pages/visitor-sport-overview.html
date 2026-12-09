@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giới thiệu 7 môn thể chất THPT - SportCoach</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="visitor-sport-overview" data-role-required="any" data-title="7 môn thể chất THPT" data-subtitle="Khám phá chương trình Giáo dục thể chất phổ thông">
+  <div class="app-layout">
+    <aside class="sidebar" id="appSidebar" aria-label="Thanh điều hướng chính"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="main-wrapper">
+      <header class="topbar" id="appTopbar"></header>
+
+      <main class="main-content">
+        <section class="page-header">
+          <div class="page-header-info">
+            <h1>Danh sách 7 môn thể chất bậc THPT</h1>
+            <p>Tìm hiểu mục tiêu rèn luyện và tiêu chí kỹ thuật của từng môn học trong chương trình SportCoach.</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn btn-outline" id="visitorOverviewErrorBtn">Mô phỏng lỗi tải</button>
+            <a href="visitor-clip-preview.html" class="btn btn-outline">Xem video mẫu</a>
+            <a href="login.html" class="btn btn-primary">Đăng nhập học tập</a>
+          </div>
+        </section>
+
+        <section class="filter-bar" aria-label="Tìm kiếm và lọc môn học">
+          <div class="filter-item filter-search">
+            <label class="form-label" for="visitorSportSearch">Tìm kiếm môn thể thao</label>
+            <input type="search" id="visitorSportSearch" class="form-control" placeholder="Nhập tên môn hoặc kỹ thuật (vd: Cầu lông, Điền kinh)...">
+          </div>
+          <div class="filter-item">
+            <label class="form-label" for="visitorGradeFilter">Khối lớp</label>
+            <select id="visitorGradeFilter" class="form-select">
+              <option value="all">Tất cả khối 10, 11, 12</option>
+              <option value="10">Khối 10</option>
+              <option value="11">Khối 11</option>
+              <option value="12">Khối 12</option>
+            </select>
+          </div>
+          <div class="filter-item">
+            <label class="form-label" for="visitorStatusFilter">Trạng thái môn</label>
+            <select id="visitorStatusFilter" class="form-select">
+              <option value="all">Tất cả</option>
+              <option value="active">Đang giảng dạy</option>
+              <option value="disabled">Tạm ẩn</option>
+            </select>
+          </div>
+          <div class="filter-actions">
+            <button type="button" class="btn btn-outline" id="visitorSportResetBtn">Đặt lại</button>
+          </div>
+        </section>
+
+        <section id="visitorSportsContainer" aria-label="Danh sách môn thể chất"></section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/visitor.js"></script>
+</body>
+</html>

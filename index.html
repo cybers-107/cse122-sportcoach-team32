@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SportCoach - Hệ thống hỗ trợ giảng dạy và học tập Giáo dục thể chất THPT</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .hero-banner {
+      background: linear-gradient(135deg, var(--color-primary), #047857);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 2.25rem 2rem;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 1.5rem;
+    }
+    .hero-badge {
+      display: inline-block;
+      background-color: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      padding: 0.3rem 0.75rem;
+      border-radius: var(--radius-full);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 0.9rem;
+    }
+    .hero-title {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 0.75rem;
+      color: #ffffff;
+    }
+    .hero-desc {
+      font-size: 1rem;
+      max-width: 680px;
+      color: #ecfdf5;
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .hero-btn-light {
+      background-color: #ffffff;
+      color: #065f46;
+      font-weight: 700;
+    }
+    .hero-btn-light:hover {
+      background-color: #ecfdf5;
+    }
+    .hero-btn-outline {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+    }
+    .hero-btn-outline:hover {
+      background-color: rgba(255, 255, 255, 0.22);
+    }
+    @media (max-width: 576px) {
+      .hero-banner {
+        padding: 1.5rem 1.25rem;
+      }
+      .hero-title {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body data-page="index" data-role-required="any" data-title="Trang chủ SportCoach" data-subtitle="Hệ thống hỗ trợ giảng dạy và học tập môn Giáo dục thể chất THPT">
+  <div class="app-layout">
+    <aside class="sidebar" id="appSidebar" aria-label="Thanh điều hướng chính"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="main-wrapper">
+      <header class="topbar" id="appTopbar"></header>
+
+      <main class="main-content">
+        <section class="hero-banner" aria-label="Giới thiệu SportCoach">
+          <span class="hero-badge">CSE122 · Giáo dục thể chất THPT</span>
+          <h1 class="hero-title">SportCoach – Đồng hành rèn luyện thể chất học đường</h1>
+          <p class="hero-desc">
+            Nền tảng số hỗ trợ giáo viên và học sinh khối 10, 11, 12 học tập trực quan 7 môn thể thao THPT:
+            xem video động tác từng bước, sơ đồ sân tập tương tác SVG, ghi nhật ký tập luyện và theo dõi biểu đồ tiến độ.
+          </p>
+          <div class="hero-actions">
+            <a href="pages/login.html" class="btn hero-btn-light">Đăng nhập ngay</a>
+            <a href="pages/register.html" class="btn hero-btn-outline">Đăng ký tài khoản</a>
+            <a href="pages/visitor-sport-overview.html" class="btn btn-accent">Xem thử dành cho Khách</a>
+          </div>
+        </section>
+
+        <section class="grid grid-3" aria-label="Tính năng nổi bật">
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Khám phá 7 môn THPT</h2>
+                <p class="card-subtitle">Dành cho Khách tham quan</p>
+              </div>
+              <span class="badge badge-info">Công khai</span>
+            </div>
+            <div class="card-body">
+              <p class="text-sm text-muted">
+                Tìm hiểu chương trình Cầu lông, Bóng đá cơ bản, Điền kinh, Bóng chuyền, Bóng rổ, Đá cầu và Thể dục nhịp điệu.
+              </p>
+            </div>
+            <div class="card-footer">
+              <a href="pages/visitor-sport-overview.html" class="btn btn-outline btn-sm">Xem danh sách môn</a>
+              <a href="pages/visitor-clip-preview.html" class="btn btn-ghost btn-sm">Xem clip mẫu</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Học trực quan & Nhật ký</h2>
+                <p class="card-subtitle">Dành cho Học sinh</p>
+              </div>
+              <span class="badge badge-primary">Học sinh</span>
+            </div>
+            <div class="card-body">
+              <p class="text-sm text-muted">
+                Điều khiển video theo giai đoạn động tác, tương tác sơ đồ sân SVG, ôn flashcard, trắc nghiệm và bấm giờ tập luyện.
+              </p>
+            </div>
+            <div class="card-footer">
+              <a href="pages/login.html" class="btn btn-primary btn-sm">Vào góc Học sinh</a>
+              <a href="pages/visitor-sport-feedback.html" class="btn btn-ghost btn-sm">Gửi góp ý</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Giáo án & Đánh giá</h2>
+                <p class="card-subtitle">Giáo viên & Quản trị</p>
+              </div>
+              <span class="badge badge-accent">Quản lý</span>
+            </div>
+            <div class="card-body">
+              <p class="text-sm text-muted">
+                Soạn giáo án tuần, quản lý kho video động tác, chấm điểm kỹ thuật thang 10 và cấu hình 7 môn thể thao toàn trường.
+              </p>
+            </div>
+            <div class="card-footer">
+              <a href="pages/login.html" class="btn btn-outline btn-sm">Đăng nhập nhanh</a>
+              <a href="pages/profile.html" class="btn btn-ghost btn-sm">Hồ sơ cá nhân</a>
+            </div>
+          </article>
+        </section>
+
+        <section class="card section-spacer">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Lối tắt trải nghiệm nhanh</h2>
+              <p class="card-subtitle">Chọn mục bạn muốn truy cập ngay không cần cấu hình phức tạp</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="flex-between flex-wrap">
+              <div class="hero-actions">
+                <a href="pages/visitor-sport-overview.html" class="btn btn-outline btn-sm">7 môn thể chất THPT</a>
+                <a href="pages/visitor-clip-preview.html" class="btn btn-outline btn-sm">Video động tác công khai</a>
+                <a href="pages/visitor-sport-feedback.html" class="btn btn-outline btn-sm">Góp ý môn thể thao</a>
+              </div>
+              <div class="hero-actions">
+                <a href="pages/forgot-password.html" class="btn btn-ghost btn-sm">Quên mật khẩu?</a>
+                <a href="pages/login.html" class="btn btn-secondary btn-sm">Đăng nhập tài khoản mẫu</a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

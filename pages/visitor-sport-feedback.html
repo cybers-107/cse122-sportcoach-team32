@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Góp ý môn thể thao - SportCoach</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="visitor-sport-feedback" data-role-required="any" data-title="Góp ý môn thể thao" data-subtitle="Đề xuất môn học hoặc bài tập mới cho SportCoach">
+  <div class="app-layout">
+    <aside class="sidebar" id="appSidebar" aria-label="Thanh điều hướng chính"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="main-wrapper">
+      <header class="topbar" id="appTopbar"></header>
+
+      <main class="main-content">
+        <section class="page-header">
+          <div class="page-header-info">
+            <h1>Góp ý môn thể thao &amp; bài tập mới</h1>
+            <p>Khách tham quan và học sinh có thể đề xuất thêm nội dung rèn luyện hoặc video hướng dẫn mới.</p>
+          </div>
+          <div class="page-actions">
+            <a href="visitor-sport-overview.html" class="btn btn-outline">Xem 7 môn THPT</a>
+          </div>
+        </section>
+
+        <section class="grid-dashboard">
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Gửi góp ý mới</h2>
+                <p class="card-subtitle">Điền thông tin đề xuất để tổ GDTC tiếp nhận</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <form id="visitorFeedbackForm" novalidate>
+                <div class="form-group" id="fbSenderGroup">
+                  <label class="form-label" for="fbSenderName">Họ tên người gửi <span class="form-required">*</span></label>
+                  <input type="text" id="fbSenderName" class="form-control" placeholder="vd: Nguyễn Minh Khôi" required>
+                  <p class="form-error hidden" id="fbSenderError">Vui lòng nhập họ tên ít nhất 2 ký tự.</p>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group" id="fbSportGroup">
+                    <label class="form-label" for="fbSportName">Môn thể thao liên quan <span class="form-required">*</span></label>
+                    <select id="fbSportName" class="form-select" required>
+                      <option value="">-- Chọn môn thể thao --</option>
+                      <option value="Cầu lông">Cầu lông</option>
+                      <option value="Bóng đá cơ bản">Bóng đá cơ bản</option>
+                      <option value="Điền kinh">Điền kinh</option>
+                      <option value="Bóng chuyền">Bóng chuyền</option>
+                      <option value="Bóng rổ">Bóng rổ</option>
+                      <option value="Đá cầu">Đá cầu</option>
+                      <option value="Thể dục nhịp điệu">Thể dục nhịp điệu</option>
+                      <option value="Đề xuất môn mới">Đề xuất môn mới</option>
+                    </select>
+                    <p class="form-error hidden" id="fbSportError">Vui lòng chọn môn thể thao.</p>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="fbTopic">Loại góp ý</label>
+                    <select id="fbTopic" class="form-select">
+                      <option value="Bài tập mới">Đề xuất bài tập mới</option>
+                      <option value="Video hướng dẫn">Bổ sung video hướng dẫn</option>
+                      <option value="Cải thiện giao diện">Cải thiện trải nghiệm</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group" id="fbContentGroup">
+                  <label class="form-label" for="fbContent">Nội dung góp ý <span class="form-required">*</span></label>
+                  <textarea id="fbContent" class="form-textarea" placeholder="Mô tả bài tập hoặc góp ý chi tiết (tối thiểu 10 ký tự)..." required></textarea>
+                  <p class="form-error hidden" id="fbContentError">Nội dung góp ý cần ít nhất 10 ký tự.</p>
+                </div>
+
+                <button type="submit" class="btn btn-primary" id="fbSubmitBtn">Gửi góp ý</button>
+              </form>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Danh sách góp ý đã gửi</h2>
+                <p class="card-subtitle">Cập nhật trực tiếp từ bộ nhớ trình duyệt</p>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="fbReloadBtn">Làm mới</button>
+            </div>
+            <div class="card-body" id="visitorFeedbackListContainer"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/visitor.js"></script>
+</body>
+</html>

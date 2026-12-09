@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tổng quan học tập - SportCoach</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="student-dashboard" data-role-required="student" data-title="Tổng quan học tập" data-subtitle="Lịch tập tuần, bài tập chưa hoàn thành và điểm kỹ thuật mới nhất">
+  <div class="app-layout">
+    <aside class="sidebar" id="appSidebar" aria-label="Thanh điều hướng chính"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="main-wrapper">
+      <header class="topbar" id="appTopbar"></header>
+
+      <main class="main-content">
+        <section class="page-header">
+          <div class="page-header-info">
+            <h1>Bảng điều khiển Học sinh</h1>
+            <p id="studentWelcomeText">Theo dõi lịch tập tuần theo môn, nhiệm vụ cần hoàn thành và kết quả chấm kỹ thuật.</p>
+          </div>
+          <div class="page-actions">
+            <a href="profile.html" class="btn btn-outline">Hồ sơ cá nhân</a>
+            <button type="button" class="btn btn-outline" id="studentDashErrorBtn">Mô phỏng lỗi tải</button>
+            <button type="button" class="btn btn-outline" id="studentDashRefreshBtn">Làm mới</button>
+            <a href="student-training-log.html" class="btn btn-primary">Ghi nhật ký tập</a>
+          </div>
+        </section>
+
+        <section class="grid grid-4" id="studentStatsGrid" aria-label="Chỉ số học tập"></section>
+
+        <section class="grid-dashboard section-spacer">
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Lịch tập tuần theo môn</h2>
+                <p class="card-subtitle">Các giáo án đang áp dụng cho khối lớp của bạn</p>
+              </div>
+              <a href="student-lesson-view.html" class="btn btn-outline btn-sm">Vào học giáo án</a>
+            </div>
+            <div class="card-body" id="studentWeeklyScheduleContainer"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Bài tập &amp; Nhật ký chưa hoàn thành</h2>
+                <p class="card-subtitle">Nhiệm vụ đang chờ thực hiện hoặc chờ giáo viên chấm</p>
+              </div>
+              <a href="student-training-log.html" class="btn btn-secondary btn-sm">Cập nhật ngay</a>
+            </div>
+            <div class="card-body" id="studentPendingTasksContainer"></div>
+          </article>
+        </section>
+
+        <section class="grid-dashboard section-spacer">
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Điểm kỹ thuật mới nhất</h2>
+                <p class="card-subtitle">Kết quả đánh giá thang 10 từ giáo viên GDTC</p>
+              </div>
+              <a href="student-progress.html" class="btn btn-outline btn-sm">Xem biểu đồ tiến độ</a>
+            </div>
+            <div class="card-body" id="studentLatestScoresContainer"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Thông báo học tập</h2>
+                <p class="card-subtitle">Nhắc nhở lịch tập và phản hồi mới nhất</p>
+              </div>
+              <a href="notifications.html" class="btn btn-ghost btn-sm">Xem tất cả</a>
+            </div>
+            <div class="card-body" id="studentNotificationsContainer"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/student.js"></script>
+</body>
+</html>
