@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bảng điều khiển Giáo viên — SportCoach</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lexend:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="teacher-dashboard" data-role="teacher">
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="app-main">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="page-content">
+        <section class="role-hero-monolith">
+          <div class="page-banner">
+            <div class="role-hero-copy">
+              <div class="role-hero-ribbon"><span>Ban Huấn Luyện • Ngọn Lửa Hoàng Hôn</span></div>
+              <h1 id="tc-welcome-title">Chào Giáo viên</h1>
+              <p id="tc-welcome-meta">Tổ Thể dục THPT • Định mức chuẩn 2 tiết / tuần</p>
+              <div class="role-hero-actions">
+                <a class="btn btn-accent" href="teacher-lesson-plan.html">Soạn giáo án tuần (2 tiết)</a>
+                <a class="btn btn-glass" href="teacher-skill-grading.html">Chấm bài thực hành</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="role-kpi-dock">
+            <div class="stat-card">
+              <span class="stat-label">Tổng học sinh theo dõi</span>
+              <span class="stat-value" id="tc-stat-students">0</span>
+              <span class="stat-sub">Khối 10 – 11 – 12</span>
+            </div>
+            <div class="stat-card accent">
+              <span class="stat-label">Bài tự tập chờ chấm</span>
+              <span class="stat-value" id="tc-stat-pending">0</span>
+              <span class="stat-sub">Gửi từ Gương Camera HUD</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Giáo án tuần (2 tiết)</span>
+              <span class="stat-value" id="tc-stat-plans">0</span>
+              <span class="stat-sub">Tiết 1: 3D • Tiết 2: Thực hành</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Giải đấu trường</span>
+              <span class="stat-value" id="tc-stat-tournaments">0</span>
+              <span class="stat-sub">Lịch thi đấu đồng bộ</span>
+            </div>
+          </div>
+        </section>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Điểm tự tập luyện học sinh gửi lên gần đây</h2>
+            <a class="btn btn-soft btn-sm" href="teacher-skill-grading.html">Mở bảng chấm điểm</a>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Học sinh</th>
+                  <th>Môn học</th>
+                  <th>Bài kỹ thuật</th>
+                  <th>Điểm tự chấm</th>
+                  <th>Trạng thái</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="tc-recent-submissions"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/teacher.js"></script>
+</body>
+</html>
