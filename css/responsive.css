@@ -1,0 +1,362 @@
+@media (max-width: 1120px) {
+  .lesson-workspace,
+  .practice-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-4,
+  .season-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 920px) {
+  .hero-grid,
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-2,
+  .form-row,
+  .form-row-3,
+  .biomech-grid,
+  .equipment-legend {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    transform: translateX(-100%);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .app-main {
+    margin-left: 0;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .public-nav {
+    display: none;
+  }
+
+  .sport-world-shell {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-title {
+    font-size: 2rem;
+  }
+
+  .quick-login-row,
+  .hero-stat-strip,
+  .grid-4,
+  .season-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .page-content {
+    padding: 14px;
+  }
+
+  .topbar {
+    padding: 8px 14px;
+  }
+
+  .user-chip .user-chip-name {
+    display: none;
+  }
+
+  .filter-bar .form-control {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .impersonate-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+
+@media (max-width: 1120px) {
+  .role-kpi-dock {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .role-kpi-dock .stat-card:nth-child(2) {
+    border-right: none;
+  }
+
+  .role-kpi-dock .stat-card:nth-child(1),
+  .role-kpi-dock .stat-card:nth-child(2) {
+    border-bottom: 1px solid var(--role-panel-divider);
+  }
+
+  body[data-role="student"] .role-hero-monolith .page-banner,
+  body[data-role="teacher"] .role-hero-monolith .page-banner,
+  body[data-role="admin"] .role-hero-monolith .page-banner {
+    background-image: linear-gradient(90deg, rgba(2, 6, 23, 0.86) 0%, rgba(2, 6, 23, 0.68) 58%, rgba(2, 6, 23, 0.25) 100%), var(--role-art-img);
+  }
+}
+
+@media (max-width: 920px) {
+  .topbar-theme-chip {
+    display: none;
+  }
+
+  .role-hero-monolith .page-banner {
+    min-height: 240px;
+    padding: 26px 22px;
+  }
+
+  .role-hero-monolith .page-banner h1 {
+    font-size: 1.68rem;
+  }
+
+  .auth-triptych {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-trip-pane {
+    transform: none;
+    border-right: none;
+  }
+
+  .auth-trip-pane.pane-teacher,
+  .auth-trip-pane.pane-admin {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  body[data-role] .page-content {
+    padding: 14px 12px 26px;
+  }
+
+  body[data-role] .topbar {
+    padding: 8px 14px;
+  }
+
+  .role-kpi-dock {
+    grid-template-columns: 1fr;
+  }
+
+  body[data-role] .role-kpi-dock .stat-card {
+    border-right: none;
+    border-bottom: 1px solid var(--role-panel-divider);
+  }
+
+  body[data-role] .role-kpi-dock .stat-card:last-child {
+    border-bottom: none;
+  }
+
+  .role-sub-banner {
+    min-height: 104px;
+    padding: 16px 18px;
+  }
+
+  .role-sub-banner h2 {
+    font-size: 1.28rem;
+  }
+}
+
+
+@media (max-width: 1180px) {
+  .g-mosaic-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .g-mosaic-grid .scenic-card:first-child {
+    grid-column: span 2;
+  }
+
+  .g-hero-blade-volt {
+    clip-path: polygon(0 0, 58% 0, 49% 100%, 0 100%);
+  }
+
+  .g-hero-blade-orange {
+    clip-path: polygon(0 0, 57.2% 0, 48.2% 100%, 0 100%);
+  }
+
+  .g-hero-slab-black {
+    clip-path: polygon(0 0, 55.6% 0, 46.6% 100%, 0 100%);
+  }
+}
+
+@media (max-width: 960px) {
+  .g-hero {
+    min-height: auto;
+  }
+
+  .g-hero-blade-volt,
+  .g-hero-blade-orange,
+  .g-hero-slab-black,
+  .g-hero-wedge-blue,
+  .g-hero-wedge-volt {
+    display: none;
+  }
+
+  .g-hero-stage {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .g-hero-left {
+    background: #0a0d14;
+    border-bottom: 8px solid #ff4d00;
+    padding: 36px 22px;
+  }
+
+  .g-hero-right {
+    background: #ffffff;
+    padding: 28px 18px 34px;
+    overflow: hidden;
+  }
+
+  .g-car-stage {
+    min-height: 290px;
+  }
+
+  .g-car-mover {
+    margin-left: 0;
+    width: 100%;
+    max-width: 640px;
+  }
+
+  .g-hero-supercar {
+    width: 100%;
+  }
+
+  .g-car-plate {
+    width: 78%;
+    height: 66%;
+    right: 11%;
+    top: 14%;
+  }
+
+  .g-hud-bar {
+    height: auto;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .g-hud-cell {
+    padding: 16px 20px;
+    border-bottom: 1px solid #222a3b;
+  }
+
+  .g-modes,
+  .g-tactics {
+    grid-template-columns: 1fr;
+  }
+
+  .g-mode-slab {
+    border-right: none;
+    border-bottom: 3px solid #0a0d14;
+    min-height: 240px;
+    padding: 34px 24px;
+  }
+
+  .g-tactics-right {
+    border-left: none;
+    border-top: 3px solid #0a0d14;
+  }
+}
+
+@media (max-width: 600px) {
+  body[data-page="home"] .public-header .container.public-header-inner {
+    padding-left: 16px;
+  }
+
+  body[data-page="home"] .public-actions .btn {
+    padding: 0 14px;
+    font-size: 0.74rem;
+  }
+
+  .g-hud-bar,
+  .g-mosaic-grid,
+  .g-tac-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .g-tac-cta-orange {
+    border-right: none;
+    border-bottom: 2px solid #0a0d14;
+  }
+
+  .g-mosaic-grid .scenic-card:first-child {
+    grid-column: span 1;
+  }
+
+  .g-display-title {
+    font-size: 3rem;
+  }
+}
+
+
+@media (max-width: 1200px) {
+  .g-side-rail {
+    display: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .g-hud-bar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .g-modes {
+    flex-direction: column;
+  }
+
+  .g-modes:hover .g-mode-slab,
+  .g-modes .g-mode-slab:hover {
+    flex-grow: 1;
+    filter: none;
+  }
+
+  .g-car-plate-back {
+    width: 80%;
+    height: 66%;
+    right: 8%;
+    top: 19%;
+  }
+
+  .g-car-speedlines {
+    clip-path: none;
+  }
+
+  .g-hud-corner,
+  .g-roster-chev {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .g-hud-bar {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+@media (max-width: 960px) {
+  .g-hero-blade-cyan,
+  .g-hero-wedge-accent,
+  .g-hero-sunrays {
+    display: none;
+  }
+
+  .g-car-body {
+    width: 100%;
+  }
+
+  .g-car-sparks {
+    clip-path: none;
+  }
+}
