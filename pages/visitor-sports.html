@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>7 môn GDTC THPT — SportCoach</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lexend:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="visitor-sports" class="halftone-bg">
+  <header class="public-header" id="public-header"></header>
+
+  <main class="container section-block">
+    <div class="page-banner">
+      <div>
+        <h1>Chương trình 7 môn Giáo dục thể chất THPT</h1>
+        <p>Định mức chuẩn 2 tiết / tuần cho toàn bộ 7 môn (Tiết 1: Phân tích kỹ thuật &amp; Mô phỏng 3D • Tiết 2: Thực hành sân bãi &amp; Chấm điểm) đồng bộ bản đồ sân SVG toàn trường.</p>
+      </div>
+      <a class="btn btn-accent" href="login.html">Đăng nhập để tự tập &amp; Chấm điểm</a>
+    </div>
+
+    <div class="card mb-16">
+      <div class="flex-between mb-16">
+        <h2 class="card-title" id="visitor-court-title">Sơ đồ sân nghệ thuật</h2>
+        <span class="badge badge-brand">Bản đồ sân kỹ thuật số SVG</span>
+      </div>
+      <div class="grid-2" style="align-items:center;">
+        <div id="visitor-court-preview"></div>
+        <div>
+          <h3 class="mb-16">Thiết bị bố trí trên sân tập</h3>
+          <div class="equipment-legend" id="visitor-court-legend" style="grid-template-columns:1fr;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <input type="text" id="visitor-sport-search" class="form-control" placeholder="Tìm nhanh môn học (ví dụ: Cầu lông, Bóng rổ, Điền kinh...)">
+    </div>
+
+    <div class="grid-3" id="visitor-sports-list"></div>
+  </main>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/visitor.js"></script>
+</body>
+</html>
