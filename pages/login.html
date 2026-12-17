@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng nhập — SportCoach</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lexend:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="login" class="halftone-bg">
+  <main class="auth-page">
+    <div class="auth-triptych" aria-hidden="true">
+      <div class="auth-trip-pane pane-student"></div>
+      <div class="auth-trip-pane pane-teacher"></div>
+      <div class="auth-trip-pane pane-admin"></div>
+    </div>
+    <div class="auth-card">
+      <div class="auth-header">
+        <a class="brand" href="../index.html" style="justify-content:center;">
+          <span class="brand-mark">SC</span>
+          <span>Sport<span class="accent">Coach</span></span>
+        </a>
+        <h1>Đăng nhập SportCoach</h1>
+        <p>Vào phân hệ Học sinh, Giáo viên hoặc Quản trị viên nhà trường</p>
+      </div>
+
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="login-email">Email tài khoản</label>
+          <input type="email" id="login-email" class="form-control" placeholder="ví dụ: hs@sportcoach.vn" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="login-password">Mật khẩu</label>
+          <input type="password" id="login-password" class="form-control" placeholder="Nhập mật khẩu (mặc định: 123)" required>
+          <div class="form-error" id="login-error" role="alert"></div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Đăng nhập hệ thống</button>
+      </form>
+
+      <div class="auth-divider">Đăng nhập nhanh 1 chạm</div>
+      <div class="quick-login-row">
+        <button type="button" class="btn btn-soft btn-sm" data-quick-role="student">Học sinh</button>
+        <button type="button" class="btn btn-outline btn-sm" data-quick-role="teacher">Giáo viên</button>
+        <button type="button" class="btn btn-accent btn-sm" data-quick-role="admin">Quản trị viên</button>
+      </div>
+
+      <div class="card mt-16" style="padding:12px;background:var(--surface-alt);font-size:0.82rem;box-shadow:none;">
+        <div><strong>Học sinh:</strong> hs@sportcoach.vn • Mật khẩu: <strong>123</strong></div>
+        <div><strong>Giáo viên:</strong> gv@sportcoach.vn • Mật khẩu: <strong>123</strong></div>
+        <div><strong>Quản trị viên:</strong> admin@sportcoach.vn • Mật khẩu: <strong>123</strong></div>
+      </div>
+
+      <div class="auth-links">
+        <a href="forgot-password.html">Quên mật khẩu?</a>
+        <a href="register.html">Tạo tài khoản Học sinh</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/auth.js"></script>
+</body>
+</html>
