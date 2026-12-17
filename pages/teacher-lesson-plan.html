@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giáo án bài giảng (2 tiết / tuần) — SportCoach</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lexend:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="teacher-lesson-plan" data-role="teacher">
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="app-main">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="page-content">
+        <div class="card mb-16">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" id="lp-form-heading">Soạn giáo án tuần mới (2 tiết / tuần)</h2>
+              <p class="text-sm text-muted">Cấu trúc chuẩn GDTC THPT gồm Tiết 1 (Phân tích kỹ thuật &amp; Mô phỏng 3D) và Tiết 2 (Thực hành sân bãi &amp; Chấm điểm).</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="lp-cancel-edit" style="display:none;">Hủy chỉnh sửa</button>
+          </div>
+          <form id="lp-form">
+            <input type="hidden" id="lp-edit-id">
+            <div class="form-row-3">
+              <div class="form-group">
+                <label class="form-label" for="lp-sport">Môn học</label>
+                <select id="lp-sport" class="form-control"></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="lp-grade">Khối lớp</label>
+                <select id="lp-grade" class="form-control">
+                  <option value="10">Khối 10</option>
+                  <option value="11" selected>Khối 11</option>
+                  <option value="12">Khối 12</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="lp-week">Tuần học (Định mức 2 tiết / tuần)</label>
+                <input type="text" id="lp-week" class="form-control" value="Tuần 4" placeholder="Ví dụ: Tuần 4" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="lp-title">Tên chủ đề giáo án tuần</label>
+              <input type="text" id="lp-title" class="form-control" placeholder="Ví dụ: Tuần 4 — Kỹ thuật bật nhảy đập cầu Smash qua lưới (2 tiết / tuần)" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="lp-objectives">Mục tiêu kiến thức &amp; kỹ năng tuần học</label>
+              <textarea id="lp-objectives" class="form-control" placeholder="Yêu cầu góc độ khớp, cảm giác bóng/cầu và thể lực học sinh cần đạt sau 2 tiết..." required></textarea>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="lp-session1">Tiết 1: Phân tích kỹ thuật &amp; Mô phỏng 3D</label>
+                <textarea id="lp-session1" class="form-control" placeholder="Khởi động chung, trình chiếu sân khấu 3D tốc độ 0.25x – 0.5x, phân tích 3 pha chuẩn Sikana và tập không bóng theo nhóm..." required></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="lp-session2">Tiết 2: Thực hành sân bãi &amp; Chấm điểm</label>
+                <textarea id="lp-session2" class="form-control" placeholder="Bố trí thiết bị theo bản đồ sân SVG, thực hành phối hợp cặp đôi, bật Gương Camera HUD tự chấm và GV kiểm tra thang 10..." required></textarea>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Lưu giáo án tuần (2 tiết / tuần)</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Danh sách giáo án tuần (2 tiết / tuần)</h2>
+            <div class="table-actions">
+              <select id="lp-filter-sport" class="form-control" style="width:auto;"></select>
+              <select id="lp-filter-grade" class="form-control" style="width:auto;">
+                <option value="all">Tất cả khối</option>
+                <option value="10">Khối 10</option>
+                <option value="11">Khối 11</option>
+                <option value="12">Khối 12</option>
+              </select>
+            </div>
+          </div>
+          <div id="lp-list"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/teacher.js"></script>
+</body>
+</html>
