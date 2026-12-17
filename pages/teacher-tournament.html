@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giải đấu thể thao trường — SportCoach</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lexend:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="teacher-tournament" data-role="teacher">
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="app-main">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="page-content">
+        <div class="card mb-16">
+          <h2 class="card-title mb-16">Thêm / Cập nhật lịch thi đấu giải thể thao trường</h2>
+          <form id="tn-form">
+            <input type="hidden" id="tn-edit-id">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="tn-name">Tên giải đấu / Lịch giao hữu</label>
+                <input type="text" id="tn-name" class="form-control" placeholder="Ví dụ: Giải Bóng chuyền chào mừng 26/3" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="tn-sport">Môn thi đấu</label>
+                <select id="tn-sport" class="form-control"></select>
+              </div>
+            </div>
+            <div class="form-row-3">
+              <div class="form-group">
+                <label class="form-label" for="tn-date">Ngày thi đấu</label>
+                <input type="date" id="tn-date" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="tn-time">Giờ khai mạc</label>
+                <input type="time" id="tn-time" class="form-control" value="07:30" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="tn-status">Trạng thái</label>
+                <select id="tn-status" class="form-control">
+                  <option value="Đang mở đăng ký">Đang mở đăng ký</option>
+                  <option value="Sắp diễn ra">Sắp diễn ra</option>
+                  <option value="Đã hoàn thành">Đã hoàn thành</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row-3">
+              <div class="form-group">
+                <label class="form-label" for="tn-venue">Địa điểm sân bãi</label>
+                <input type="text" id="tn-venue" class="form-control" placeholder="Nhà thi đấu đa năng" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="tn-teams">Các đội / Khối lớp tham gia</label>
+                <input type="text" id="tn-teams" class="form-control" placeholder="11A1 vs 11A2" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="tn-result">Kết quả / Ghi chú</label>
+                <input type="text" id="tn-result" class="form-control" placeholder="Chưa thi đấu">
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Lưu lịch giải đấu</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Lịch thi đấu thể thao cấp trường</h2>
+            <a class="btn btn-soft btn-sm" href="notifications.html">Đi tới trang Thông báo</a>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tên giải &amp; Đối tượng</th>
+                  <th>Môn</th>
+                  <th>Thời gian</th>
+                  <th>Địa điểm</th>
+                  <th>Trạng thái &amp; Kết quả</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="tn-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/teacher.js"></script>
+</body>
+</html>
