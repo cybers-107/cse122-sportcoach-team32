@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng ký tài khoản — SportCoach</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lexend:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="register" class="halftone-bg">
+  <main class="auth-page">
+    <div class="auth-triptych" aria-hidden="true">
+      <div class="auth-trip-pane pane-student"></div>
+      <div class="auth-trip-pane pane-teacher"></div>
+      <div class="auth-trip-pane pane-admin"></div>
+    </div>
+    <div class="auth-card">
+      <div class="auth-header">
+        <a class="brand" href="../index.html" style="justify-content:center;">
+          <span class="brand-mark">SC</span>
+          <span>Sport<span class="accent">Coach</span></span>
+        </a>
+        <h1>Đăng ký tài khoản Học sinh</h1>
+        <p>Bắt đầu hành trình chinh phục 7 môn Giáo dục thể chất THPT</p>
+      </div>
+
+      <form id="register-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="reg-name">Họ và tên</label>
+          <input type="text" id="reg-name" class="form-control" placeholder="Nguyễn Văn An" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reg-email">Email</label>
+          <input type="email" id="reg-email" class="form-control" placeholder="an.nguyen@sportcoach.vn" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="reg-grade">Khối lớp</label>
+            <select id="reg-grade" class="form-control">
+              <option value="10">Khối 10</option>
+              <option value="11" selected>Khối 11</option>
+              <option value="12">Khối 12</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-class">Tên lớp</label>
+            <input type="text" id="reg-class" class="form-control" placeholder="11A2" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reg-password">Mật khẩu</label>
+          <input type="password" id="reg-password" class="form-control" placeholder="Tối thiểu 3 ký tự" required>
+          <div class="form-error" id="register-error" role="alert"></div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Đăng ký &amp; Vào học ngay</button>
+      </form>
+
+      <div class="auth-links">
+        <a href="../index.html">Về trang chủ</a>
+        <a href="login.html">Đã có tài khoản? Đăng nhập</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/auth.js"></script>
+</body>
+</html>
