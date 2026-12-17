@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sân khấu mô phỏng động tác 3D (7 môn) — SportCoach</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lexend:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="visitor-moves" class="halftone-bg">
+  <header class="public-header" id="public-header"></header>
+
+  <main class="container section-block">
+    <div class="sport-world-shell" id="visitor-world-shell" data-sport="badminton">
+      <div class="sport-world-vista" id="visitor-world-vista"></div>
+      <div class="sport-world-inner">
+        <div class="world-hero-bar">
+          <div>
+            <span class="scenic-pill gold">Sân khấu 3D Three.js • Vệt sáng &amp; Sóng xung kích</span>
+            <h1 class="mt-12" id="visitor-world-sport-title">Cầu lông — Sân khấu mô phỏng 3D</h1>
+            <p class="mt-12" id="visitor-world-sport-desc">Phân tích kỹ thuật 3 pha chuẩn Sikana xoay 360°, tua chậm 0.25x / 0.5x và quan sát góc độ khớp trực quan.</p>
+            <div class="world-session-tags">
+              <span class="scenic-pill gold">Định mức: 2 tiết / tuần</span>
+              <span class="scenic-pill">Tiết 1: Phân tích kỹ thuật &amp; Mô phỏng 3D</span>
+              <span class="scenic-pill">Tiết 2: Thực hành sân bãi &amp; Chấm điểm</span>
+            </div>
+          </div>
+          <a class="btn btn-accent" href="login.html">Đăng nhập mở Gương Camera HUD</a>
+        </div>
+
+        <div class="pill-tabs" id="visitor-sport-tabs"></div>
+
+        <div class="glass-panel mb-16">
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="visitor-lesson-select">Chọn kỹ thuật mô phỏng 3D trong môn</label>
+            <select id="visitor-lesson-select" class="form-control"></select>
+          </div>
+        </div>
+
+        <div class="lesson-workspace">
+          <div class="glass-panel">
+            <div id="visitor-motion-player"></div>
+            <h2 class="mt-16" id="visitor-lesson-title">Kỹ thuật mô phỏng 3D</h2>
+            <p class="text-muted mt-12" id="visitor-lesson-summary"></p>
+          </div>
+
+          <div class="glass-panel">
+            <h3 class="card-title mb-16">Phân rã 3 pha động tác chuẩn Sikana</h3>
+            <div class="step-list" id="visitor-step-buttons"></div>
+            <div class="step-detail-box" id="visitor-step-detail"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/motion-player.js"></script>
+  <script src="../js/modules/visitor.js"></script>
+</body>
+</html>

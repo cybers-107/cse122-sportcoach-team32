@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sân khấu 3D &amp; Tập luyện trực tiếp — SportCoach</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lexend:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="student-lesson" data-role="student">
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="app-main">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="page-content">
+        <div class="sport-world-shell" id="stu-world-shell" data-sport="badminton">
+          <div class="sport-world-vista" id="stu-world-vista"></div>
+          <div class="sport-world-inner">
+            <div class="world-hero-bar">
+              <div>
+                <span class="scenic-pill gold">Không gian sân đấu 3D liền một khối</span>
+                <h1 class="mt-12" id="stu-world-sport-title">Cầu lông • 2 tiết / tuần</h1>
+                <p class="mt-12" id="stu-world-sport-desc">Phân tích kỹ thuật 3 pha trên sân khấu 3D Three.js, luyện tập cùng Gương Camera HUD và tự chấm điểm thang 10.</p>
+                <div class="world-session-tags">
+                  <span class="scenic-pill gold">Tiết 1: Phân tích kỹ thuật &amp; Mô phỏng 3D</span>
+                  <span class="scenic-pill">Tiết 2: Thực hành sân bãi &amp; Chấm điểm</span>
+                </div>
+              </div>
+              <a class="btn btn-glass btn-sm" href="student-progress.html">Xem biểu đồ tiến độ 7 môn</a>
+            </div>
+
+            <div class="pill-tabs" id="stu-sport-tabs"></div>
+
+            <div class="glass-panel mb-16">
+              <div class="flex-between">
+                <div style="flex:1;min-width:240px;">
+                  <label class="form-label" for="stu-lesson-select">Chọn kỹ thuật mô phỏng 3D trong môn</label>
+                  <select id="stu-lesson-select" class="form-control"></select>
+                </div>
+                <span class="scenic-pill gold" id="stu-lesson-level">Cơ bản • 2 tiết / tuần</span>
+              </div>
+            </div>
+
+            <div class="lesson-workspace">
+              <div class="glass-panel">
+                <div id="stu-motion-player"></div>
+                <h2 class="mt-16" id="stu-lesson-title">Tên bài kỹ thuật</h2>
+                <p class="text-muted mt-12" id="stu-lesson-summary"></p>
+
+                <h3 class="mt-20 mb-16" style="font-size:1rem;">Lỗi sai thường gặp &amp; Cách khắc phục</h3>
+                <div id="stu-mistakes-list"></div>
+              </div>
+
+              <div class="glass-panel">
+                <div class="card-header">
+                  <h3 class="card-title">Phân rã 3 pha động tác chuẩn Sikana</h3>
+                  <span class="scenic-pill gold">Nhấn để tua pha</span>
+                </div>
+                <div class="step-list" id="stu-step-list"></div>
+                <div class="step-detail-box" id="stu-step-detail"></div>
+              </div>
+            </div>
+
+            <section class="practice-studio glass-panel">
+              <div class="flex-between">
+                <div>
+                  <span class="scenic-pill gold mb-16">Tiết 2 • Thực hành &amp; Chấm điểm trực tiếp</span>
+                  <h2>Gương tập luyện Camera HUD &amp; Tự chấm kỹ thuật</h2>
+                  <p class="text-sm text-muted">Bật webcam (hoặc dùng khung HUD mô phỏng) kèm tia quét &amp; lưới căn tư thế, bấm giờ hiệp tập, tích checklist và chấm điểm thang 10 đồng bộ ngay sang Giáo viên.</p>
+                </div>
+                <div style="text-align:right;">
+                  <div class="text-sm text-muted">Điểm dự kiến</div>
+                  <div class="score-big" id="stu-live-score-preview">0.0 / 10</div>
+                </div>
+              </div>
+
+              <div class="practice-grid">
+                <div>
+                  <div class="camera-stage">
+                    <video id="practice-camera-video" autoplay playsinline muted style="display:none;"></video>
+                    <div class="camera-sim-layer" id="practice-sim-layer">
+                      <svg width="160" height="160" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="80" cy="34" r="14" stroke="#38bdf8" stroke-width="3" fill="rgba(56,189,248,0.18)"></circle>
+                        <line x1="80" y1="48" x2="80" y2="96" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round"></line>
+                        <line x1="48" y1="68" x2="112" y2="68" stroke="#facc15" stroke-width="3.5" stroke-linecap="round"></line>
+                        <line x1="80" y1="96" x2="58" y2="140" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round"></line>
+                        <line x1="80" y1="96" x2="102" y2="140" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round"></line>
+                        <circle cx="48" cy="68" r="4" fill="#fde047"></circle>
+                        <circle cx="112" cy="68" r="4" fill="#fde047"></circle>
+                        <circle cx="80" cy="96" r="4.5" fill="#4ade80"></circle>
+                      </svg>
+                      <strong style="color:#fde047;">Khung HUD mô phỏng tư thế thể thao</strong>
+                      <span class="text-sm text-muted">Nhấn "Bật Gương Camera" nếu máy có webcam để soi trực tiếp tư thế của bạn.</span>
+                    </div>
+
+                    <div class="hud-scanline"></div>
+
+                    <svg class="camera-overlay-svg" id="practice-overlay-svg" viewBox="0 0 400 250" preserveAspectRatio="none">
+                      <path d="M24 44 L24 18 L52 18 M376 44 L376 18 L348 18 M24 206 L24 232 L52 232 M376 206 L376 232 L348 232" stroke="#38bdf8" stroke-width="2.6" fill="none" stroke-linecap="round"></path>
+                      <line x1="200" y1="16" x2="200" y2="234" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.85"></line>
+                      <line x1="44" y1="88" x2="356" y2="88" stroke="#facc15" stroke-width="1.4" stroke-dasharray="5 5" opacity="0.85"></line>
+                      <line x1="44" y1="158" x2="356" y2="158" stroke="#4ade80" stroke-width="1.4" stroke-dasharray="5 5" opacity="0.85"></line>
+                      <circle cx="200" cy="52" r="22" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="4 4"></circle>
+                      <rect x="85" y="20" width="230" height="210" rx="12" fill="none" stroke="rgba(255,255,255,0.42)" stroke-width="1.2"></rect>
+                    </svg>
+
+                    <div class="camera-status-pill">
+                      <span class="status-dot" id="camera-status-dot"></span>
+                      <span id="camera-status-text">HUD Mô phỏng tư thế</span>
+                    </div>
+                  </div>
+
+                  <div class="table-actions mt-12">
+                    <button type="button" class="btn btn-accent btn-sm" id="btn-toggle-camera">Bật Gương Camera</button>
+                    <button type="button" class="btn btn-glass btn-sm" id="btn-toggle-guide">Ẩn lưới HUD</button>
+                  </div>
+
+                  <div class="timer-bar">
+                    <div>
+                      <div class="text-sm text-muted">Đồng hồ hiệp tập</div>
+                      <div class="timer-clock" id="practice-timer-display">00:00</div>
+                    </div>
+                    <div>
+                      <div class="text-sm text-muted">Số hiệp hoàn thành</div>
+                      <div class="timer-clock" id="practice-rep-count">0</div>
+                    </div>
+                    <div class="table-actions">
+                      <button type="button" class="btn btn-primary btn-sm" id="btn-timer-start">Bắt đầu tập</button>
+                      <button type="button" class="btn btn-glass btn-sm" id="btn-add-rep">+1 hiệp</button>
+                      <button type="button" class="btn btn-glass btn-sm" id="btn-timer-reset">Đặt lại</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <h3 class="mb-16">Checklist tự đánh giá động tác trong lúc tập</h3>
+                  <div id="stu-practice-checklist"></div>
+
+                  <div class="form-group mt-12">
+                    <label class="form-label" for="practice-feel-select">Mức độ ổn định tư thế khi tập</label>
+                    <select id="practice-feel-select" class="form-control">
+                      <option value="0.5">Tốt — Giữ thăng bằng và nhịp thở ổn định (+0.5đ)</option>
+                      <option value="0.2">Khá — Còn hơi lúng túng ở bước chuyển (+0.2đ)</option>
+                      <option value="0">Cần tập thêm — Chưa đều nhịp (+0đ)</option>
+                    </select>
+                  </div>
+
+                  <button type="button" class="btn btn-accent btn-block" id="btn-finish-practice">Hoàn thành &amp; Chấm điểm buổi tập</button>
+                  <div id="stu-practice-result" style="display:none;"></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="glass-panel">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Bản đồ sân bãi kỹ thuật số (Đồng bộ từ Quản trị viên)</h2>
+                  <p class="text-sm text-muted" id="stu-court-meta">Kích thước và vị trí thiết bị sân tập</p>
+                </div>
+                <span class="scenic-pill gold">Sơ đồ SVG trực quan</span>
+              </div>
+              <div class="grid-2" style="align-items:center;">
+                <div id="stu-court-svg-wrap"></div>
+                <div>
+                  <h3 class="mb-16" style="font-size:1rem;">Danh mục thiết bị bố trí trên sân</h3>
+                  <div class="equipment-legend" id="stu-court-legend" style="grid-template-columns:1fr;"></div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/motion-player.js"></script>
+  <script src="../js/modules/student.js"></script>
+</body>
+</html>
