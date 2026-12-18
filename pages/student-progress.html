@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tiến độ 7 môn GDTC — SportCoach</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lexend:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="student-progress" data-role="student">
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="app-main">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="page-content">
+        <div class="card mb-16">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Biểu đồ điểm rèn luyện 7 môn GDTC (HTML5 Canvas)</h2>
+              <p class="text-sm text-muted">So sánh điểm tự tập trực tiếp và điểm Giáo viên chấm thực hành theo màu chủ đề mùa hiện tại.</p>
+            </div>
+            <div class="table-actions">
+              <span class="badge badge-brand">Điểm tự tập</span>
+              <span class="badge badge-orange">Điểm Giáo viên</span>
+            </div>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="stu-progress-canvas"></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Lịch sử buổi tập &amp; Nhận xét kỹ thuật</h2>
+            <a class="btn btn-primary btn-sm" href="student-lesson.html">+ Tập thêm buổi mới</a>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Ngày</th>
+                  <th>Môn &amp; Bài kỹ thuật</th>
+                  <th>Thời lượng</th>
+                  <th>Tự chấm</th>
+                  <th>GV chấm</th>
+                  <th>Trạng thái &amp; Nhận xét</th>
+                </tr>
+              </thead>
+              <tbody id="stu-practice-history-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/student.js"></script>
+</body>
+</html>

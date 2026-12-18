@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nhật ký tự tập luyện — SportCoach</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lexend:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="student-training-log" data-role="student">
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="app-main">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="page-content">
+        <div class="grid-2 mb-16">
+          <div class="stat-card">
+            <span class="stat-label">Tổng số buổi tự tập ghi nhận</span>
+            <span class="stat-value" id="log-total-sessions">0</span>
+          </div>
+          <div class="stat-card accent">
+            <span class="stat-label">Tổng thời lượng vận động</span>
+            <span class="stat-value" id="log-total-minutes">0 phút</span>
+          </div>
+        </div>
+
+        <div class="card mb-16">
+          <h2 class="card-title mb-16">Ghi nhật ký buổi tự tập mới</h2>
+          <form id="training-log-form">
+            <div class="form-row-3">
+              <div class="form-group">
+                <label class="form-label" for="log-sport">Môn thể thao</label>
+                <select id="log-sport" class="form-control"></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="log-date">Ngày tập</label>
+                <input type="date" id="log-date" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="log-duration">Thời lượng (phút)</label>
+                <input type="number" id="log-duration" class="form-control" min="5" max="180" value="30" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="log-focus">Nội dung kỹ thuật trọng tâm</label>
+                <input type="text" id="log-focus" class="form-control" placeholder="Ví dụ: Tập bật nhảy Smash 4 hiệp" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="log-feeling">Thể trạng sau buổi tập</label>
+                <select id="log-feeling" class="form-control">
+                  <option value="Sung sức">Sung sức</option>
+                  <option value="Rất tốt">Rất tốt</option>
+                  <option value="Bình thường">Bình thường</option>
+                  <option value="Hơi mệt">Hơi mệt</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="log-notes">Ghi chú tiến bộ / điều cần sửa</label>
+              <textarea id="log-notes" class="form-control" placeholder="Ghi lại số lần đạt, cảm giác khớp vai/chân..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Lưu vào sổ nhật ký</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Lịch sử tự tập luyện</h2>
+            <select id="log-filter-sport" class="form-control" style="width:auto;"></select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Ngày</th>
+                  <th>Môn học</th>
+                  <th>Thời lượng</th>
+                  <th>Nội dung &amp; Ghi chú</th>
+                  <th>Thể trạng</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="log-list-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/student.js"></script>
+</body>
+</html>
