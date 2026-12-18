@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cấu hình 2 tiết / tuần &amp; Bản đồ sân bãi SVG — SportCoach</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lexend:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="admin-sport-config" data-role="admin">
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="app-main">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="page-content">
+        <div class="grid-2" style="align-items:start;">
+          <div>
+            <div class="card mb-16">
+              <div class="card-header">
+                <h2 class="card-title">Danh sách 7 môn GDTC THPT (2 tiết / tuần)</h2>
+                <button type="button" class="btn btn-primary btn-sm" id="btn-new-sport">+ Thêm môn mới</button>
+              </div>
+              <div id="cfg-sport-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Bản đồ sân bãi kỹ thuật số SVG (Nhấp đặt vị trí trực tiếp)</h2>
+                  <p class="text-sm text-muted">Chọn một thiết bị bên dưới rồi nhấp thẳng vào bất kỳ điểm nào trên sân SVG để đặt tọa độ — đồng bộ ngay sang trang học của Học sinh.</p>
+                </div>
+                <span class="badge badge-brand">Interactive SVG</span>
+              </div>
+              <div id="cfg-court-preview"></div>
+              <div class="equipment-legend" id="cfg-court-legend"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title mb-16" id="cfg-form-heading">Cấu hình môn học (2 tiết / tuần) &amp; Thiết lập sân bãi</h2>
+            <form id="cfg-sport-form">
+              <input type="hidden" id="cfg-sport-id">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="cfg-name">Tên môn học</label>
+                  <input type="text" id="cfg-name" class="form-control" placeholder="Ví dụ: Cầu lông" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="cfg-periods">Định mức chuẩn hàng tuần</label>
+                  <input type="text" id="cfg-periods" class="form-control" value="2 tiết / tuần" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="cfg-tag">Nhãn phong cách môn học</label>
+                <input type="text" id="cfg-tag" class="form-control" placeholder="Ví dụ: Tốc độ & Phản xạ">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="cfg-desc">Mô tả mục tiêu môn học</label>
+                <textarea id="cfg-desc" class="form-control" placeholder="Mô tả nội dung kỹ thuật Tiết 1 (3D) &amp; Tiết 2 (Thực hành)..."></textarea>
+              </div>
+
+              <h3 class="mt-20 mb-16" style="font-size:1.02rem;color:var(--brand-deep);">Thiết lập bản đồ sân bãi kỹ thuật số</h3>
+              <div class="form-group">
+                <label class="form-label" for="cfg-court-type">Loại sân thể thao</label>
+                <select id="cfg-court-type" class="form-control">
+                  <option value="badminton">Sân cầu lông</option>
+                  <option value="football">Sân bóng đá</option>
+                  <option value="basketball">Sân bóng rổ</option>
+                  <option value="volleyball">Sân bóng chuyền</option>
+                  <option value="athletics">Đường chạy điền kinh</option>
+                  <option value="shuttlecock">Sân đá cầu</option>
+                  <option value="aerobics">Sàn thể dục nhịp điệu</option>
+                </select>
+              </div>
+
+              <div class="form-row-3">
+                <div class="form-group">
+                  <label class="form-label" for="cfg-court-length">Chiều dài (m)</label>
+                  <input type="number" step="0.1" id="cfg-court-length" class="form-control" value="13.4" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="cfg-court-width">Chiều rộng (m)</label>
+                  <input type="number" step="0.1" id="cfg-court-width" class="form-control" value="6.1" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="cfg-court-surface">Mặt sân</label>
+                  <input type="text" id="cfg-court-surface" class="form-control" placeholder="Sân nhà thi đấu">
+                </div>
+              </div>
+
+              <h3 class="mt-16 mb-16" style="font-size:0.96rem;">Bố trí thiết bị trên sân (Thêm rồi nhấp lên bản đồ SVG để đặt vị trí)</h3>
+              <div class="form-row-3">
+                <div class="form-group">
+                  <label class="form-label" for="cfg-eq-name">Tên thiết bị</label>
+                  <input type="text" id="cfg-eq-name" class="form-control" placeholder="Ví dụ: Nón chiến thuật">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="cfg-eq-qty">Số lượng</label>
+                  <input type="number" id="cfg-eq-qty" class="form-control" min="1" value="4">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="cfg-eq-zone">Vị trí đặt mặc định</label>
+                  <select id="cfg-eq-zone" class="form-control">
+                    <option value="Giữa sân">Giữa sân</option>
+                    <option value="Biên trái">Biên trái</option>
+                    <option value="Biên phải">Biên phải</option>
+                    <option value="Biên trái & phải">Biên trái &amp; phải</option>
+                    <option value="Cuối sân">Cuối sân</option>
+                    <option value="Góc sân">Góc sân</option>
+                  </select>
+                </div>
+              </div>
+              <button type="button" class="btn btn-soft btn-sm mb-16" id="btn-add-eq">+ Thêm thiết bị lên sân</button>
+
+              <div id="cfg-eq-list" class="mb-16"></div>
+
+              <button type="submit" class="btn btn-primary btn-block">Lưu cấu hình môn (2 tiết / tuần) &amp; Đồng bộ sân bãi</button>
+            </form>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/admin.js"></script>
+</body>
+</html>
