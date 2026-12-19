@@ -12,10 +12,85 @@
     }
   }
 
+  let shellObserver = null;
+  let patchingShell = false;
+
+  function rewriteStudentNavLinks() {
+    document.querySelectorAll(".sidebar-nav a, .page-content a, .topbar a").forEach(function (link) {
+      const href = link.getAttribute("href");
+      if (!href) return;
+      if (href === "notifications.html" || href.endsWith("/notifications.html")) {
+        link.setAttribute("href", href.slice(0, href.length - "notifications.html".length) + "student-notifications.html");
+      } else if (href === "settings.html" || href.endsWith("/settings.html")) {
+        link.setAttribute("href", href.slice(0, href.length - "settings.html".length) + "student-settings.html");
+      }
+    });
+  }
+
+  function applyStudentArenaBranding() {
+    if (patchingShell) return;
+    patchingShell = true;
+    try {
+      const page = document.body ? document.body.getAttribute("data-page") : "";
+      const mottoEl = document.querySelector(".sidebar-role-motto");
+      if (mottoEl && mottoEl.textContent !== "Đấu Trường Siêu Xe") mottoEl.textContent = "Đấu Trường Siêu Xe";
+      const chipEl = document.querySelector(".topbar-theme-chip");
+      if (chipEl && chipEl.textContent !== "Đấu Trường Siêu Xe") chipEl.textContent = "Đấu Trường Siêu Xe";
+      const kickerEl = document.querySelector(".role-sub-banner-kicker");
+      if (kickerEl && kickerEl.textContent !== "SPORTCOACH TURBO • ĐẤU TRƯỜNG HỌC SINH") {
+        kickerEl.textContent = "SPORTCOACH TURBO • ĐẤU TRƯỜNG HỌC SINH";
+      }
+      const subEl = document.querySelector(".role-sub-banner p");
+      if (subEl) {
+        const subMap = {
+          notifications: "Cập nhật nhanh lịch kiểm tra thực hành, giải đấu trường và thông báo mới nhất từ giáo viên thể dục.",
+          settings: "Tùy chỉnh cỡ chữ, nhắc lịch tập luyện và bật hoặc tắt hiệu ứng thời tiết 4 mùa theo phong cách của bạn.",
+          profile: "Quản lý thông tin tài khoản học sinh, lớp học và bảo mật mật khẩu đăng nhập hệ thống."
+        };
+        const nextSub = subMap[page] || "Không gian rèn luyện thể thao tốc độ chuẩn game, theo dõi phong độ và bứt phá thành tích 7 môn THPT.";
+        if (subEl.textContent !== nextSub) subEl.textContent = nextSub;
+      }
+      rewriteStudentNavLinks();
+    } finally {
+      patchingShell = false;
+    }
+    watchStudentShell();
+  }
+
+  function watchStudentShell() {
+    if (shellObserver || typeof MutationObserver === "undefined") return;
+    shellObserver = new MutationObserver(function () {
+      const sess = window.SportApp && window.SportApp.getSession ? window.SportApp.getSession() : null;
+      if (sess && sess.role === "student") applyStudentArenaBranding();
+    });
+    const sidebarEl = document.getElementById("app-sidebar");
+    const topbarEl = document.getElementById("app-topbar");
+    const bannerEl = document.getElementById("role-sub-banner");
+    if (sidebarEl) shellObserver.observe(sidebarEl, { childList: true });
+    if (topbarEl) shellObserver.observe(topbarEl, { childList: true });
+    if (bannerEl) shellObserver.observe(bannerEl, { childList: true });
+  }
+
+  function initStudentSharedPage() {
+    const sess = window.SportApp && window.SportApp.getSession ? window.SportApp.getSession() : null;
+    if (!sess) return;
+    const path = (window.location && window.location.pathname) ? window.location.pathname : "";
+    if (sess.role !== "student") {
+      if (path.endsWith("/student-notifications.html") || path === "student-notifications.html") {
+        window.location.replace(window.SportApp.pageUrl("notifications.html"));
+      } else if (path.endsWith("/student-settings.html") || path === "student-settings.html") {
+        window.location.replace(window.SportApp.pageUrl("settings.html"));
+      }
+      return;
+    }
+    applyStudentArenaBranding();
+  }
+
   function initStudentDashboard() {
     const user = window.SportApp.requireAuth(["student"]);
     if (!user) return;
     window.SportApp.renderShell("student-dashboard", "Tổng quan học tập");
+    applyStudentArenaBranding();
 
     const sports = window.SportAPI.getSports();
     const scores = window.SportAPI.getPracticeScores().filter(function (s) { return s.studentId === user.id; });
@@ -23,9 +98,7 @@
     const notifs = window.SportAPI.getNotifications().slice(0, 3);
 
     const welcomeEl = document.getElementById("stu-welcome-title");
-    const metaEl = document.getElementById("stu-welcome-meta");
     if (welcomeEl) welcomeEl.textContent = "Chào " + user.name + " — Sẵn sàng bứt phá sân đấu!";
-    if (metaEl) metaEl.textContent = "Khối " + (user.grade || "11") + " • Lớp " + (user.className || "11A1") + " • Chương trình GDTC THPT chuẩn 2 tiết / tuần";
 
     const avgPractice = scores.length
       ? (scores.reduce(function (sum, s) { return sum + (s.teacherScore != null ? Number(s.teacherScore) : Number(s.selfScore)); }, 0) / scores.length).toFixed(1)
@@ -53,7 +126,6 @@
           actionsHtml: '<a class="btn btn-accent btn-sm" href="student-lesson.html?sport=' + encodeURIComponent(sp.id) + '">Vào sân 3D &amp; Tập ngay</a>'
         });
       }).join("");
-      window.SportApp.bindTiltCards(sportGrid);
     }
 
     const notifBox = document.getElementById("stu-recent-notifs");
@@ -73,6 +145,7 @@
     const user = window.SportApp.requireAuth(["student"]);
     if (!user) return;
     window.SportApp.renderShell("student-lesson", "Sân khấu 3D & Tập luyện trực tiếp");
+    applyStudentArenaBranding();
 
     const sports = window.SportAPI.getSports();
     const params = new URLSearchParams(window.location.search);
@@ -91,6 +164,11 @@
     const worldDesc = document.getElementById("stu-world-sport-desc");
     const sportTabs = document.getElementById("stu-sport-tabs");
     const lessonSelect = document.getElementById("stu-lesson-select");
+    const lessonStrip = document.getElementById("stu-lesson-strip");
+    const lessonCounter = document.getElementById("stu-lesson-counter");
+    const btnPrevLesson = document.getElementById("btn-prev-lesson");
+    const btnNextLesson = document.getElementById("btn-next-lesson");
+    const lessonPlanBox = document.getElementById("stu-lesson-plan-box");
     const playerHost = document.getElementById("stu-motion-player");
     const lessonTitle = document.getElementById("stu-lesson-title");
     const lessonSummary = document.getElementById("stu-lesson-summary");
@@ -175,6 +253,9 @@
       const list = window.SportAPI.getLessonsBySport(activeSportId);
       if (!list.length) {
         lessonSelect.innerHTML = '<option value="">Chưa có bài học cho môn này</option>';
+        if (lessonStrip) lessonStrip.innerHTML = "";
+        if (lessonCounter) lessonCounter.textContent = "0 bài";
+        if (lessonPlanBox) lessonPlanBox.innerHTML = "";
         lessonTitle.textContent = "Chưa có bài kỹ thuật";
         lessonSummary.textContent = "Giáo viên có thể tạo bài hướng dẫn 3D 3 pha mới trong trang Quản lý động tác.";
         stepListEl.innerHTML = "";
@@ -189,7 +270,62 @@
       lessonSelect.innerHTML = list.map(function (l) {
         return '<option value="' + l.id + '"' + (l.id === activeLessonId ? " selected" : "") + '>' + window.SportApp.escapeHtml(l.title) + '</option>';
       }).join("");
+      renderLessonStrip(list);
       loadLessonData();
+    }
+
+    function renderLessonStrip(list) {
+      const curIdx = Math.max(0, list.findIndex(function (l) { return l.id === activeLessonId; }));
+      if (lessonCounter) lessonCounter.textContent = "Bài " + (curIdx + 1) + " / " + list.length;
+      if (btnPrevLesson) btnPrevLesson.disabled = curIdx <= 0;
+      if (btnNextLesson) btnNextLesson.disabled = curIdx >= list.length - 1;
+      if (!lessonStrip) return;
+      lessonStrip.innerHTML = list.map(function (l, idx) {
+        const cleanTitle = l.title.replace(new RegExp("^Bài\\s+\\d+\\s*:\\s*", "i"), "");
+        const shortLabel = cleanTitle.length > 24 ? cleanTitle.slice(0, 23) + "…" : cleanTitle;
+        const numText = (idx + 1 < 10 ? "0" : "") + (idx + 1);
+        return (
+          '<button type="button" class="stu-stage-chip' + (l.id === activeLessonId ? " active" : "") + '" data-ls="' + l.id + '" title="' + window.SportApp.escapeHtml(l.title) + '">' +
+          '<span class="stu-stage-num">' + numText + '</span>' +
+          '<span>' + window.SportApp.escapeHtml(shortLabel) + '</span>' +
+          '</button>'
+        );
+      }).join("");
+      lessonStrip.querySelectorAll("[data-ls]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activeLessonId = btn.getAttribute("data-ls");
+          activeStepIdx = 0;
+          lessonSelect.value = activeLessonId;
+          renderLessonStrip(window.SportAPI.getLessonsBySport(activeSportId));
+          loadLessonData();
+        });
+      });
+    }
+
+    function renderLessonPlanBox(lesson) {
+      if (!lessonPlanBox) return;
+      const plans = window.SportAPI.getLessonPlans().filter(function (p) { return p.sportId === activeSportId; });
+      if (!plans.length) {
+        lessonPlanBox.innerHTML = "";
+        return;
+      }
+      const list = window.SportAPI.getLessonsBySport(activeSportId);
+      const curIdx = list.findIndex(function (l) { return l.id === lesson.id; });
+      let matched = plans.find(function (p) { return lesson.id && p.id === lesson.id.replace(/^ls_/, "lp_"); });
+      if (!matched && curIdx >= 0 && plans[curIdx]) matched = plans[curIdx];
+      if (!matched) matched = plans[0];
+      lessonPlanBox.innerHTML =
+        '<div class="stu-plan-card">' +
+        '<div class="flex-between" style="gap:8px;flex-wrap:wrap;margin-bottom:10px;">' +
+        '<h3 style="font-size:0.98rem;margin:0;">Giáo án giảng dạy: ' + window.SportApp.escapeHtml(matched.title) + '</h3>' +
+        '<span class="scenic-pill gold">' + window.SportApp.escapeHtml(matched.week || "2 tiết / tuần") + '</span>' +
+        '</div>' +
+        '<p class="text-sm" style="margin-bottom:12px;"><strong>Mục tiêu:</strong> ' + window.SportApp.escapeHtml(matched.objectives || "") + '</p>' +
+        '<div class="stu-plan-grid">' +
+        '<div class="stu-plan-col"><span>Tiết 1 • Kỹ thuật &amp; 3D</span><p class="text-sm">' + window.SportApp.escapeHtml(matched.session1 || "") + '</p></div>' +
+        '<div class="stu-plan-col"><span>Tiết 2 • Thực hành &amp; Chấm điểm</span><p class="text-sm">' + window.SportApp.escapeHtml(matched.session2 || "") + '</p></div>' +
+        '</div>' +
+        '</div>';
     }
 
     function loadLessonData() {
@@ -212,6 +348,7 @@
 
       renderStepCards();
       renderChecklist(lesson);
+      renderLessonPlanBox(lesson);
     }
 
     function renderStepCards() {
@@ -303,9 +440,22 @@
       return { score: finalScore, checkedCount: checks.length - missed.length, totalCount: checks.length, missed: missed };
     }
 
+    function getPracticeRank(score) {
+      if (score >= 8.5) return { letter: "S", cls: "rank-s", label: "HẠNG S • XUẤT SẮC" };
+      if (score >= 7.0) return { letter: "A", cls: "rank-a", label: "HẠNG A • TỐT" };
+      if (score >= 5.0) return { letter: "B", cls: "rank-b", label: "HẠNG B • ĐẠT YÊU CẦU" };
+      return { letter: "C", cls: "rank-c", label: "HẠNG C • CẦN LUYỆN THÊM" };
+    }
+
     function updateLiveScorePreview() {
       const calc = computePracticeScore();
       liveScoreEl.textContent = calc.score.toFixed(1) + " / 10";
+      const rankEl = document.getElementById("stu-live-rank-emblem");
+      if (rankEl) {
+        const rk = getPracticeRank(calc.score);
+        rankEl.textContent = rk.letter;
+        rankEl.className = "stu-rank-emblem " + rk.cls;
+      }
     }
 
     function buildAutoFeedback(calc) {
@@ -421,11 +571,15 @@
         criteriaScores: []
       });
 
+      const rk = getPracticeRank(saved.selfScore);
       resultCardEl.style.display = "block";
       resultCardEl.innerHTML =
         '<div class="score-result-card">' +
         '<div class="flex-between">' +
-        '<div><div class="text-sm">Điểm buổi tập vừa lưu (' + window.SportApp.escapeHtml(saved.date) + ')</div><div class="score-big">' + saved.selfScore.toFixed(1) + ' / 10 điểm</div></div>' +
+        '<div style="display:flex;align-items:center;gap:14px;">' +
+        '<div class="stu-rank-emblem ' + rk.cls + '">' + rk.letter + '</div>' +
+        '<div><div class="text-sm">' + rk.label + ' • ' + window.SportApp.escapeHtml(saved.date) + '</div><div class="score-big">' + saved.selfScore.toFixed(1) + ' / 10 điểm</div></div>' +
+        '</div>' +
         '<span class="scenic-pill gold">Đã đồng bộ Tiến độ &amp; Giáo viên</span>' +
         '</div>' +
         '<p class="mt-12"><strong>Nhận xét kỹ thuật:</strong> ' + window.SportApp.escapeHtml(feedback) + '</p>' +
@@ -439,8 +593,37 @@
     lessonSelect.addEventListener("change", function () {
       activeLessonId = lessonSelect.value;
       activeStepIdx = 0;
+      renderLessonStrip(window.SportAPI.getLessonsBySport(activeSportId));
       loadLessonData();
     });
+
+    if (btnPrevLesson) {
+      btnPrevLesson.addEventListener("click", function () {
+        const list = window.SportAPI.getLessonsBySport(activeSportId);
+        const curIdx = list.findIndex(function (l) { return l.id === activeLessonId; });
+        if (curIdx > 0) {
+          activeLessonId = list[curIdx - 1].id;
+          activeStepIdx = 0;
+          lessonSelect.value = activeLessonId;
+          renderLessonStrip(list);
+          loadLessonData();
+        }
+      });
+    }
+
+    if (btnNextLesson) {
+      btnNextLesson.addEventListener("click", function () {
+        const list = window.SportAPI.getLessonsBySport(activeSportId);
+        const curIdx = list.findIndex(function (l) { return l.id === activeLessonId; });
+        if (curIdx >= 0 && curIdx < list.length - 1) {
+          activeLessonId = list[curIdx + 1].id;
+          activeStepIdx = 0;
+          lessonSelect.value = activeLessonId;
+          renderLessonStrip(list);
+          loadLessonData();
+        }
+      });
+    }
 
     window.addEventListener("beforeunload", stopCameraStream);
 
@@ -462,8 +645,8 @@
 
     ctx.clearRect(0, 0, width, height);
     const styles = getComputedStyle(document.body);
-    const colA = styles.getPropertyValue("--brand").trim() || "#0284c7";
-    const colB = styles.getPropertyValue("--accent").trim() || "#f59e0b";
+    const colA = styles.getPropertyValue("--brand").trim() || "#ff4d00";
+    const colB = styles.getPropertyValue("--accent").trim() || "#ffd400";
 
     const padL = 44;
     const padR = 20;
@@ -472,10 +655,10 @@
     const plotW = width - padL - padR;
     const plotH = height - padT - padB;
 
-    ctx.strokeStyle = "#e2e8f0";
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
     ctx.lineWidth = 1;
-    ctx.font = "12px 'Be Vietnam Pro', sans-serif";
-    ctx.fillStyle = "#64748b";
+    ctx.font = "600 12px 'Be Vietnam Pro', sans-serif";
+    ctx.fillStyle = "#cbd5e1";
 
     for (let v = 0; v <= 10; v += 2) {
       const y = padT + plotH - (v / 10) * plotH;
@@ -503,22 +686,28 @@
       const cx = padL + groupW * idx + groupW / 2;
 
       const h1 = (selfAvg / 10) * plotH;
-      ctx.fillStyle = colA;
+      const gradA = ctx.createLinearGradient(0, padT + plotH - h1, 0, padT + plotH);
+      gradA.addColorStop(0, "#ff8a00");
+      gradA.addColorStop(1, colA);
+      ctx.fillStyle = gradA;
       ctx.fillRect(cx - barW - 3, padT + plotH - h1, barW, h1);
       if (selfAvg > 0) {
-        ctx.fillStyle = "#0f172a";
+        ctx.fillStyle = "#ffffff";
         ctx.fillText(selfAvg.toFixed(1), cx - barW - 2, padT + plotH - h1 - 6);
       }
 
       const h2 = (teacherAvg / 10) * plotH;
-      ctx.fillStyle = colB;
+      const gradB = ctx.createLinearGradient(0, padT + plotH - h2, 0, padT + plotH);
+      gradB.addColorStop(0, "#fff066");
+      gradB.addColorStop(1, colB);
+      ctx.fillStyle = gradB;
       ctx.fillRect(cx + 3, padT + plotH - h2, barW, h2);
       if (teacherAvg > 0) {
-        ctx.fillStyle = "#b45309";
+        ctx.fillStyle = "#ffd400";
         ctx.fillText(teacherAvg.toFixed(1), cx + 4, padT + plotH - h2 - 6);
       }
 
-      ctx.fillStyle = "#334155";
+      ctx.fillStyle = "#e2e8f0";
       ctx.textAlign = "center";
       const shortName = sp.name.length > 13 ? sp.name.slice(0, 12) + "…" : sp.name;
       ctx.fillText(shortName, cx, height - 28);
@@ -530,6 +719,7 @@
     const user = window.SportApp.requireAuth(["student"]);
     if (!user) return;
     window.SportApp.renderShell("student-progress", "Biểu đồ tiến độ 7 môn GDTC");
+    applyStudentArenaBranding();
 
     const sports = window.SportAPI.getSports();
     const scores = window.SportAPI.getPracticeScores().filter(function (s) { return s.studentId === user.id; });
@@ -556,7 +746,7 @@
             '<td><strong>' + window.SportApp.escapeHtml(sp ? sp.name : sc.sportId) + '</strong><div class="text-sm text-muted">' + window.SportApp.escapeHtml(sc.lessonTitle) + '</div></td>' +
             '<td>' + window.SportApp.formatDuration(sc.durationSec) + '</td>' +
             '<td><strong>' + Number(sc.selfScore).toFixed(1) + '</strong></td>' +
-            '<td>' + (sc.teacherScore != null ? '<strong style="color:var(--brand-deep);">' + Number(sc.teacherScore).toFixed(1) + '</strong>' : '<span class="text-muted">--</span>') + '</td>' +
+            '<td>' + (sc.teacherScore != null ? '<strong style="color:var(--accent);">' + Number(sc.teacherScore).toFixed(1) + '</strong>' : '<span class="text-muted">--</span>') + '</td>' +
             '<td>' + statusBadge + '<div class="text-sm text-muted" style="margin-top:4px;">' + window.SportApp.escapeHtml(sc.teacherComment || sc.autoFeedback || "") + '</div></td>' +
             '</tr>'
           );
@@ -569,6 +759,7 @@
     const user = window.SportApp.requireAuth(["student"]);
     if (!user) return;
     window.SportApp.renderShell("student-training-log", "Sổ nhật ký tự tập luyện");
+    applyStudentArenaBranding();
 
     const sports = window.SportAPI.getSports();
     const sportSel = document.getElementById("log-sport");
@@ -645,5 +836,6 @@
     if (page === "student-lesson") initStudentLesson();
     if (page === "student-progress") initStudentProgress();
     if (page === "student-training-log") initStudentTrainingLog();
+    if (page === "profile" || page === "notifications" || page === "settings") initStudentSharedPage();
   });
 })();
