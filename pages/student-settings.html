@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cài đặt &amp; Kỹ xảo Thời tiết 4 Mùa — SportCoach</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lexend:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/student.css">
+</head>
+<body data-page="settings" data-role="student">
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="app-main">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="page-content">
+        <div class="card mb-16" id="settings-season-card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Chủ đề Kỹ xảo Thời tiết &amp; Bảng màu 4 Mùa (Xuân – Hạ – Thu – Đông)</h2>
+              <p class="text-sm text-muted">Gạt công tắc Bật / Tắt VFX thời tiết 4 mùa tức thì trên trình duyệt của bạn.</p>
+            </div>
+            <span class="badge badge-brand">Kỹ xảo Canvas VFX</span>
+          </div>
+          <div id="settings-season-selector"></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h2 class="card-title mb-16">Tùy chọn hiển thị &amp; Thông báo</h2>
+            <form id="settings-form">
+              <div class="form-group">
+                <label class="form-label" for="set-font-size">Cỡ chữ giao diện</label>
+                <select id="set-font-size" class="form-control">
+                  <option value="small">Nhỏ gọn</option>
+                  <option value="medium">Tiêu chuẩn</option>
+                  <option value="large">Lớn dễ đọc</option>
+                </select>
+              </div>
+              <label class="checklist-item">
+                <input type="checkbox" id="set-exam-alert">
+                <span>Nhận nhắc lịch kiểm tra thực hành giữa kỳ và cuối kỳ</span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" id="set-practice-reminder">
+                <span>Nhắc nhở ghi sổ nhật ký tự tập luyện hàng tuần (2 tiết / tuần)</span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" id="set-system-news">
+                <span>Thông báo cập nhật sơ đồ sân bãi và giải đấu trường</span>
+              </label>
+              <button type="submit" class="btn btn-primary mt-12">Lưu cài đặt</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title mb-16">Dữ liệu đồng bộ cục bộ (localStorage)</h2>
+            <p class="text-sm text-muted">Toàn bộ tài khoản, 7 môn GDTC chuẩn 2 tiết / tuần, 70 bài mô phỏng 3D Three.js, giáo án tuần, điểm tập luyện và bản đồ sân bãi SVG được lưu giữ tức thì trên trình duyệt.</p>
+            <div class="mistake-box mt-16">
+              Nhấn nút bên dưới để khôi phục dữ liệu mẫu mặc định (7 môn chuẩn 2 tiết / tuần, 3 tài khoản cố định mật khẩu 123 và chủ đề Mùa Xuân).
+            </div>
+            <button type="button" class="btn btn-outline mt-16" id="btn-reset-demo-data">Khôi phục dữ liệu mẫu mặc định</button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/student.js"></script>
+</body>
+</html>
