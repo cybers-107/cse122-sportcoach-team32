@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thông báo &amp; Lịch kiểm tra — SportCoach</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lexend:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/student.css">
+</head>
+<body data-page="notifications" data-role="student">
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="app-main">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="page-content">
+        <div class="card mb-16" id="notif-compose-card" style="display:none;">
+          <h2 class="card-title mb-16">Đăng thông báo nhắc lịch kiểm tra / giải đấu</h2>
+          <form id="notif-compose-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="notif-title">Tiêu đề thông báo</label>
+                <input type="text" id="notif-title" class="form-control" placeholder="Ví dụ: Lịch kiểm tra chạy 100m Khối 12" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="notif-category">Phân loại</label>
+                <select id="notif-category" class="form-control">
+                  <option value="Kiểm tra">Kiểm tra</option>
+                  <option value="Giải đấu">Giải đấu</option>
+                  <option value="Hệ thống">Hệ thống</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="notif-message">Nội dung chi tiết</label>
+              <textarea id="notif-message" class="form-control" placeholder="Nhập thời gian, địa điểm sân tập và dụng cụ cần mang theo..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Phát thông báo ngay</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Bảng tin thông báo trường học</h2>
+            <div class="table-actions">
+              <select id="notif-filter-cat" class="form-control" style="width:auto;">
+                <option value="all">Tất cả mục</option>
+                <option value="Kiểm tra">Kiểm tra</option>
+                <option value="Giải đấu">Giải đấu</option>
+                <option value="Hệ thống">Hệ thống</option>
+              </select>
+              <button type="button" class="btn btn-soft btn-sm" id="btn-mark-all-read">Đánh dấu đã đọc tất cả</button>
+            </div>
+          </div>
+          <div id="notif-list"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/student.js"></script>
+</body>
+</html>

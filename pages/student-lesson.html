@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lexend:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/student.css">
 </head>
 <body data-page="student-lesson" data-role="student">
   <div class="app-shell">
@@ -21,7 +22,7 @@
           <div class="sport-world-inner">
             <div class="world-hero-bar">
               <div>
-                <span class="scenic-pill gold">Không gian sân đấu 3D liền một khối</span>
+                <span class="scenic-pill gold">ARENA 3D • PHÒNG TẬP CHUYÊN SÂU</span>
                 <h1 class="mt-12" id="stu-world-sport-title">Cầu lông • 2 tiết / tuần</h1>
                 <p class="mt-12" id="stu-world-sport-desc">Phân tích kỹ thuật 3 pha trên sân khấu 3D Three.js, luyện tập cùng Gương Camera HUD và tự chấm điểm thang 10.</p>
                 <div class="world-session-tags">
@@ -35,13 +36,19 @@
             <div class="pill-tabs" id="stu-sport-tabs"></div>
 
             <div class="glass-panel mb-16">
-              <div class="flex-between">
+              <div class="flex-between" style="gap:12px;flex-wrap:wrap;">
                 <div style="flex:1;min-width:240px;">
-                  <label class="form-label" for="stu-lesson-select">Chọn kỹ thuật mô phỏng 3D trong môn</label>
+                  <label class="form-label" for="stu-lesson-select">Chọn bài kỹ thuật &amp; video mô phỏng 3D trong môn</label>
                   <select id="stu-lesson-select" class="form-control"></select>
                 </div>
-                <span class="scenic-pill gold" id="stu-lesson-level">Cơ bản • 2 tiết / tuần</span>
+                <div class="table-actions" style="align-items:center;">
+                  <span class="scenic-pill" id="stu-lesson-counter">Bài 1 / 10</span>
+                  <span class="scenic-pill gold" id="stu-lesson-level">Cơ bản • 2 tiết / tuần</span>
+                  <button type="button" class="btn btn-glass btn-sm" id="btn-prev-lesson">← Bài trước</button>
+                  <button type="button" class="btn btn-accent btn-sm" id="btn-next-lesson">Bài tiếp →</button>
+                </div>
               </div>
+              <div class="stu-lesson-strip" id="stu-lesson-strip"></div>
             </div>
 
             <div class="lesson-workspace">
@@ -52,6 +59,8 @@
 
                 <h3 class="mt-20 mb-16" style="font-size:1rem;">Lỗi sai thường gặp &amp; Cách khắc phục</h3>
                 <div id="stu-mistakes-list"></div>
+
+                <div id="stu-lesson-plan-box" class="mt-20"></div>
               </div>
 
               <div class="glass-panel">
@@ -71,9 +80,12 @@
                   <h2>Gương tập luyện Camera HUD &amp; Tự chấm kỹ thuật</h2>
                   <p class="text-sm text-muted">Bật webcam (hoặc dùng khung HUD mô phỏng) kèm tia quét &amp; lưới căn tư thế, bấm giờ hiệp tập, tích checklist và chấm điểm thang 10 đồng bộ ngay sang Giáo viên.</p>
                 </div>
-                <div style="text-align:right;">
-                  <div class="text-sm text-muted">Điểm dự kiến</div>
-                  <div class="score-big" id="stu-live-score-preview">0.0 / 10</div>
+                <div class="stu-rank-box">
+                  <div class="stu-rank-emblem rank-c" id="stu-live-rank-emblem">C</div>
+                  <div style="text-align:right;">
+                    <div class="text-sm text-muted">Hạng &amp; Điểm dự kiến</div>
+                    <div class="score-big" id="stu-live-score-preview">0.0 / 10</div>
+                  </div>
                 </div>
               </div>
 
