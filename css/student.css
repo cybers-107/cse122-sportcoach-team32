@@ -1,0 +1,1409 @@
+body[data-role="student"] {
+  --brand: #ff4d00;
+  --brand-deep: #ff7a00;
+  --brand-secondary: #38bdf8;
+  --accent: #ffd400;
+  --accent-deep: #f59e0b;
+  --bg: #050811;
+  --bg-tint: #0a1020;
+  --surface: rgba(8, 12, 23, 0.90);
+  --surface-alt: rgba(13, 19, 34, 0.92);
+  --border: rgba(255, 138, 0, 0.30);
+  --border-strong: rgba(255, 212, 0, 0.50);
+  --text: #e2e8f0;
+  --text-strong: #ffffff;
+  --muted: #94a3b8;
+  --banner-grad: linear-gradient(118deg, #070b15 0%, #c2410c 58%, #ff4d00 100%);
+  --card-glow: 0 14px 32px rgba(0, 0, 0, 0.45);
+  --role-fallback-bg: #050811;
+  --role-art-img: url("../assets/theme-student.jpg");
+  --role-art-pos: 68% 58%;
+  --role-hero-art-pos: 74% 58%;
+  --role-thumb-pos: 70% 58%;
+  --role-scrim: linear-gradient(120deg, rgba(4, 7, 15, 0.92) 0%, rgba(7, 11, 22, 0.78) 46%, rgba(16, 12, 24, 0.68) 78%, rgba(255, 77, 0, 0.16) 100%);
+  --role-hero-scrim: linear-gradient(96deg, rgba(4, 7, 15, 0.94) 0%, rgba(7, 11, 22, 0.68) 34%, rgba(7, 11, 22, 0.10) 56%, rgba(56, 189, 248, 0.04) 76%, rgba(4, 7, 15, 0.20) 100%);
+  --role-pattern: linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 138, 0, 0.04) 1px, transparent 1px);
+  --role-sidebar-bg: linear-gradient(180deg, rgba(6, 10, 20, 0.96) 0%, rgba(9, 13, 26, 0.94) 55%, rgba(16, 12, 24, 0.96) 100%);
+  --role-topbar-bg: linear-gradient(90deg, rgba(6, 10, 20, 0.95) 0%, rgba(11, 16, 30, 0.94) 52%, rgba(22, 14, 24, 0.95) 100%);
+  --role-hairline: rgba(255, 145, 0, 0.28);
+  --role-highlight: #ffd400;
+  --role-mark-ink: #050811;
+  --role-stripe-grad: linear-gradient(110deg, #ff4d00 0%, #ff9500 45%, #ffd400 76%, #38bdf8 100%);
+  --role-card-stripe: #ff4d00;
+  --role-nav-active-bg: linear-gradient(110deg, #ff4d00 0%, #ff7a00 54%, #ffd400 128%);
+  --role-nav-active-ink: #050811;
+  --role-nav-active-shadow: 0 8px 20px rgba(255, 77, 0, 0.42);
+  --role-ribbon-bg: linear-gradient(110deg, rgba(255, 77, 0, 0.92), rgba(255, 145, 0, 0.88));
+  --role-ribbon-ink: #ffffff;
+  --role-panel-bg: rgba(8, 12, 24, 0.90);
+  --role-inner-card-bg: rgba(12, 18, 34, 0.92);
+  --role-panel-border: rgba(255, 160, 40, 0.26);
+  --role-panel-divider: rgba(255, 255, 255, 0.09);
+  --role-dock-hover: rgba(255, 77, 0, 0.16);
+  --role-panel-shadow: 0 14px 32px rgba(0, 0, 0, 0.48);
+  --role-monolith-shadow: 0 20px 48px rgba(0, 0, 0, 0.58);
+  --role-table-bg: rgba(7, 11, 21, 0.72);
+  --role-thead-bg: rgba(255, 77, 0, 0.18);
+  --role-thead-ink: #ffd400;
+  --role-row-hover: rgba(255, 138, 0, 0.12);
+  --role-accent-value: #ffd400;
+  --role-stat-sub: #fdba74;
+  color: #e2e8f0;
+}
+
+body[data-role="student"] .toast-item {
+  background: rgba(8, 12, 24, 0.96);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 165, 38, 0.45);
+  border-left: 4px solid #ff4d00;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.62);
+}
+
+body[data-role="student"] .toast-item.warning {
+  border-left-color: #ffd400;
+  color: #fef9c3;
+}
+
+body[data-role="student"] .toast-item.error {
+  border-left-color: #ef4444;
+  color: #fecaca;
+}
+
+body[data-role="student"] .role-art-photo {
+  inset: 0;
+  animation: none;
+  filter: none;
+  opacity: 0.72;
+  transform: translate3d(0, 0, 0);
+}
+
+body[data-role="student"] .role-art-pattern {
+  background-size: 40px 40px, 40px 40px;
+  opacity: 0.65;
+}
+
+body[data-role="student"] .role-art-backdrop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 46% 36% at 80% 18%, rgba(56, 189, 248, 0.14) 0%, transparent 70%),
+    radial-gradient(ellipse 52% 42% at 68% 64%, rgba(255, 77, 0, 0.20) 0%, transparent 68%),
+    radial-gradient(ellipse 42% 38% at 14% 86%, rgba(255, 212, 0, 0.12) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+body[data-role="student"] .role-art-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(4, 7, 15, 0.40) 0%, transparent 30%, rgba(4, 7, 15, 0.76) 100%);
+  pointer-events: none;
+  z-index: 3;
+}
+
+body[data-role="student"] .sidebar {
+  background: var(--role-sidebar-bg);
+  border-right: 1px solid rgba(255, 145, 0, 0.34);
+  box-shadow: 10px 0 32px rgba(0, 0, 0, 0.52);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  overflow-x: hidden;
+}
+
+body[data-role="student"] .sidebar::before {
+  width: 4px;
+  background: linear-gradient(180deg, #38bdf8 0%, #ff4d00 32%, #ffd400 66%, #ff4d00 100%);
+}
+
+body[data-role="student"] .sidebar-brand {
+  border-bottom: 1px solid rgba(255, 145, 0, 0.24);
+  background: linear-gradient(180deg, rgba(255, 77, 0, 0.10) 0%, transparent 100%);
+  position: relative;
+}
+
+body[data-role="student"] .sidebar-brand::after {
+  content: "";
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, #ff4d00, #ffd400, #38bdf8, transparent);
+}
+
+body[data-role="student"] .sidebar .brand-mark {
+  border-radius: 10px;
+  clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 7px 100%, 0 calc(100% - 7px));
+  background: linear-gradient(135deg, #ff4d00 0%, #ffd400 100%);
+  box-shadow: 0 4px 14px rgba(255, 77, 0, 0.45);
+}
+
+body[data-role="student"] .sidebar-role-tag {
+  margin: 14px 14px 12px;
+  background: linear-gradient(145deg, rgba(14, 20, 36, 0.94), rgba(8, 12, 23, 0.92));
+  border: 1px solid rgba(255, 155, 30, 0.42);
+  border-radius: 10px;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.44);
+  position: relative;
+}
+
+body[data-role="student"] .sidebar-role-thumb {
+  height: 82px;
+  border-bottom: 2px solid #ff4d00;
+  overflow: hidden;
+}
+
+body[data-role="student"] .sidebar-role-thumb::after {
+  background: linear-gradient(to top, rgba(5, 8, 17, 0.92) 0%, rgba(5, 8, 17, 0.14) 72%);
+}
+
+body[data-role="student"] .sidebar-role-motto {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.66rem;
+  letter-spacing: 0.09em;
+  color: #ffd400;
+}
+
+body[data-role="student"] .sidebar-role-motto::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #38bdf8;
+  box-shadow: 0 0 8px #38bdf8;
+}
+
+body[data-role="student"] .sidebar-nav {
+  padding: 6px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+body[data-role="student"] .nav-item {
+  border-radius: 6px;
+  clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 11px, 100% 100%, 9px 100%, 0 calc(100% - 9px));
+  padding: 11px 14px;
+  border: 1px solid transparent;
+  color: rgba(226, 232, 240, 0.86);
+  font-weight: 600;
+  transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
+}
+
+body[data-role="student"] .nav-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 22%;
+  bottom: 22%;
+  width: 3px;
+  background: linear-gradient(180deg, #38bdf8, #ffd400);
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+body[data-role="student"] .nav-item:hover {
+  background: linear-gradient(90deg, rgba(255, 77, 0, 0.24) 0%, rgba(56, 189, 248, 0.12) 100%);
+  color: #ffffff;
+  transform: translateX(4px);
+}
+
+body[data-role="student"] .nav-item:hover::before {
+  opacity: 1;
+}
+
+body[data-role="student"] .nav-item.active {
+  background: linear-gradient(108deg, #ff4d00 0%, #ff7a00 54%, #ffd400 125%);
+  color: #050811;
+  font-weight: 800;
+  box-shadow: 0 6px 20px rgba(255, 77, 0, 0.45);
+  transform: translateX(4px);
+}
+
+body[data-role="student"] .nav-item .nav-badge {
+  background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+  color: #050811;
+  font-weight: 800;
+}
+
+body[data-role="student"] .sidebar-footer {
+  border-top: 1px solid rgba(255, 145, 0, 0.24);
+}
+
+body[data-role="student"] .sidebar-footer .btn-outline {
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 145, 0, 0.34);
+}
+
+body[data-role="student"] .sidebar-footer .btn-outline:hover {
+  background: rgba(239, 68, 68, 0.32);
+  border-color: #f87171;
+}
+
+body[data-role="student"] .topbar {
+  background: var(--role-topbar-bg);
+  border-bottom: 1px solid rgba(255, 145, 0, 0.34);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  padding: 12px 28px;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+body[data-role="student"] .topbar::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #ff4d00 0%, #ffd400 32%, #38bdf8 66%, #ff4d00 100%);
+  pointer-events: none;
+}
+
+body[data-role="student"] .topbar-title {
+  font-family: var(--font-head);
+  font-size: 1.24rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #ffffff 0%, #fff3c4 72%, #ffd400 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+}
+
+body[data-role="student"] .topbar-theme-chip {
+  border-radius: 5px;
+  clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+  padding: 5px 14px;
+  background: linear-gradient(110deg, rgba(255, 77, 0, 0.30), rgba(56, 189, 248, 0.22));
+  border: 1px solid rgba(255, 212, 0, 0.56);
+  color: #ffd400;
+}
+
+body[data-role="student"] .topbar .season-toggle-btn,
+body[data-role="student"] .topbar .btn-outline,
+body[data-role="student"] .topbar .user-chip {
+  border-radius: 8px;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  background: rgba(15, 22, 40, 0.86);
+  border: 1px solid rgba(255, 160, 40, 0.34);
+}
+
+body[data-role="student"] .topbar .season-toggle-btn:hover,
+body[data-role="student"] .topbar .btn-outline:hover,
+body[data-role="student"] .topbar .user-chip:hover {
+  background: rgba(255, 77, 0, 0.24);
+  border-color: #ffd400;
+}
+
+body[data-role="student"] .page-content {
+  padding: 24px 30px 44px;
+}
+
+body[data-role="student"] .role-hero-monolith {
+  border-radius: 10px;
+  clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
+  border: 1px solid rgba(255, 155, 30, 0.45);
+  box-shadow: 0 22px 52px rgba(0, 0, 0, 0.60);
+  background: rgba(7, 11, 22, 0.92);
+  position: relative;
+}
+
+body[data-role="student"] .role-hero-monolith .page-banner {
+  min-height: 356px;
+  padding: 44px 46px;
+  position: relative;
+}
+
+body[data-role="student"] .role-hero-monolith .page-banner::before {
+  background: linear-gradient(125deg, rgba(56, 189, 248, 0.10) 0 1px, transparent 1px 100%),
+    repeating-linear-gradient(-28deg, rgba(255, 138, 0, 0.05) 0 1px, transparent 1px 28px);
+}
+
+body[data-role="student"] .role-hero-monolith .page-banner::after {
+  width: 100%;
+  height: 3px;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(90deg, #ff4d00 0%, #ffd400 38%, #38bdf8 72%, transparent 96%);
+}
+
+body[data-role="student"] .role-hero-ribbon {
+  border-radius: 4px;
+  border: 1px solid rgba(255, 212, 0, 0.72);
+  background: linear-gradient(110deg, rgba(255, 77, 0, 0.92), rgba(255, 145, 0, 0.85));
+  box-shadow: 0 6px 18px rgba(255, 77, 0, 0.42);
+}
+
+body[data-role="student"] .role-hero-monolith .page-banner h1 {
+  font-size: 2.28rem;
+  letter-spacing: -0.02em;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.82);
+}
+
+body[data-role="student"] .role-hero-monolith .page-banner p {
+  color: rgba(241, 245, 249, 0.94);
+  max-width: 520px;
+}
+
+body[data-role="student"] .role-kpi-dock {
+  background: linear-gradient(90deg, rgba(6, 10, 20, 0.96) 0%, rgba(11, 16, 30, 0.94) 52%, rgba(8, 12, 23, 0.96) 100%);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-top: 1px solid rgba(255, 145, 0, 0.36);
+  position: relative;
+}
+
+body[data-role="student"] .role-kpi-dock::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #ff4d00 22%, #ffd400 50%, #38bdf8 78%, transparent);
+}
+
+body[data-role="student"] .role-kpi-dock .stat-card {
+  padding: 20px 24px;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  clip-path: none;
+  background: transparent;
+  border-top: none;
+  border-bottom: none;
+  border-left: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  transition: background 0.18s ease;
+}
+
+body[data-role="student"] .role-kpi-dock .stat-card::before {
+  left: 16px;
+  right: 16px;
+  height: 3px;
+  background: linear-gradient(90deg, #ff4d00, #ffd400, #38bdf8);
+}
+
+body[data-role="student"] .role-kpi-dock .stat-card:hover {
+  background: rgba(255, 77, 0, 0.14);
+}
+
+body[data-role="student"] .role-kpi-dock .stat-card .stat-value {
+  font-family: var(--font-head);
+  font-size: 1.76rem;
+  color: #ffffff;
+}
+
+body[data-role="student"] .role-kpi-dock .stat-card.accent {
+  background: radial-gradient(ellipse at 50% 0%, rgba(255, 165, 0, 0.16), transparent 72%);
+}
+
+body[data-role="student"] .role-kpi-dock .stat-card.accent .stat-value {
+  color: #ffd400;
+  text-shadow: 0 0 18px rgba(255, 212, 0, 0.45);
+}
+
+body[data-role="student"] .role-sub-banner {
+  min-height: 148px;
+  padding: 26px 32px;
+  border-radius: 10px;
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+  border: 1px solid rgba(255, 155, 30, 0.42);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.52);
+}
+
+body[data-role="student"] .role-sub-banner::after {
+  height: 3px;
+  background: linear-gradient(90deg, #ff4d00 0%, #ffd400 45%, #38bdf8 85%, transparent 100%);
+}
+
+body[data-role="student"] .role-sub-banner h2 {
+  font-size: 1.72rem;
+  letter-spacing: -0.015em;
+}
+
+body[data-role="student"] .card {
+  background: linear-gradient(150deg, rgba(9, 14, 27, 0.92) 0%, rgba(7, 11, 22, 0.88) 60%, rgba(16, 13, 28, 0.92) 100%);
+  border: 1px solid rgba(255, 155, 30, 0.28);
+  border-top: none;
+  border-radius: 10px;
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.48);
+  color: #e2e8f0;
+  position: relative;
+  overflow: hidden;
+}
+
+body[data-role="student"] .card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #ff4d00 0%, #ffd400 42%, #38bdf8 78%, transparent 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+body[data-role="student"] .card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 240px;
+  height: 160px;
+  background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.10), transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+body[data-role="student"] .card > * {
+  position: relative;
+  z-index: 1;
+}
+
+body[data-role="student"] .card-title,
+body[data-role="student"] h1,
+body[data-role="student"] h2,
+body[data-role="student"] h3,
+body[data-role="student"] h4,
+body[data-role="student"] strong {
+  color: #f8fafc;
+}
+
+body[data-role="student"] .card-title {
+  letter-spacing: 0.01em;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+body[data-role="student"] .card-title::before {
+  content: "";
+  width: 4px;
+  height: 18px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #ffd400, #ff4d00);
+  flex-shrink: 0;
+}
+
+body[data-role="student"] .text-muted {
+  color: #94a3b8;
+}
+
+body[data-role="student"] .stat-card {
+  background: linear-gradient(145deg, rgba(10, 15, 28, 0.92), rgba(7, 11, 22, 0.90));
+  border: 1px solid rgba(255, 145, 0, 0.28);
+  border-radius: 10px;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.44);
+}
+
+body[data-role="student"] .stat-card .stat-label {
+  color: #cbd5e1;
+  letter-spacing: 0.05em;
+}
+
+body[data-role="student"] .stat-card .stat-value {
+  color: #ffffff;
+}
+
+body[data-role="student"] .stat-card.accent .stat-value {
+  color: #ffd400;
+}
+
+body[data-role="student"] .stat-card .stat-sub {
+  color: #fdba74;
+}
+
+body[data-role="student"] .btn {
+  border-radius: 6px;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  position: relative;
+  overflow: hidden;
+  letter-spacing: 0.02em;
+}
+
+body[data-role="student"] .btn-primary,
+body[data-role="student"] .btn-accent {
+  background: linear-gradient(110deg, #ff4d00 0%, #ff7a00 58%, #ffa600 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 212, 0, 0.55);
+  box-shadow: 0 6px 18px rgba(255, 77, 0, 0.36);
+}
+
+body[data-role="student"] .btn-primary:hover,
+body[data-role="student"] .btn-accent:hover {
+  background: linear-gradient(110deg, #ff5e14 0%, #ff8f1a 56%, #ffd400 120%);
+  color: #050811;
+  transform: translateY(-2px);
+}
+
+body[data-role="student"] .btn-outline,
+body[data-role="student"] .btn-soft,
+body[data-role="student"] .btn-glass {
+  background: rgba(15, 23, 42, 0.84);
+  border: 1px solid rgba(56, 189, 248, 0.34);
+  color: #f8fafc;
+}
+
+body[data-role="student"] .btn-outline:hover,
+body[data-role="student"] .btn-soft:hover,
+body[data-role="student"] .btn-glass:hover {
+  background: rgba(255, 77, 0, 0.24);
+  border-color: #ffd400;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+body[data-role="student"] .form-label {
+  color: #e2e8f0;
+  letter-spacing: 0.02em;
+}
+
+body[data-role="student"] .form-control {
+  background: rgba(5, 9, 18, 0.88);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  border-radius: 8px;
+  color: #f8fafc;
+}
+
+body[data-role="student"] .form-control:focus {
+  border-color: #ffd400;
+  box-shadow: 0 0 0 3px rgba(255, 115, 0, 0.24);
+  background: rgba(5, 9, 18, 0.96);
+}
+
+body[data-role="student"] .form-control:disabled {
+  background: rgba(15, 23, 42, 0.64);
+  color: #94a3b8;
+  border-color: rgba(255, 255, 255, 0.10);
+}
+
+body[data-role="student"] .form-control option {
+  background: #0a1020;
+  color: #f8fafc;
+}
+
+body[data-role="student"] .table-wrap {
+  border: 1px solid rgba(255, 145, 0, 0.22);
+  background: rgba(5, 9, 18, 0.68);
+  border-radius: 10px;
+}
+
+body[data-role="student"] table {
+  background: transparent;
+  color: #e2e8f0;
+}
+
+body[data-role="student"] thead th {
+  background: linear-gradient(90deg, rgba(255, 77, 0, 0.22), rgba(56, 189, 248, 0.12));
+  color: #ffd400;
+  border-bottom: 2px solid rgba(255, 145, 0, 0.62);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.74rem;
+}
+
+body[data-role="student"] tbody td {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  color: #e2e8f0;
+}
+
+body[data-role="student"] tbody tr:hover {
+  background: rgba(255, 115, 0, 0.12);
+}
+
+body[data-role="student"] .empty-state {
+  color: #94a3b8;
+}
+
+body[data-role="student"] .badge-brand {
+  background: rgba(255, 77, 0, 0.24);
+  color: #fed7aa;
+  border: 1px solid rgba(255, 138, 0, 0.48);
+}
+
+body[data-role="student"] .badge-orange {
+  background: rgba(255, 212, 0, 0.18);
+  color: #fde047;
+  border: 1px solid rgba(255, 212, 0, 0.42);
+}
+
+body[data-role="student"] .badge-green {
+  background: rgba(34, 197, 94, 0.22);
+  color: #86efac;
+  border: 1px solid rgba(34, 197, 94, 0.42);
+}
+
+body[data-role="student"] .badge-blue {
+  background: rgba(56, 189, 248, 0.20);
+  color: #7dd3fc;
+  border: 1px solid rgba(56, 189, 248, 0.44);
+}
+
+body[data-role="student"] .badge-gray {
+  background: rgba(148, 163, 184, 0.18);
+  color: #cbd5e1;
+  border: 1px solid rgba(148, 163, 184, 0.34);
+}
+
+body[data-role="student"] .mistake-box {
+  background: linear-gradient(95deg, rgba(234, 88, 12, 0.22), rgba(153, 27, 27, 0.16));
+  border: 1px solid rgba(251, 146, 60, 0.48);
+  border-left: 4px solid #ff4d00;
+  border-radius: 8px;
+  color: #fed7aa;
+}
+
+body[data-role="student"] .checklist-item {
+  background: rgba(10, 16, 30, 0.88);
+  border: 1px solid rgba(255, 165, 38, 0.22);
+  border-radius: 8px;
+  color: #e2e8f0;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+body[data-role="student"] .checklist-item:hover {
+  border-color: rgba(255, 212, 0, 0.55);
+  background: rgba(255, 115, 0, 0.12);
+}
+
+body[data-role="student"] .checklist-item input[type="checkbox"] {
+  accent-color: #ff4d00;
+}
+
+body[data-role="student"] .season-switch-row {
+  background: rgba(10, 16, 30, 0.88);
+  border: 1px solid rgba(56, 189, 248, 0.30);
+  border-radius: 8px;
+}
+
+body[data-role="student"] .season-switch {
+  color: #f8fafc;
+}
+
+body[data-role="student"] .season-switch-track {
+  background: rgba(100, 116, 139, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+body[data-role="student"] .season-switch input:checked + .season-switch-track {
+  background: linear-gradient(110deg, #ff4d00 0%, #ff9500 60%, #ffd400 100%);
+  border-color: #ffd400;
+}
+
+body[data-role="student"] .score-result-card {
+  background: linear-gradient(100deg, rgba(255, 77, 0, 0.16), rgba(56, 189, 248, 0.14));
+  border: 1px solid rgba(255, 165, 38, 0.45);
+  border-left: 4px solid #ffd400;
+  border-radius: 8px;
+  color: #e2e8f0;
+}
+
+body[data-role="student"] .score-result-card strong {
+  color: #ffd400;
+}
+
+body[data-role="student"] #notif-list .card {
+  background: rgba(10, 16, 30, 0.90);
+  border-top: 1px solid rgba(255, 165, 38, 0.22);
+  border-right: 1px solid rgba(255, 165, 38, 0.22);
+  border-bottom: 1px solid rgba(255, 165, 38, 0.22);
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.34);
+  padding: 16px 18px;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+body[data-role="student"] #notif-list .card::before {
+  display: none;
+}
+
+body[data-role="student"] #notif-list .card:hover {
+  background: rgba(15, 23, 42, 0.94);
+  border-top-color: rgba(255, 212, 0, 0.44);
+  border-right-color: rgba(255, 212, 0, 0.44);
+  border-bottom-color: rgba(255, 212, 0, 0.44);
+}
+
+body[data-role="student"] #notif-list .card[style*="#cbd5e1"],
+body[data-role="student"] #notif-list .card[style*="203, 213, 225"] {
+  border-left-color: rgba(148, 163, 184, 0.42) !important;
+}
+
+body[data-role="student"] #notif-list .card:last-child {
+  margin-bottom: 0;
+}
+
+body[data-role="student"] #notif-list .card strong {
+  color: #ffffff;
+}
+
+body[data-role="student"] #notif-list .card p {
+  color: #cbd5e1;
+  line-height: 1.55;
+}
+
+body[data-role="student"] .canvas-wrap {
+  background: rgba(5, 9, 18, 0.80);
+  border: 1px solid rgba(56, 189, 248, 0.26);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+body[data-role="student"] #stu-recent-notifs > div {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09) !important;
+  transition: background 0.18s ease;
+  border-radius: 8px;
+}
+
+body[data-role="student"] #stu-recent-notifs > div:hover {
+  background: rgba(255, 115, 0, 0.10);
+}
+
+body[data-role="student"] #stu-recent-notifs > div:last-child {
+  border-bottom: none !important;
+}
+
+body[data-role="student"] .scenic-sport-card {
+  border-radius: 10px;
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+  border: 1px solid rgba(255, 165, 38, 0.28);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48);
+  transition: transform 0.22s ease, border-color 0.22s ease;
+}
+
+body[data-role="student"] .scenic-sport-card:hover {
+  border-color: #ffd400;
+  transform: translateY(-4px);
+}
+
+body[data-role="student"] .scenic-sport-card .progress-fill {
+  background: linear-gradient(90deg, #ff4d00 0%, #ffd400 68%, #38bdf8 100%);
+}
+
+body[data-role="student"] .sport-world-shell,
+body[data-page="visitor-moves"] .sport-world-shell {
+  border-radius: 10px;
+  clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
+  border: 1px solid rgba(255, 155, 30, 0.44);
+  background: linear-gradient(155deg, rgba(6, 10, 21, 0.94) 0%, rgba(9, 14, 28, 0.90) 54%, rgba(16, 12, 26, 0.94) 100%);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.62);
+  padding: 26px;
+  position: relative;
+}
+
+body[data-role="student"] .sport-world-shell::before,
+body[data-page="visitor-moves"] .sport-world-shell::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #ff4d00 0%, #ffd400 38%, #38bdf8 74%, #ff4d00 100%);
+  z-index: 4;
+  pointer-events: none;
+}
+
+body[data-role="student"] .sport-world-vista,
+body[data-page="visitor-moves"] .sport-world-vista {
+  height: 440px;
+  opacity: 0.34;
+}
+
+body[data-role="student"] .world-hero-bar,
+body[data-page="visitor-moves"] .world-hero-bar {
+  padding: 18px 22px 20px;
+  margin-bottom: 18px;
+  background: linear-gradient(100deg, rgba(6, 10, 22, 0.90) 0%, rgba(16, 22, 40, 0.78) 65%, rgba(255, 77, 0, 0.16) 100%);
+  border: 1px solid rgba(255, 155, 30, 0.32);
+  border-bottom: 2px solid rgba(255, 212, 0, 0.45);
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+  position: relative;
+}
+
+body[data-role="student"] .world-hero-bar h1,
+body[data-page="visitor-moves"] .world-hero-bar h1 {
+  font-size: 2.04rem;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #ffffff 0%, #fff4cc 68%, #ffd400 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+}
+
+body[data-role="student"] .scenic-pill,
+body[data-page="visitor-moves"] .scenic-pill {
+  border-radius: 4px;
+  clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+  padding: 5px 14px;
+  font-family: var(--font-head);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  color: #bae6fd;
+}
+
+body[data-role="student"] .scenic-pill.gold,
+body[data-page="visitor-moves"] .scenic-pill.gold {
+  background: linear-gradient(110deg, rgba(255, 77, 0, 0.34), rgba(255, 212, 0, 0.24));
+  border-color: rgba(255, 212, 0, 0.68);
+  color: #ffd400;
+}
+
+body[data-role="student"] .sport-world-shell .pill-tabs,
+body[data-page="visitor-moves"] .sport-world-shell .pill-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+body[data-role="student"] .sport-world-shell .pill-tab,
+body[data-page="visitor-moves"] .sport-world-shell .pill-tab {
+  border-radius: 5px;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  padding: 9px 16px;
+  background: rgba(8, 13, 26, 0.88);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  color: #cbd5e1;
+  font-family: var(--font-head);
+  font-size: 0.80rem;
+  font-weight: 700;
+  transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+body[data-role="student"] .sport-world-shell .pill-tab:hover,
+body[data-page="visitor-moves"] .sport-world-shell .pill-tab:hover {
+  background: rgba(255, 77, 0, 0.24);
+  border-color: #ffd400;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+body[data-role="student"] .sport-world-shell .pill-tab.active,
+body[data-page="visitor-moves"] .sport-world-shell .pill-tab.active {
+  background: linear-gradient(110deg, #ff4d00 0%, #ff7a00 54%, #ffd400 128%);
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #050811;
+  font-weight: 800;
+  box-shadow: 0 6px 18px rgba(255, 95, 0, 0.45);
+}
+
+body[data-role="student"] .glass-panel,
+body[data-page="visitor-moves"] .glass-panel {
+  background: linear-gradient(150deg, rgba(8, 13, 26, 0.92) 0%, rgba(6, 10, 20, 0.88) 58%, rgba(16, 13, 28, 0.92) 100%);
+  border: 1px solid rgba(255, 155, 30, 0.28);
+  border-radius: 10px;
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.48);
+  position: relative;
+  overflow: hidden;
+}
+
+body[data-role="student"] .glass-panel::before,
+body[data-page="visitor-moves"] .glass-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #ff4d00 0%, #ffd400 44%, #38bdf8 82%, transparent 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+body[data-role="student"] .glass-panel > *,
+body[data-page="visitor-moves"] .glass-panel > * {
+  position: relative;
+  z-index: 1;
+}
+
+body[data-role="student"] .motion-player-shell,
+body[data-page="visitor-moves"] .motion-player-shell {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1.5px solid rgba(56, 189, 248, 0.44);
+  background: rgba(4, 7, 15, 0.96);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.56);
+}
+
+body[data-role="student"] .mp-stage,
+body[data-page="visitor-moves"] .mp-stage {
+  border-bottom: 1px solid rgba(56, 189, 248, 0.34);
+  position: relative;
+}
+
+body[data-role="student"] .mp-phase-badge,
+body[data-page="visitor-moves"] .mp-phase-badge {
+  border-radius: 4px;
+  clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+  background: linear-gradient(110deg, #ff4d00, #ff8a00);
+  color: #ffffff;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+body[data-role="student"] .mp-time-badge,
+body[data-page="visitor-moves"] .mp-time-badge {
+  border-radius: 4px;
+  background: rgba(5, 9, 19, 0.90);
+  border: 1px solid rgba(56, 189, 248, 0.52);
+  color: #38bdf8;
+  font-family: var(--font-head);
+  letter-spacing: 0.04em;
+}
+
+body[data-role="student"] .motion-subtitle-bar,
+body[data-page="visitor-moves"] .motion-subtitle-bar {
+  background: linear-gradient(90deg, rgba(11, 17, 32, 0.98), rgba(18, 26, 48, 0.96));
+  border-bottom: 1px solid rgba(255, 145, 0, 0.24);
+  padding: 11px 14px;
+}
+
+body[data-role="student"] .motion-subtitle-tag,
+body[data-page="visitor-moves"] .motion-subtitle-tag {
+  border-radius: 4px;
+  clip-path: polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%);
+  background: linear-gradient(110deg, #ff4d00, #ffd400);
+  color: #050811;
+  font-weight: 800;
+  padding: 4px 12px;
+}
+
+body[data-role="student"] .motion-controls,
+body[data-page="visitor-moves"] .motion-controls {
+  background: rgba(5, 8, 17, 0.96);
+  padding: 14px 16px 16px;
+}
+
+body[data-role="student"] .motion-timeline-track,
+body[data-page="visitor-moves"] .motion-timeline-track {
+  height: 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+body[data-role="student"] .timeline-playhead,
+body[data-page="visitor-moves"] .timeline-playhead {
+  background: #ffffff;
+  box-shadow: 0 0 10px #ffd400;
+}
+
+body[data-role="student"] .mp-btn,
+body[data-page="visitor-moves"] .mp-btn {
+  border-radius: 5px;
+  clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+  background: rgba(15, 23, 42, 0.90);
+  border: 1px solid rgba(56, 189, 248, 0.30);
+  color: #e2e8f0;
+  font-family: var(--font-head);
+  font-size: 0.76rem;
+  font-weight: 700;
+  transition: transform 0.16s ease, background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+body[data-role="student"] .mp-btn:hover,
+body[data-page="visitor-moves"] .mp-btn:hover {
+  border-color: #ffd400;
+  color: #ffffff;
+  background: rgba(255, 77, 0, 0.28);
+  transform: translateY(-1px);
+}
+
+body[data-role="student"] .mp-btn.active,
+body[data-page="visitor-moves"] .mp-btn.active {
+  background: linear-gradient(110deg, #ff4d00 0%, #ff8a00 62%, #ffd400 125%);
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #050811;
+  font-weight: 800;
+}
+
+body[data-role="student"] .sport-world-shell .step-btn,
+body[data-page="visitor-moves"] .sport-world-shell .step-btn {
+  border-radius: 6px;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  background: rgba(11, 17, 32, 0.88);
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  padding: 13px 15px;
+}
+
+body[data-role="student"] .sport-world-shell .step-btn:hover,
+body[data-page="visitor-moves"] .sport-world-shell .step-btn:hover {
+  background: rgba(255, 77, 0, 0.18);
+  border-color: rgba(255, 212, 0, 0.65);
+  transform: translateX(4px);
+}
+
+body[data-role="student"] .sport-world-shell .step-btn.active,
+body[data-page="visitor-moves"] .sport-world-shell .step-btn.active {
+  background: linear-gradient(100deg, rgba(255, 77, 0, 0.28) 0%, rgba(255, 212, 0, 0.14) 68%, rgba(56, 189, 248, 0.12) 100%);
+  border-color: #ffd400;
+  box-shadow: inset 3px 0 0 #ffd400;
+  transform: translateX(4px);
+}
+
+body[data-role="student"] .sport-world-shell .step-num,
+body[data-page="visitor-moves"] .sport-world-shell .step-num {
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 7px 100%, 0 calc(100% - 7px));
+  background: rgba(56, 189, 248, 0.22);
+  color: #38bdf8;
+  font-family: var(--font-head);
+}
+
+body[data-role="student"] .sport-world-shell .step-btn.active .step-num,
+body[data-page="visitor-moves"] .sport-world-shell .step-btn.active .step-num {
+  background: linear-gradient(135deg, #ff4d00, #ffd400);
+  color: #050811;
+}
+
+body[data-role="student"] .sport-world-shell .step-detail-box,
+body[data-page="visitor-moves"] .sport-world-shell .step-detail-box {
+  background: linear-gradient(145deg, rgba(6, 10, 22, 0.92), rgba(12, 18, 34, 0.88));
+  border: 1px solid rgba(255, 165, 38, 0.34);
+  border-left: 4px solid #ffd400;
+  border-radius: 8px;
+}
+
+body[data-role="student"] .sport-world-shell .biomech-item,
+body[data-page="visitor-moves"] .sport-world-shell .biomech-item {
+  background: rgba(10, 16, 30, 0.90);
+  border: 1px solid rgba(56, 189, 248, 0.30);
+  border-top: 2px solid #38bdf8;
+  border-radius: 6px;
+  padding: 11px 12px;
+}
+
+body[data-role="student"] .sport-world-shell .biomech-item span,
+body[data-page="visitor-moves"] .sport-world-shell .biomech-item span {
+  color: #38bdf8;
+  letter-spacing: 0.05em;
+  font-size: 0.70rem;
+}
+
+body[data-role="student"] .sport-world-shell .mistake-box,
+body[data-page="visitor-moves"] .sport-world-shell .mistake-box {
+  background: linear-gradient(95deg, rgba(234, 88, 12, 0.24), rgba(153, 27, 27, 0.16));
+  border: 1px solid rgba(251, 146, 60, 0.48);
+  border-left: 4px solid #ff4d00;
+  border-radius: 8px;
+}
+
+body[data-role="student"] .practice-studio {
+  border: 1.5px solid rgba(56, 189, 248, 0.38);
+}
+
+body[data-role="student"] .camera-stage {
+  border-radius: 10px;
+  border: 2px solid rgba(56, 189, 248, 0.68);
+}
+
+body[data-role="student"] .camera-status-pill {
+  border-radius: 4px;
+  clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+  background: rgba(5, 9, 19, 0.92);
+  border: 1px solid rgba(56, 189, 248, 0.65);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+}
+
+body[data-role="student"] .sport-world-shell .timer-bar {
+  background: linear-gradient(95deg, rgba(6, 10, 22, 0.94), rgba(14, 21, 38, 0.92));
+  border: 1px solid rgba(255, 165, 38, 0.36);
+  border-radius: 8px;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  padding: 14px 18px;
+}
+
+body[data-role="student"] .sport-world-shell .timer-clock,
+body[data-role="student"] .sport-world-shell .score-big {
+  color: #ffd400;
+  font-variant-numeric: tabular-nums;
+}
+
+body[data-role="student"] .stu-rank-box {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 16px;
+  background: linear-gradient(110deg, rgba(8, 13, 26, 0.94), rgba(255, 77, 0, 0.18));
+  border: 1px solid rgba(255, 212, 0, 0.48);
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+}
+
+body[data-role="student"] .stu-rank-emblem {
+  width: 48px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-head);
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: #050811;
+  background: linear-gradient(135deg, #ff4d00 0%, #ffd400 100%);
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  flex-shrink: 0;
+}
+
+body[data-role="student"] .stu-rank-emblem.rank-s {
+  background: linear-gradient(135deg, #ffd400 0%, #ff4d00 60%, #38bdf8 100%);
+  color: #050811;
+}
+
+body[data-role="student"] .stu-rank-emblem.rank-a {
+  background: linear-gradient(135deg, #38bdf8 0%, #22d3ee 100%);
+  color: #050811;
+}
+
+body[data-role="student"] .stu-rank-emblem.rank-b {
+  background: linear-gradient(135deg, #4ade80 0%, #16a34a 100%);
+  color: #050811;
+}
+
+body[data-role="student"] .stu-rank-emblem.rank-c {
+  background: linear-gradient(135deg, #475569 0%, #94a3b8 100%);
+  color: #050811;
+}
+
+body[data-role="student"] .sport-world-shell .checklist-item {
+  border-radius: 6px;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  background: rgba(10, 16, 30, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 11px 14px;
+  transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+}
+
+body[data-role="student"] .sport-world-shell .checklist-item:hover {
+  border-color: rgba(255, 212, 0, 0.55);
+  background: rgba(255, 115, 0, 0.14);
+  transform: translateX(4px);
+}
+
+body[data-role="student"] .sport-world-shell .checklist-item.checked {
+  background: linear-gradient(95deg, rgba(34, 197, 94, 0.24), rgba(56, 189, 248, 0.12));
+  border-color: #4ade80;
+  box-shadow: inset 3px 0 0 #4ade80;
+}
+
+body[data-role="student"] .sport-world-shell .score-result-card {
+  background: linear-gradient(120deg, rgba(16, 185, 129, 0.26), rgba(56, 189, 248, 0.16), rgba(255, 212, 0, 0.12));
+  border: 1.5px solid #4ade80;
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+}
+
+body[data-role="student"] #stu-court-svg-wrap {
+  padding: 14px;
+  border-radius: 10px;
+  background: rgba(5, 9, 19, 0.86);
+  border: 1px solid rgba(56, 189, 248, 0.36);
+}
+
+body[data-role="student"] .sport-world-shell .eq-chip {
+  border-radius: 6px;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  background: rgba(11, 17, 32, 0.90);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+body[data-role="student"] .sport-world-shell .eq-chip:hover {
+  border-color: #ffd400;
+  background: rgba(255, 115, 0, 0.16);
+  transform: translateX(4px);
+}
+
+body[data-role="student"] .sport-world-shell .eq-num {
+  background: linear-gradient(135deg, #ff4d00, #ffd400);
+  color: #050811;
+  font-weight: 800;
+  border-radius: 5px;
+}
+
+body[data-role="student"] .stu-lesson-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+body[data-role="student"] .stu-stage-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  background: rgba(10, 16, 30, 0.90);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  border-radius: 5px;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 7px 100%, 0 calc(100% - 7px));
+  color: #cbd5e1;
+  font-family: var(--font-head);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+body[data-role="student"] .stu-stage-chip:hover {
+  background: rgba(255, 77, 0, 0.22);
+  border-color: #ffd400;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+body[data-role="student"] .stu-stage-chip.active {
+  background: linear-gradient(110deg, #ff4d00 0%, #ff7a00 56%, #ffd400 128%);
+  border-color: rgba(255, 255, 255, 0.5);
+  color: #050811;
+  font-weight: 800;
+}
+
+body[data-role="student"] .stu-stage-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 4px;
+  background: rgba(56, 189, 248, 0.22);
+  color: #38bdf8;
+  font-size: 0.70rem;
+  font-weight: 800;
+}
+
+body[data-role="student"] .stu-stage-chip.active .stu-stage-num {
+  background: rgba(5, 8, 17, 0.24);
+  color: #050811;
+}
+
+body[data-role="student"] .btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  transform: none;
+}
+
+body[data-role="student"] .stu-plan-card {
+  background: rgba(6, 10, 22, 0.90);
+  border: 1px solid rgba(56, 189, 248, 0.34);
+  border-left: 4px solid #38bdf8;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+body[data-role="student"] .stu-plan-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+body[data-role="student"] .stu-plan-col {
+  background: rgba(12, 18, 34, 0.88);
+  border: 1px solid rgba(255, 165, 38, 0.24);
+  border-top: 2px solid #ffd400;
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+
+body[data-role="student"] .stu-plan-col span {
+  display: block;
+  font-family: var(--font-head);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #ffd400;
+  margin-bottom: 5px;
+}
+
+body[data-role="student"] .stu-plan-col p {
+  margin: 0;
+  color: #cbd5e1;
+  line-height: 1.5;
+}
+
+body[data-role="student"] .avatar-circle {
+  background: linear-gradient(125deg, #ff4d00 0%, #ffd400 100%);
+  color: #050811;
+  font-weight: 800;
+}
+
+body[data-page="visitor-moves"] {
+  background-color: #050811;
+  background-image: linear-gradient(120deg, rgba(4, 7, 15, 0.92) 0%, rgba(7, 11, 22, 0.78) 52%, rgba(255, 77, 0, 0.16) 100%),
+    url("../assets/theme-student.jpg");
+  background-size: cover;
+  background-position: 68% 58%;
+  color: #f8fafc;
+}
+
+body[data-page="visitor-moves"] .public-header {
+  background: rgba(6, 10, 20, 0.94);
+  border-bottom: 1px solid rgba(255, 145, 0, 0.34);
+}
+
+body[data-page="visitor-moves"] .public-header .brand,
+body[data-page="visitor-moves"] .public-header a {
+  color: #f8fafc;
+}
+
+@media (max-width: 960px) {
+  body[data-role="student"] .role-hero-monolith .page-banner {
+    min-height: 290px;
+    padding: 30px 24px;
+  }
+
+  body[data-role="student"] .role-hero-monolith .page-banner h1 {
+    font-size: 1.72rem;
+  }
+
+  body[data-role="student"] .role-kpi-dock {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  body[data-role="student"] .role-kpi-dock {
+    grid-template-columns: 1fr;
+  }
+
+  body[data-role="student"] .stu-plan-grid {
+    grid-template-columns: 1fr;
+  }
+}
