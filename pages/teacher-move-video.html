@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lexend:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/teacher.css">
 </head>
 <body data-page="teacher-move-video" data-role="teacher">
   <div class="app-shell">
@@ -16,64 +17,144 @@
     <div class="app-main">
       <header class="topbar" id="app-topbar"></header>
       <main class="page-content">
-        <div class="card mb-16">
+        <div class="tc-sport-car-banner mb-16" id="mv-car-banner"></div>
+
+        <div class="card mb-16 tc-mv-studio-card">
           <div class="card-header">
-            <h2 class="card-title" id="mv-form-heading">Tạo bài mô phỏng 3D (3 pha) mới</h2>
+            <div>
+              <span class="tc-neon-kicker">3D MOTION STUDIO</span>
+              <h1 class="card-title mt-12" id="mv-form-heading">Tạo bài mô phỏng 3D (3 pha) mới</h1>
+              <p class="text-sm text-muted">Xem trước nhân vật 3D bên trái, nhập thông tin bài học bên phải và biên tập 3 pha kỹ thuật nằm ngang ngay bên dưới.</p>
+            </div>
             <button type="button" class="btn btn-outline btn-sm" id="mv-cancel-edit" style="display:none;">Hủy chỉnh sửa</button>
           </div>
-          <form id="mv-form">
+
+          <div class="tc-form-alert" id="mv-form-alert" role="alert"></div>
+
+          <form id="mv-form" novalidate>
             <input type="hidden" id="mv-edit-id">
-            <div class="form-row-3">
-              <div class="form-group">
-                <label class="form-label" for="mv-sport">Môn thể thao</label>
-                <select id="mv-sport" class="form-control"></select>
+
+            <div class="tc-mv-top-grid">
+              <div class="tc-mv-stage-panel">
+                <div class="flex-between mb-16">
+                  <div>
+                    <span class="badge badge-blue">Live 3D Preview • 70 Bài SV1</span>
+                    <div class="text-sm text-muted mt-12" id="mv-preview-label">Chọn bài 1–10 bên dưới để xem trước động tác 3D mới nhất.</div>
+                  </div>
+                  <div class="table-actions">
+                    <button type="button" class="btn btn-primary btn-sm" id="btn-mv-edit-current" style="display:none;">Chỉnh sửa bài này</button>
+                    <button type="button" class="btn btn-soft btn-sm" id="btn-mv-refresh-preview">Đồng bộ lại</button>
+                  </div>
+                </div>
+                <div class="tc-mv-lesson-strip" id="mv-lesson-strip" aria-label="Chọn nhanh 10 bài 3D theo môn"></div>
+                <div class="tc-3d-host tc-mv-3d-wide" id="mv-3d-preview-host"></div>
+                <div class="tc-3d-hint">Sử dụng trực tiếp engine <strong>MotionPlayer (Three.js)</strong> ở chế độ chỉ đọc để giáo viên kiểm chứng động tác trước khi lưu.</div>
               </div>
-              <div class="form-group">
-                <label class="form-label" for="mv-level">Mức độ</label>
-                <select id="mv-level" class="form-control">
-                  <option value="Cơ bản">Cơ bản</option>
-                  <option value="Trung bình">Trung bình</option>
-                  <option value="Nâng cao">Nâng cao</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="mv-duration">Định mức phân bổ</label>
-                <input type="text" id="mv-duration" class="form-control" value="Tiết 1 &amp; Tiết 2 (2 tiết / tuần)">
+
+              <div class="tc-mv-info-panel">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label" for="mv-sport">Môn thể thao</label>
+                    <select id="mv-sport" class="form-control"></select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="mv-level">Mức độ</label>
+                    <select id="mv-level" class="form-control">
+                      <option value="Cơ bản">Cơ bản</option>
+                      <option value="Trung bình">Trung bình</option>
+                      <option value="Nâng cao">Nâng cao</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="mv-title">Tiêu đề bài kỹ thuật 3D</label>
+                  <input type="text" id="mv-title" class="form-control" placeholder="Ví dụ: Kỹ thuật bật nhảy đập cầu uy lực">
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="mv-motion-key">Mẫu hoạt ảnh 3D Three.js đi kèm</label>
+                  <select id="mv-motion-key" class="form-control"></select>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label" for="mv-status">Trạng thái hiển thị</label>
+                    <select id="mv-status" class="form-control">
+                      <option value="active">Đang hoạt động</option>
+                      <option value="disabled">Vô hiệu hóa</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="mv-duration">Định mức phân bổ</label>
+                    <input type="text" id="mv-duration" class="form-control" value="Tiết 1 &amp; Tiết 2 (2 tiết / tuần)">
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="mv-summary">Tóm tắt mục tiêu động tác</label>
+                  <textarea id="mv-summary" class="form-control" rows="4" placeholder="Mô tả ngắn gọn công dụng và yêu cầu kỹ thuật của bài học..."></textarea>
+                </div>
               </div>
             </div>
 
-            <div class="form-row">
-              <div class="form-group">
-                <label class="form-label" for="mv-title">Tiêu đề bài kỹ thuật 3D</label>
-                <input type="text" id="mv-title" class="form-control" placeholder="Ví dụ: Kỹ thuật bật nhảy đập cầu uy lực" required>
+            <div class="tc-mv-phases-head">
+              <div>
+                <h3>Biên tập các pha động tác chuẩn Sikana</h3>
+                <p class="text-sm text-muted">Sắp xếp theo hàng ngang để dễ so sánh góc độ khớp, trọng tâm, nhịp thở và lỗi thường gặp giữa Pha 1 – Pha 2 – Pha 3.</p>
               </div>
-              <div class="form-group">
-                <label class="form-label" for="mv-motion-key">Mẫu hoạt ảnh 3D Three.js đi kèm</label>
-                <select id="mv-motion-key" class="form-control"></select>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="mv-summary">Tóm tắt mục tiêu động tác</label>
-              <textarea id="mv-summary" class="form-control" placeholder="Mô tả ngắn gọn công dụng và yêu cầu kỹ thuật của bài học..." required></textarea>
-            </div>
-
-            <div class="flex-between mb-16">
-              <h3>Các pha động tác chuẩn Sikana (đồng bộ phụ đề trực tiếp trên sân khấu 3D)</h3>
               <button type="button" class="btn btn-soft btn-sm" id="btn-add-step-row">+ Thêm pha động tác</button>
             </div>
-            <div id="mv-steps-builder"></div>
 
-            <button type="submit" class="btn btn-primary">Lưu &amp; Đồng bộ sang sân khấu 3D Học sinh</button>
+            <div class="tc-mv-phases-grid" id="mv-steps-builder"></div>
+
+            <div class="tc-mv-submit-bar">
+              <span class="text-sm text-muted">Dữ liệu lưu qua <strong>SportAPI</strong> sẽ tự động đồng bộ sang sân khấu 3D của Học sinh.</span>
+              <button type="submit" class="btn btn-primary" id="mv-submit-btn">Lưu &amp; Đồng bộ sang sân khấu 3D Học sinh</button>
+            </div>
           </form>
         </div>
 
         <div class="card">
           <div class="card-header">
             <h2 class="card-title">Thư viện bài mô phỏng 3D (3 pha Sikana)</h2>
-            <select id="mv-filter-sport" class="form-control" style="width:auto;"></select>
+            <div class="tc-state-controls">
+              <button type="button" class="btn btn-soft btn-sm" id="mv-btn-refresh">Làm mới</button>
+              <button type="button" class="btn btn-outline btn-sm" id="mv-btn-sim-error">Kiểm thử lỗi tải</button>
+            </div>
           </div>
-          <div class="table-wrap">
+
+          <div class="tc-toolbar">
+            <div class="tc-search-wrap">
+              <span class="tc-search-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              </span>
+              <input type="search" id="mv-search" class="form-control tc-search-input" aria-label="Tìm theo tên bài kỹ thuật, mô tả động tác hoặc mẫu hoạt ảnh 3D" placeholder="Tìm theo tên bài kỹ thuật, mô tả động tác hoặc mẫu hoạt ảnh 3D...">
+            </div>
+            <div class="tc-filter-row">
+              <select id="mv-filter-sport" class="form-control" aria-label="Lọc theo môn học"></select>
+              <select id="mv-filter-level" class="form-control" aria-label="Lọc theo mức độ">
+                <option value="all">Tất cả mức độ</option>
+                <option value="Cơ bản">Cơ bản</option>
+                <option value="Trung bình">Trung bình</option>
+                <option value="Nâng cao">Nâng cao</option>
+              </select>
+              <select id="mv-filter-status" class="form-control" aria-label="Lọc theo trạng thái">
+                <option value="all">Tất cả trạng thái</option>
+                <option value="active">Đang hoạt động</option>
+                <option value="disabled">Đã vô hiệu hóa</option>
+              </select>
+              <button type="button" class="btn btn-outline btn-sm" id="mv-btn-reset-filter">Đặt lại</button>
+            </div>
+          </div>
+
+          <div class="tc-meta-bar">
+            <span class="tc-count-pill" id="mv-count-label">0 bài động tác</span>
+            <span>Dùng nút Vô hiệu hóa để tạm ngừng bài học thay vì xóa vĩnh viễn.</span>
+          </div>
+
+          <div id="mv-state-host"></div>
+          <div class="table-wrap" id="mv-table-wrap">
             <table>
               <thead>
                 <tr>
@@ -81,6 +162,7 @@
                   <th>Tiêu đề &amp; Hoạt ảnh 3D</th>
                   <th>Mức độ</th>
                   <th>Số pha</th>
+                  <th>Trạng thái</th>
                   <th>Thao tác</th>
                 </tr>
               </thead>
@@ -92,8 +174,10 @@
     </div>
   </div>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="../js/api.js"></script>
   <script src="../js/main.js"></script>
+  <script src="../js/modules/motion-player.js"></script>
   <script src="../js/modules/teacher.js"></script>
 </body>
 </html>
