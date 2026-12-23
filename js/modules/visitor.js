@@ -193,8 +193,8 @@
     const hero = document.querySelector(".g-hero");
     const mover = document.getElementById("home-car-mover");
     const plate = document.getElementById("home-car-plate");
-    const plateBack = document.getElementById("home-car-plate-back");
     if (!hero || !mover) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let rect = hero.getBoundingClientRect();
     let targetX = 0;
@@ -208,19 +208,17 @@
     }
 
     function step() {
-      curX += (targetX - curX) * 0.14;
-      curY += (targetY - curY) * 0.14;
-      mover.style.transform =
-        "perspective(1200px) translate3d(" + (-curX * 26).toFixed(2) + "px," + (-curY * 14).toFixed(2) + "px,0) rotateY(" + (curX * 9).toFixed(2) + "deg) rotateX(" + (-curY * 6).toFixed(2) + "deg)";
+      if (hero.classList.contains("is-offscreen")) {
+        rafId = null;
+        return;
+      }
+      curX += (targetX - curX) * 0.1;
+      curY += (targetY - curY) * 0.1;
+      mover.style.transform = "translate3d(" + (-curX * 16).toFixed(1) + "px," + (-curY * 8).toFixed(1) + "px,0)";
       if (plate) {
-        plate.style.transform =
-          "translate3d(" + (curX * 16).toFixed(2) + "px," + (curY * 10).toFixed(2) + "px,0) skewX(-16deg)";
+        plate.style.transform = "translate3d(" + (curX * 10).toFixed(1) + "px," + (curY * 5).toFixed(1) + "px,0) skewX(-16deg)";
       }
-      if (plateBack) {
-        plateBack.style.transform =
-          "translate3d(" + (curX * 26).toFixed(2) + "px," + (curY * 16).toFixed(2) + "px,0) skewX(-16deg)";
-      }
-      if (Math.abs(targetX - curX) > 0.0008 || Math.abs(targetY - curY) > 0.0008) {
+      if (Math.abs(targetX - curX) > 0.002 || Math.abs(targetY - curY) > 0.002) {
         rafId = window.requestAnimationFrame(step);
       } else {
         rafId = null;
@@ -228,13 +226,15 @@
     }
 
     function kick() {
-      if (!rafId) rafId = window.requestAnimationFrame(step);
+      if (!rafId && !hero.classList.contains("is-offscreen")) {
+        rafId = window.requestAnimationFrame(step);
+      }
     }
 
     hero.addEventListener("pointerenter", refreshRect);
     window.addEventListener("resize", refreshRect);
     hero.addEventListener("pointermove", function (e) {
-      if (window.innerWidth <= 960) return;
+      if (window.innerWidth <= 960 || hero.classList.contains("is-offscreen")) return;
       targetX = Math.max(-0.5, Math.min(0.5, (e.clientX - rect.left) / Math.max(1, rect.width) - 0.5));
       targetY = Math.max(-0.5, Math.min(0.5, (e.clientY - rect.top) / Math.max(1, rect.height) - 0.5));
       kick();
