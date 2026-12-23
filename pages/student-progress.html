@@ -17,11 +17,34 @@
     <div class="app-main">
       <header class="topbar" id="app-topbar"></header>
       <main class="page-content">
+        <div class="stu-kpi-grid-4 mb-16">
+          <div class="stat-card accent">
+            <span class="stat-label">Điểm kỹ thuật TB</span>
+            <span class="stat-value" id="prog-stat-tech">0.0 / 10</span>
+            <span class="stat-sub" id="prog-stat-rank">Hạng C • Cần luyện thêm</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Tiến độ thể lực</span>
+            <span class="stat-value" id="prog-stat-fitness">0 phút</span>
+            <span class="stat-sub" id="prog-stat-fitness-sub">0% mục tiêu 90 phút / tuần</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Duyệt bởi Giáo viên</span>
+            <span class="stat-value" id="prog-stat-approval">0 / 0</span>
+            <span class="stat-sub" id="prog-stat-pending">0 bài đang chờ duyệt</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Tương tác Trợ lý AI</span>
+            <span class="stat-value" id="prog-stat-ai">0 đề xuất</span>
+            <span class="stat-sub" id="prog-stat-ai-sub">Chấp nhận • Sửa • Từ chối</span>
+          </div>
+        </div>
+
         <div class="card mb-16">
           <div class="card-header">
             <div>
               <h2 class="card-title">Biểu đồ điểm rèn luyện 7 môn GDTC (HTML5 Canvas)</h2>
-              <p class="text-sm text-muted">So sánh điểm tự tập trực tiếp và điểm Giáo viên chấm thực hành theo màu chủ đề mùa hiện tại.</p>
+              <p class="text-sm text-muted">So sánh điểm tự tập trực tiếp và điểm Giáo viên chấm thực hành theo màu chủ đề hiện tại.</p>
             </div>
             <div class="table-actions">
               <span class="badge badge-brand">Điểm tự tập</span>
@@ -33,10 +56,37 @@
           </div>
         </div>
 
+        <div class="card mb-16" id="stu-progress-ai-card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">AI Phân tích thể lực, kỹ thuật 7 môn &amp; Mục tiêu tuần</h2>
+              <p class="text-sm text-muted">Phân tích điểm mạnh, môn cần bù, chênh lệch tự chấm với Giáo viên — chọn Chấp nhận, Sửa, Từ chối rồi Lưu mục tiêu.</p>
+            </div>
+            <button type="button" class="btn btn-accent btn-sm" id="btn-prog-ai-analyze">AI phân tích toàn diện 7 môn</button>
+          </div>
+          <div id="stu-saved-goal-banner"></div>
+          <div id="stu-progress-ai-box" style="display:none;"></div>
+        </div>
+
+        <div class="card mb-16" id="stu-final-report-card" style="display:none;"></div>
+
         <div class="card">
           <div class="card-header">
-            <h2 class="card-title">Lịch sử buổi tập &amp; Nhận xét kỹ thuật</h2>
-            <a class="btn btn-primary btn-sm" href="student-lesson.html">+ Tập thêm buổi mới</a>
+            <div>
+              <h2 class="card-title">Lịch sử buổi tập, Quyết định AI &amp; Phản hồi Giáo viên</h2>
+              <p class="text-sm text-muted">Theo dõi đầy đủ phiếu đang chờ Giáo viên xử lý và phiếu đã hoàn tất kèm nhận xét phản hồi.</p>
+            </div>
+            <div class="table-actions" style="flex-wrap:wrap;">
+              <select id="stu-history-filter" class="form-control" style="width:auto;">
+                <option value="all">Tất cả trạng thái</option>
+                <option value="pending">Chờ Giáo viên duyệt</option>
+                <option value="graded">Hoàn tất (GV đã duyệt)</option>
+              </select>
+              <button type="button" class="btn btn-soft btn-sm" id="btn-toggle-report">Xem báo cáo hoàn tất</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-download-report">Tải báo cáo .txt</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-print-report">In báo cáo</button>
+              <a class="btn btn-primary btn-sm" href="student-lesson.html">+ Tập thêm buổi mới</a>
+            </div>
           </div>
           <div class="table-wrap">
             <table>
@@ -47,7 +97,8 @@
                   <th>Thời lượng</th>
                   <th>Tự chấm</th>
                   <th>GV chấm</th>
-                  <th>Trạng thái &amp; Nhận xét</th>
+                  <th>Quyết định AI</th>
+                  <th>Trạng thái &amp; Phản hồi GV</th>
                 </tr>
               </thead>
               <tbody id="stu-practice-history-body"></tbody>
@@ -60,6 +111,7 @@
 
   <script src="../js/api.js"></script>
   <script src="../js/main.js"></script>
+  <script src="../js/modules/student-ai-engine.js"></script>
   <script src="../js/modules/student.js"></script>
 </body>
 </html>
