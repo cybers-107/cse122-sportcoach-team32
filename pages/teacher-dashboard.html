@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lexend:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/teacher.css">
 </head>
 <body data-page="teacher-dashboard" data-role="teacher">
   <div class="app-shell">
@@ -16,49 +17,216 @@
     <div class="app-main">
       <header class="topbar" id="app-topbar"></header>
       <main class="page-content">
-        <section class="role-hero-monolith">
-          <div class="page-banner">
-            <div class="role-hero-copy">
-              <div class="role-hero-ribbon"><span>Ban Huấn Luyện • Ngọn Lửa Hoàng Hôn</span></div>
-              <h1 id="tc-welcome-title">Chào Giáo viên</h1>
-              <p id="tc-welcome-meta">Tổ Thể dục THPT • Định mức chuẩn 2 tiết / tuần</p>
-              <div class="role-hero-actions">
-                <a class="btn btn-accent" href="teacher-lesson-plan.html">Soạn giáo án tuần (2 tiết)</a>
-                <a class="btn btn-glass" href="teacher-skill-grading.html">Chấm bài thực hành</a>
+        <section class="role-hero-monolith tc-pro-hero mb-16" id="tc-pro-hero">
+          <div class="tc-hero-bg-word" aria-hidden="true">COACH</div>
+          <div class="tc-hero-bg-num" aria-hidden="true">02</div>
+          <div class="tc-hero-wedge-blue" aria-hidden="true"></div>
+          <div class="tc-hero-wedge-orange" aria-hidden="true"></div>
+          <div class="tc-hero-slab-dark" aria-hidden="true">
+            <span class="tc-hero-scan"></span>
+            <span class="tc-hero-ghost">GV</span>
+          </div>
+          <span class="tc-hud-corner tc-hc-tl" aria-hidden="true"></span>
+          <span class="tc-hud-corner tc-hc-bl" aria-hidden="true"></span>
+
+          <div class="tc-hero-stage">
+            <div class="tc-hero-left">
+              <div class="tc-hero-kicker">
+                <span class="tc-hero-pulse"></span>
+                <span>PIT-WALL &bull; BAN HUẤN LUYỆN</span>
+                <span class="tc-hero-chev">&rsaquo;&rsaquo;&rsaquo;</span>
+              </div>
+
+              <h1 class="tc-hero-display">
+                <span class="tc-hero-greet">TRUNG TÂM GIẢNG DẠY</span>
+                <span class="tc-hero-name" id="tc-welcome-title">THẦY NGUYỄN MINH TUẤN</span>
+              </h1>
+
+              <div class="tc-hero-rule" aria-hidden="true">
+                <span class="r-orange"></span>
+                <span class="r-volt"></span>
+                <span class="r-blue"></span>
+              </div>
+
+              <p class="tc-hero-meta" id="tc-welcome-meta">Tổ Thể dục THPT &bull; Định mức chuẩn 2 tiết / tuần</p>
+
+              <div class="tc-hero-actions">
+                <a class="tc-hbtn tc-hbtn-fire" href="teacher-lesson-plan.html">
+                  <span>SOẠN GIÁO ÁN TUẦN (2 TIẾT)</span>
+                  <em aria-hidden="true">&rsaquo;&rsaquo;</em>
+                </a>
+                <a class="tc-hbtn tc-hbtn-line" href="teacher-skill-grading.html">CHẤM BÀI THỰC HÀNH</a>
+              </div>
+
+              <div class="tc-hero-quick">
+                <span class="tc-hero-quick-tag">ĐIỀU PHỐI NHANH</span>
+                <div class="tc-hero-quick-grid">
+                  <a class="tc-hq-btn is-svg" href="teacher-lesson-plan.html"><span>01</span> SÂN SVG</a>
+                  <a class="tc-hq-btn is-3d" href="teacher-move-video.html"><span>02</span> ĐỘNG TÁC 3D</a>
+                  <a class="tc-hq-btn is-tour" href="teacher-tournament.html"><span>03</span> GIẢI ĐẤU</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="tc-hero-right">
+              <div class="tc-car-stage" id="tc-hero-car-stage">
+                <div class="tc-car-plate-back" id="tc-hero-plate-back" aria-hidden="true"></div>
+                <div class="tc-car-plate" id="tc-hero-plate" aria-hidden="true">
+                  <span class="tc-plate-code">COACH &bull; V12</span>
+                  <span class="tc-plate-bars"><i></i><i></i><i></i><i></i></span>
+                </div>
+                <div class="tc-car-speedlines" aria-hidden="true">
+                  <span class="tc-sl sl-1"></span>
+                  <span class="tc-sl sl-2"></span>
+                  <span class="tc-sl sl-3"></span>
+                  <span class="tc-sl sl-4"></span>
+                  <span class="tc-sl sl-5"></span>
+                </div>
+                <div class="tc-car-shadow" id="tc-hero-car-shadow" aria-hidden="true"></div>
+                <div class="tc-car-mover" id="tc-hero-car-mover">
+                  <div class="tc-car-launch">
+                    <div class="tc-car-float">
+                      <img src="../assets/teacher-f1-hero.png" alt="Xe đua F1 đỏ SportCoach" class="tc-hero-f1-img">
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
 
-          <div class="role-kpi-dock">
-            <div class="stat-card">
-              <span class="stat-label">Tổng học sinh theo dõi</span>
-              <span class="stat-value" id="tc-stat-students">0</span>
-              <span class="stat-sub">Khối 10 – 11 – 12</span>
-            </div>
-            <div class="stat-card accent">
-              <span class="stat-label">Bài tự tập chờ chấm</span>
-              <span class="stat-value" id="tc-stat-pending">0</span>
-              <span class="stat-sub">Gửi từ Gương Camera HUD</span>
-            </div>
-            <div class="stat-card">
-              <span class="stat-label">Giáo án tuần (2 tiết)</span>
-              <span class="stat-value" id="tc-stat-plans">0</span>
-              <span class="stat-sub">Tiết 1: 3D • Tiết 2: Thực hành</span>
-            </div>
-            <div class="stat-card">
-              <span class="stat-label">Giải đấu trường</span>
-              <span class="stat-value" id="tc-stat-tournaments">0</span>
-              <span class="stat-sub">Lịch thi đấu đồng bộ</span>
-            </div>
+          <div class="tc-hud-dock">
+            <a class="tc-hud-cell is-blue" href="#tc-class-activity-grid">
+              <span class="tc-hud-slash" aria-hidden="true"></span>
+              <span class="tc-hud-sheen" aria-hidden="true"></span>
+              <span class="tc-hud-num" aria-hidden="true">01</span>
+              <span class="tc-hud-kicker">01 &bull; TỔNG HỌC SINH THEO DÕI</span>
+              <div class="tc-hud-val-row"><strong id="tc-stat-students">0</strong><em>HỌC SINH</em></div>
+              <span class="tc-hud-sub">Khối 10 – 11 – 12 toàn trường</span>
+            </a>
+            <a class="tc-hud-cell is-volt" href="teacher-skill-grading.html">
+              <span class="tc-hud-slash" aria-hidden="true"></span>
+              <span class="tc-hud-sheen" aria-hidden="true"></span>
+              <span class="tc-hud-num" aria-hidden="true">02</span>
+              <span class="tc-hud-kicker">02 &bull; BÀI TỰ TẬP CHỜ CHẤM &rsaquo;&rsaquo;</span>
+              <div class="tc-hud-val-row"><strong id="tc-stat-pending">0</strong><em>BÀI CHỜ</em></div>
+              <span class="tc-hud-sub">Gửi từ Gương Camera HUD</span>
+            </a>
+            <a class="tc-hud-cell is-orange" href="teacher-lesson-plan.html">
+              <span class="tc-hud-slash" aria-hidden="true"></span>
+              <span class="tc-hud-sheen" aria-hidden="true"></span>
+              <span class="tc-hud-num" aria-hidden="true">03</span>
+              <span class="tc-hud-kicker">03 &bull; GIÁO ÁN ĐANG ÁP DỤNG</span>
+              <div class="tc-hud-val-row"><strong id="tc-stat-plans">0</strong><em>GIÁO ÁN</em></div>
+              <span class="tc-hud-sub">Tiết 1: 3D &bull; Tiết 2: Thực hành</span>
+            </a>
+            <a class="tc-hud-cell is-green" href="teacher-tournament.html">
+              <span class="tc-hud-slash" aria-hidden="true"></span>
+              <span class="tc-hud-sheen" aria-hidden="true"></span>
+              <span class="tc-hud-num" aria-hidden="true">04</span>
+              <span class="tc-hud-kicker">04 &bull; GIẢI ĐẤU TRƯỜNG</span>
+              <div class="tc-hud-val-row"><strong id="tc-stat-tournaments">0</strong><em>GIẢI ĐẤU</em></div>
+              <span class="tc-hud-sub">Lịch thi đấu &amp; Xếp hạng lớp</span>
+            </a>
           </div>
         </section>
+
+        <div class="tc-marquee-strip mb-16" aria-label="Danh sách 7 siêu xe môn học">
+          <div class="tc-marquee-track">
+            <span>CẦU LÔNG • McLAREN 765LT</span>
+            <span>BÓNG ĐÁ • PORSCHE 911 GT3 RS</span>
+            <span>BÓNG RỔ • LAMBORGHINI REVUELTO</span>
+            <span>BÓNG CHUYỀN • PAGANI UTOPIA</span>
+            <span>ĐIỀN KINH • BUGATTI BOLIDE</span>
+            <span>ĐÁ CẦU • FERRARI 296 GTB</span>
+            <span>NHỊP ĐIỆU • APOLLO IE</span>
+            <span>CẦU LÔNG • McLAREN 765LT</span>
+            <span>BÓNG ĐÁ • PORSCHE 911 GT3 RS</span>
+            <span>BÓNG RỔ • LAMBORGHINI REVUELTO</span>
+            <span>BÓNG CHUYỀN • PAGANI UTOPIA</span>
+            <span>ĐIỀN KINH • BUGATTI BOLIDE</span>
+            <span>ĐÁ CẦU • FERRARI 296 GTB</span>
+            <span>NHỊP ĐIỆU • APOLLO IE</span>
+          </div>
+        </div>
+
+        <section class="tc-roster-shell mb-16">
+          <div class="tc-roster-head">
+            <div class="tc-roster-title-wrap">
+              <span class="tc-roster-bar-accent"></span>
+              <div>
+                <span class="tc-roster-kicker">ĐIỀU PHỐI GIẢNG DẠY • SUPERCAR TRACK</span>
+                <h2>7 MÔN GDTC THPT</h2>
+              </div>
+            </div>
+            <div class="tc-roster-meta">Mỗi môn học có siêu xe biểu tượng chạy trên đường đua phía trên banner • Rê chuột để kích hoạt Nitro &amp; 3D Tilt</div>
+          </div>
+          <div class="tc-mosaic-grid" id="tc-garage-grid"></div>
+        </section>
+
+        <div class="card mb-16">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Biểu đồ Canvas so sánh điểm kỹ thuật &amp; Chuyên cần các lớp</h2>
+              <p class="text-sm text-muted">Trực quan hóa điểm trung bình thực hành (thang 10) và mức độ chuyên cần (%) của từng lớp bằng HTML5 Canvas.</p>
+            </div>
+            <span class="badge badge-brand">HTML5 Canvas</span>
+          </div>
+          <div class="tc-chart-wrap">
+            <canvas id="tc-class-chart" class="tc-chart-canvas" width="900" height="290" aria-label="Biểu đồ so sánh điểm và chuyên cần các lớp"></canvas>
+          </div>
+          <div class="tc-chart-legend">
+            <span class="tc-legend-item"><span class="tc-legend-swatch" style="background:#ec4899;"></span>Điểm TB kỹ thuật (thang 10)</span>
+            <span class="tc-legend-item"><span class="tc-legend-swatch" style="background:#0ea5e9;"></span>Mức độ chuyên cần (% quy đổi /10)</span>
+          </div>
+        </div>
+
+        <div class="card mb-16">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Độ tập luyện &amp; Chuyên cần theo từng Lớp</h2>
+              <p class="text-sm text-muted">Theo dõi tỷ lệ nộp bài thực hành, thời lượng nhật ký tự tập và điểm kỹ thuật trung bình của các lớp.</p>
+            </div>
+            <div class="tc-state-controls">
+              <button type="button" class="btn btn-soft btn-sm" id="tc-dash-refresh">Làm mới dữ liệu</button>
+              <button type="button" class="btn btn-outline btn-sm" id="tc-dash-sim-error">Kiểm thử trạng thái lỗi</button>
+            </div>
+          </div>
+          <div id="tc-class-state-host"></div>
+          <div class="tc-class-grid" id="tc-class-activity-grid"></div>
+        </div>
 
         <div class="card">
           <div class="card-header">
             <h2 class="card-title">Điểm tự tập luyện học sinh gửi lên gần đây</h2>
             <a class="btn btn-soft btn-sm" href="teacher-skill-grading.html">Mở bảng chấm điểm</a>
           </div>
-          <div class="table-wrap">
+
+          <div class="tc-toolbar">
+            <div class="tc-search-wrap">
+              <span class="tc-search-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              </span>
+              <input type="search" id="tc-dash-search" class="form-control tc-search-input" aria-label="Tìm theo tên học sinh, lớp, môn học hoặc bài kỹ thuật" placeholder="Tìm theo tên học sinh, lớp, môn học hoặc bài kỹ thuật...">
+            </div>
+            <div class="tc-filter-row">
+              <select id="tc-dash-filter-sport" class="form-control" aria-label="Lọc theo môn học"></select>
+              <select id="tc-dash-filter-status" class="form-control" aria-label="Lọc theo trạng thái chấm">
+                <option value="all">Tất cả trạng thái</option>
+                <option value="pending">Đang chờ chấm</option>
+                <option value="graded">Đã hoàn thành</option>
+                <option value="rejected">Bị từ chối / Yêu cầu làm lại</option>
+              </select>
+              <button type="button" class="btn btn-outline btn-sm" id="tc-dash-reset-filter">Đặt lại</button>
+            </div>
+          </div>
+
+          <div class="tc-meta-bar">
+            <span class="tc-count-pill" id="tc-dash-count">0 bản ghi</span>
+            <span>Nhấn Chấm ngay để chuyển tới bảng chấm tiêu chí chi tiết.</span>
+          </div>
+
+          <div id="tc-dash-table-state"></div>
+          <div class="table-wrap" id="tc-dash-table-wrap">
             <table>
               <thead>
                 <tr>
