@@ -114,7 +114,7 @@
   }
 
   function isSeasonEnabled() {
-    return localStorage.getItem(SEASON_ENABLED_KEY) !== "0";
+    return localStorage.getItem(SEASON_ENABLED_KEY) === "1";
   }
 
   function makeSprite(size, draw) {
@@ -398,7 +398,7 @@
   }
 
   function spawnParticles(season, w, h) {
-    const count = season === "winter" ? 105 : (season === "summer" ? 44 : 50);
+    const count = season === "winter" ? 28 : (season === "summer" ? 16 : 18);
     const items = [];
     for (let i = 0; i < count; i++) items.push(spawnParticle(season, w, h, true));
     items.sort(function (a, b) { return a.z - b.z; });
@@ -445,6 +445,15 @@
   function tickParticles(ts) {
     const st = particleState;
     if (!st.ctx) return;
+    if (document.hidden) {
+      lastParticleTs = null;
+      particleRaf = window.requestAnimationFrame(tickParticles);
+      return;
+    }
+    if (lastParticleTs != null && (ts - lastParticleTs) < 38) {
+      particleRaf = window.requestAnimationFrame(tickParticles);
+      return;
+    }
     if (lastParticleTs == null) lastParticleTs = ts;
     const k = Math.min(3, (ts - lastParticleTs) / 16.67);
     lastParticleTs = ts;
@@ -452,10 +461,6 @@
     const ctx = st.ctx;
     ctx.setTransform(st.dpr, 0, 0, st.dpr, 0, 0);
     ctx.clearRect(0, 0, st.w, st.h);
-
-    if (st.season === "spring") drawSunbeams(ctx, st.w, st.h, ts, true);
-    if (st.season === "summer") drawSunbeams(ctx, st.w, st.h, ts, false);
-    if (st.season === "winter") drawWinterMist(ctx, st.w, st.h, ts);
 
     const gust = Math.sin(ts * 0.00038) * 0.65 + Math.sin(ts * 0.0012) * 0.26;
     const sprites = st.sprites;
@@ -503,11 +508,11 @@
   function resizeParticleCanvas() {
     const st = particleState;
     if (!st.canvas) return;
-    st.dpr = Math.min(window.devicePixelRatio || 1, 2);
+    st.dpr = 1;
     st.w = window.innerWidth;
     st.h = window.innerHeight;
-    st.canvas.width = Math.round(st.w * st.dpr);
-    st.canvas.height = Math.round(st.h * st.dpr);
+    st.canvas.width = st.w;
+    st.canvas.height = st.h;
     st.items = spawnParticles(st.season, st.w, st.h);
   }
 
@@ -658,39 +663,8 @@
     bindSeasonToggles();
   }
 
-  function bindTiltCards(root) {
-    const host = root || document;
-    host.querySelectorAll(".scenic-card, .portal-card").forEach(function (card) {
-      if (card.closest(".g-mosaic-grid")) return;
-      if (card.getAttribute("data-tilt-bound") === "1") return;
-      card.setAttribute("data-tilt-bound", "1");
-      if (!card.querySelector(".card-glare")) {
-        const glare = document.createElement("div");
-        glare.className = "card-glare";
-        card.appendChild(glare);
-      }
-      card.addEventListener("pointermove", function (e) {
-        const rect = card.getBoundingClientRect();
-        const px = (e.clientX - rect.left) / Math.max(1, rect.width);
-        const py = (e.clientY - rect.top) / Math.max(1, rect.height);
-        const rx = (0.5 - py) * 11;
-        const ry = (px - 0.5) * 12;
-        card.style.transform = "perspective(1000px) rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg) translateY(-4px)";
-        card.style.setProperty("--glare-x", (px * 100).toFixed(1) + "%");
-        card.style.setProperty("--glare-y", (py * 100).toFixed(1) + "%");
-        const bg = card.querySelector(".scenic-bg");
-        const fg = card.querySelector(".scenic-fg");
-        if (bg) bg.style.transform = "translate(" + ((0.5 - px) * 12).toFixed(1) + "px," + ((0.5 - py) * 8).toFixed(1) + "px) scale(1.04)";
-        if (fg) fg.style.transform = "translate(" + ((px - 0.5) * 18).toFixed(1) + "px," + ((py - 0.5) * 10).toFixed(1) + "px) scale(1.05)";
-      });
-      card.addEventListener("pointerleave", function () {
-        card.style.transform = "";
-        const bg = card.querySelector(".scenic-bg");
-        const fg = card.querySelector(".scenic-fg");
-        if (bg) bg.style.transform = "";
-        if (fg) fg.style.transform = "";
-      });
-    });
+  function bindTiltCards() {
+    return;
   }
 
   function renderScenicCard(sport, opts) {
