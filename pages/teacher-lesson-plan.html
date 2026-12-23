@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lexend:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/teacher.css">
 </head>
 <body data-page="teacher-lesson-plan" data-role="teacher">
   <div class="app-shell">
@@ -16,15 +17,72 @@
     <div class="app-main">
       <header class="topbar" id="app-topbar"></header>
       <main class="page-content">
-        <div class="card mb-16">
+        <div class="card mb-16 tc-ai-card" id="lp-ai-card">
+          <div class="card-header">
+            <div>
+              <span class="badge badge-orange">AI-2 • Trợ lý gợi ý giáo án (Tùy chọn nâng cao)</span>
+              <h1 class="card-title mt-12">Gợi ý giáo án tự động theo năng lực lớp (2 tiết / tuần)</h1>
+              <p class="text-sm text-muted">Chọn môn học, khối lớp và trình độ để hệ thống đề xuất mục tiêu, phân bổ 45 phút / tiết và giải thích lý do trước khi bạn áp dụng.</p>
+            </div>
+          </div>
+          <div class="tc-ai-form-grid">
+            <div class="form-group">
+              <label class="form-label" for="ai-lp-sport">Môn thể thao</label>
+              <select id="ai-lp-sport" class="form-control"></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ai-lp-week">Tuần học (Bài 3D tương ứng)</label>
+              <select id="ai-lp-week" class="form-control">
+                <option value="1">Tuần 1 — Bài 1</option>
+                <option value="2">Tuần 2 — Bài 2</option>
+                <option value="3">Tuần 3 — Bài 3</option>
+                <option value="4">Tuần 4 — Bài 4</option>
+                <option value="5" selected>Tuần 5 — Bài 5</option>
+                <option value="6">Tuần 6 — Bài 6</option>
+                <option value="7">Tuần 7 — Bài 7</option>
+                <option value="8">Tuần 8 — Bài 8</option>
+                <option value="9">Tuần 9 — Bài 9</option>
+                <option value="10">Tuần 10 — Bài 10</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ai-lp-grade">Khối lớp</label>
+              <select id="ai-lp-grade" class="form-control">
+                <option value="10">Khối 10</option>
+                <option value="11" selected>Khối 11</option>
+                <option value="12">Khối 12</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ai-lp-level">Năng lực hiện tại của lớp</label>
+              <select id="ai-lp-level" class="form-control">
+                <option value="basic">Cơ bản (Ưu tiên làm quen kỹ thuật)</option>
+                <option value="standard" selected>Trung bình (Chuẩn chương trình)</option>
+                <option value="advanced">Khá / Tốt (Tăng cường thi đấu)</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-actions">
+            <button type="button" class="btn btn-accent" id="btn-ai-suggest-lp">Tạo gợi ý giáo án tự động</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-ai-sim-error">Kiểm thử trạng thái AI chưa đủ dữ liệu</button>
+          </div>
+          <div id="ai-lp-output"></div>
+        </div>
+
+        <div class="card mb-16 tc-print-hide">
           <div class="card-header">
             <div>
               <h2 class="card-title" id="lp-form-heading">Soạn giáo án tuần mới (2 tiết / tuần)</h2>
-              <p class="text-sm text-muted">Cấu trúc chuẩn GDTC THPT gồm Tiết 1 (Phân tích kỹ thuật &amp; Mô phỏng 3D) và Tiết 2 (Thực hành sân bãi &amp; Chấm điểm).</p>
+              <p class="text-sm text-muted">Cấu trúc chuẩn GDTC THPT: gắn bài video động tác 3D cho Tiết 1 và cấu hình sơ đồ sân tập SVG tương tác cho Tiết 2.</p>
             </div>
             <button type="button" class="btn btn-outline btn-sm" id="lp-cancel-edit" style="display:none;">Hủy chỉnh sửa</button>
           </div>
-          <form id="lp-form">
+
+          <div class="tc-form-alert" id="lp-form-alert" role="alert"></div>
+
+          <div class="tc-sport-car-banner mb-16" id="lp-car-banner"></div>
+
+          <form id="lp-form" novalidate>
             <input type="hidden" id="lp-edit-id">
             <div class="form-row-3">
               <div class="form-group">
@@ -41,52 +99,155 @@
               </div>
               <div class="form-group">
                 <label class="form-label" for="lp-week">Tuần học (Định mức 2 tiết / tuần)</label>
-                <input type="text" id="lp-week" class="form-control" value="Tuần 4" placeholder="Ví dụ: Tuần 4" required>
+                <input type="text" id="lp-week" class="form-control" value="Tuần 4" placeholder="Ví dụ: Tuần 4">
               </div>
             </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="lp-lesson-id">Gắn bài Video / Mô phỏng động tác 3D</label>
+                <select id="lp-lesson-id" class="form-control"></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="lp-status">Trạng thái giáo án</label>
+                <select id="lp-status" class="form-control">
+                  <option value="active">Đang áp dụng</option>
+                  <option value="archived">Lưu trữ</option>
+                  <option value="cancelled">Đã hủy</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="tc-video-preview-card mb-16" id="lp-video-preview"></div>
+
             <div class="form-group">
               <label class="form-label" for="lp-title">Tên chủ đề giáo án tuần</label>
-              <input type="text" id="lp-title" class="form-control" placeholder="Ví dụ: Tuần 4 — Kỹ thuật bật nhảy đập cầu Smash qua lưới (2 tiết / tuần)" required>
+              <input type="text" id="lp-title" class="form-control" placeholder="Ví dụ: Tuần 4 — Kỹ thuật bật nhảy đập cầu Smash qua lưới (2 tiết / tuần)">
             </div>
+
             <div class="form-group">
               <label class="form-label" for="lp-objectives">Mục tiêu kiến thức &amp; kỹ năng tuần học</label>
-              <textarea id="lp-objectives" class="form-control" placeholder="Yêu cầu góc độ khớp, cảm giác bóng/cầu và thể lực học sinh cần đạt sau 2 tiết..." required></textarea>
+              <textarea id="lp-objectives" class="form-control" placeholder="Yêu cầu góc độ khớp, cảm giác bóng/cầu và thể lực học sinh cần đạt sau 2 tiết..."></textarea>
             </div>
+
+            <div class="tc-court-builder">
+              <div class="flex-between">
+                <div>
+                  <h3 id="lp-court-title">Sơ đồ sân tập SVG tương tác &amp; Dụng cụ</h3>
+                  <p class="text-sm text-muted">Di chuột hoặc nhấn vào các điểm đánh số trên sân SVG (hoặc danh sách bên phải) để xem tooltip vị trí, số lượng và luồng tập luyện.</p>
+                </div>
+                <span class="badge badge-brand" id="lp-court-dim-badge">Sân tiêu chuẩn</span>
+              </div>
+
+              <div class="tc-court-grid">
+                <div>
+                  <div class="tc-tactic-bar" id="lp-tactic-bar">
+                    <button type="button" class="tc-tactic-btn active" data-tactic-tool="view">Xem dụng cụ</button>
+                    <button type="button" class="tc-tactic-btn" data-tactic-tool="student">+ Học sinh (H)</button>
+                    <button type="button" class="tc-tactic-btn" data-tactic-tool="cone">+ Cọc tiêu (C)</button>
+                    <button type="button" class="tc-tactic-btn" data-tactic-tool="ball">+ Bóng / Cầu</button>
+                    <button type="button" class="tc-tactic-btn" id="lp-tactic-undo">Hoàn tác</button>
+                    <button type="button" class="tc-tactic-btn" id="lp-tactic-clear">Xóa đội hình</button>
+                    <span class="tc-tactic-count" id="lp-tactic-count">0 vị trí</span>
+                  </div>
+                  <div class="tc-court-stage" id="lp-court-svg-stage"></div>
+                  <div class="tc-court-tooltip" id="lp-court-tooltip" aria-live="polite"></div>
+                </div>
+                <div>
+                  <div class="tc-eq-panel" id="lp-court-eq-list"></div>
+                  <div class="form-group mt-12">
+                    <label class="form-label" for="lp-court-note">Ghi chú bố trí đội hình &amp; luồng di chuyển trên sân</label>
+                    <textarea id="lp-court-note" class="form-control" placeholder="Ví dụ: Chia lớp thành 4 hàng dọc ở cuối sân, luân phiên từng cặp vào khu vực kỹ thuật giữa sân..."></textarea>
+                  </div>
+                </div>
+              </div>
+            </div>
+
             <div class="form-row">
               <div class="form-group">
                 <label class="form-label" for="lp-session1">Tiết 1: Phân tích kỹ thuật &amp; Mô phỏng 3D</label>
-                <textarea id="lp-session1" class="form-control" placeholder="Khởi động chung, trình chiếu sân khấu 3D tốc độ 0.25x – 0.5x, phân tích 3 pha chuẩn Sikana và tập không bóng theo nhóm..." required></textarea>
+                <textarea id="lp-session1" class="form-control" placeholder="Khởi động chung, trình chiếu sân khấu 3D tốc độ 0.25x – 0.5x, phân tích 3 pha chuẩn Sikana và tập không bóng theo nhóm..."></textarea>
               </div>
               <div class="form-group">
                 <label class="form-label" for="lp-session2">Tiết 2: Thực hành sân bãi &amp; Chấm điểm</label>
-                <textarea id="lp-session2" class="form-control" placeholder="Bố trí thiết bị theo bản đồ sân SVG, thực hành phối hợp cặp đôi, bật Gương Camera HUD tự chấm và GV kiểm tra thang 10..." required></textarea>
+                <textarea id="lp-session2" class="form-control" placeholder="Bố trí thiết bị theo bản đồ sân SVG, thực hành phối hợp cặp đôi, bật Gương Camera HUD tự chấm và GV kiểm tra thang 10..."></textarea>
               </div>
             </div>
-            <button type="submit" class="btn btn-primary">Lưu giáo án tuần (2 tiết / tuần)</button>
+
+            <button type="submit" class="btn btn-primary" id="lp-submit-btn">Lưu giáo án tuần (2 tiết / tuần)</button>
           </form>
+        </div>
+
+        <div class="card mb-16 tc-roadmap-card tc-print-hide" id="lp-roadmap-card">
+          <div class="card-header">
+            <div>
+              <span class="tc-neon-kicker">GIÁO TRÌNH ĐỒNG BỘ 70 VIDEO 3D • 7 MÔN × 10 TUẦN</span>
+              <h2 class="card-title mt-12">Lộ trình giảng dạy chuẩn 2 tiết / tuần (20 tiết mỗi môn)</h2>
+              <p class="text-sm text-muted">Mỗi tuần học khớp chính xác 1–1 với bài mô phỏng 3D của SV1 (Tuần 1 ↔ Bài 1 ... Tuần 10 ↔ Bài 10), kèm sơ đồ đội hình sân SVG, phân bổ 45 phút và tiêu chí chấm điểm.</p>
+            </div>
+            <div class="tc-roadmap-legend">
+              <span class="tc-stage-pill tc-stage-foundation">T1–T2: Làm quen</span>
+              <span class="tc-stage-pill tc-stage-core">T3–T6: Nền tảng</span>
+              <span class="tc-stage-pill tc-stage-advanced">T7–T8: Nâng cao</span>
+              <span class="tc-stage-pill tc-stage-mastery">T9–T10: Tổ hợp &amp; KT</span>
+            </div>
+          </div>
+          <div class="tc-roadmap-tabs" id="lp-roadmap-tabs" role="tablist" aria-label="Chọn môn xem lộ trình 10 tuần"></div>
+          <div class="tc-roadmap-weeks" id="lp-roadmap-weeks"></div>
         </div>
 
         <div class="card">
           <div class="card-header">
             <h2 class="card-title">Danh sách giáo án tuần (2 tiết / tuần)</h2>
-            <div class="table-actions">
-              <select id="lp-filter-sport" class="form-control" style="width:auto;"></select>
-              <select id="lp-filter-grade" class="form-control" style="width:auto;">
+            <div class="tc-state-controls">
+              <button type="button" class="btn btn-soft btn-sm" id="lp-btn-sync-3d">Đồng bộ 70 bài 3D</button>
+              <button type="button" class="btn btn-primary btn-sm" id="lp-btn-print">In giáo án (A4 / PDF)</button>
+              <button type="button" class="btn btn-soft btn-sm" id="lp-btn-refresh">Làm mới</button>
+              <button type="button" class="btn btn-outline btn-sm" id="lp-btn-sim-error">Kiểm thử lỗi tải</button>
+            </div>
+          </div>
+
+          <div class="tc-toolbar">
+            <div class="tc-search-wrap">
+              <span class="tc-search-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              </span>
+              <input type="search" id="lp-search" class="form-control tc-search-input" aria-label="Tìm theo chủ đề giáo án, tuần học, bài video gắn kèm hoặc mục tiêu" placeholder="Tìm theo chủ đề giáo án, tuần học, bài video gắn kèm hoặc mục tiêu...">
+            </div>
+            <div class="tc-filter-row">
+              <select id="lp-filter-sport" class="form-control" aria-label="Lọc theo môn thể thao"></select>
+              <select id="lp-filter-grade" class="form-control" aria-label="Lọc theo khối lớp">
                 <option value="all">Tất cả khối</option>
                 <option value="10">Khối 10</option>
                 <option value="11">Khối 11</option>
                 <option value="12">Khối 12</option>
               </select>
+              <select id="lp-filter-status" class="form-control" aria-label="Lọc theo trạng thái giáo án">
+                <option value="all">Tất cả trạng thái</option>
+                <option value="active">Đang áp dụng</option>
+                <option value="archived">Đã lưu trữ</option>
+                <option value="cancelled">Đã hủy</option>
+              </select>
+              <button type="button" class="btn btn-outline btn-sm" id="lp-btn-reset-filter">Đặt lại</button>
             </div>
           </div>
+
+          <div class="tc-meta-bar">
+            <span class="tc-count-pill" id="lp-count-label">0 giáo án</span>
+            <span>Hỗ trợ chuyển trạng thái Lưu trữ / Đã hủy để bảo toàn lịch sử giảng dạy.</span>
+          </div>
+
+          <div id="lp-state-host"></div>
           <div id="lp-list"></div>
         </div>
       </main>
     </div>
   </div>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="../js/api.js"></script>
   <script src="../js/main.js"></script>
+  <script src="../js/modules/motion-player.js"></script>
   <script src="../js/modules/teacher.js"></script>
 </body>
 </html>
