@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lexend:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/teacher.css">
 </head>
 <body data-page="teacher-tournament" data-role="teacher">
   <div class="app-shell">
@@ -17,61 +18,182 @@
       <header class="topbar" id="app-topbar"></header>
       <main class="page-content">
         <div class="card mb-16">
-          <h2 class="card-title mb-16">Thêm / Cập nhật lịch thi đấu giải thể thao trường</h2>
-          <form id="tn-form">
+          <div class="card-header">
+            <div>
+              <h1 class="card-title" id="tn-form-heading">Thêm / Cập nhật lịch thi đấu giải thể thao trường</h1>
+              <p class="text-sm text-muted">Quản lý lịch thi đấu, cập nhật huy chương Nhất – Nhì – Ba để tự động tính điểm bảng xếp hạng các lớp.</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="tn-cancel-edit" style="display:none;">Hủy chỉnh sửa</button>
+          </div>
+
+          <div class="tc-form-alert" id="tn-form-alert" role="alert"></div>
+
+          <form id="tn-form" novalidate>
             <input type="hidden" id="tn-edit-id">
             <div class="form-row">
               <div class="form-group">
                 <label class="form-label" for="tn-name">Tên giải đấu / Lịch giao hữu</label>
-                <input type="text" id="tn-name" class="form-control" placeholder="Ví dụ: Giải Bóng chuyền chào mừng 26/3" required>
+                <input type="text" id="tn-name" class="form-control" placeholder="Ví dụ: Giải Bóng chuyền chào mừng 26/3">
               </div>
               <div class="form-group">
                 <label class="form-label" for="tn-sport">Môn thi đấu</label>
                 <select id="tn-sport" class="form-control"></select>
               </div>
             </div>
+
             <div class="form-row-3">
               <div class="form-group">
                 <label class="form-label" for="tn-date">Ngày thi đấu</label>
-                <input type="date" id="tn-date" class="form-control" required>
+                <input type="date" id="tn-date" class="form-control">
               </div>
               <div class="form-group">
                 <label class="form-label" for="tn-time">Giờ khai mạc</label>
-                <input type="time" id="tn-time" class="form-control" value="07:30" required>
+                <input type="time" id="tn-time" class="form-control" value="07:30">
               </div>
               <div class="form-group">
-                <label class="form-label" for="tn-status">Trạng thái</label>
+                <label class="form-label" for="tn-status">Trạng thái giải đấu</label>
                 <select id="tn-status" class="form-control">
                   <option value="Đang mở đăng ký">Đang mở đăng ký</option>
                   <option value="Sắp diễn ra">Sắp diễn ra</option>
                   <option value="Đã hoàn thành">Đã hoàn thành</option>
+                  <option value="Đã hủy">Đã hủy</option>
                 </select>
               </div>
             </div>
+
             <div class="form-row-3">
               <div class="form-group">
                 <label class="form-label" for="tn-venue">Địa điểm sân bãi</label>
-                <input type="text" id="tn-venue" class="form-control" placeholder="Nhà thi đấu đa năng" required>
+                <input type="text" id="tn-venue" class="form-control" placeholder="Nhà thi đấu đa năng">
               </div>
               <div class="form-group">
                 <label class="form-label" for="tn-teams">Các đội / Khối lớp tham gia</label>
-                <input type="text" id="tn-teams" class="form-control" placeholder="11A1 vs 11A2" required>
+                <input type="text" id="tn-teams" class="form-control" placeholder="11A1 vs 11A2">
               </div>
               <div class="form-group">
-                <label class="form-label" for="tn-result">Kết quả / Ghi chú</label>
+                <label class="form-label" for="tn-result">Tóm tắt kết quả / Ghi chú</label>
                 <input type="text" id="tn-result" class="form-control" placeholder="Chưa thi đấu">
               </div>
             </div>
-            <button type="submit" class="btn btn-primary">Lưu lịch giải đấu</button>
+
+            <div class="form-row-3">
+              <div class="form-group">
+                <label class="form-label" for="tn-first-class">Lớp đạt Hạng Nhất (HCV +30đ)</label>
+                <select id="tn-first-class" class="form-control"></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="tn-second-class">Lớp đạt Hạng Nhì (HCB +20đ)</label>
+                <select id="tn-second-class" class="form-control"></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="tn-third-class">Lớp đạt Hạng Ba (HCĐ +10đ)</label>
+                <select id="tn-third-class" class="form-control"></select>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="tn-submit-btn">Lưu lịch giải đấu</button>
           </form>
+        </div>
+
+        <div class="card mb-16" id="tn-bracket-card">
+          <div class="card-header">
+            <div>
+              <span class="tc-neon-kicker">KNOCKOUT BRACKET • AUTO</span>
+              <h2 class="card-title mt-12">Sơ đồ nhánh đấu loại trực tiếp (Bấm chọn lớp thắng)</h2>
+              <p class="text-sm text-muted">Nhấn vào tên lớp chiến thắng ở vòng Bán kết hoặc Chung kết để tự động đẩy đội lên vòng kế tiếp và vinh danh Nhà vô địch.</p>
+            </div>
+            <div class="tc-state-controls">
+              <button type="button" class="btn btn-primary btn-sm" id="tn-btn-commit-bracket">Ghi kết quả nhánh vào Xếp hạng</button>
+              <button type="button" class="btn btn-accent btn-sm" id="tn-btn-gen-bracket">Sinh nhánh đấu ngẫu nhiên</button>
+              <button type="button" class="btn btn-outline btn-sm" id="tn-btn-reset-bracket">Đặt lại nhánh</button>
+            </div>
+          </div>
+          <div class="tc-bracket-grid" id="tn-bracket-grid"></div>
+        </div>
+
+        <div class="card mb-16" id="tn-matchup-card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Lịch đấu nổi bật dạng Thẻ đối đầu (VS) &amp; Đếm ngược</h2>
+              <p class="text-sm text-muted">Hiển thị trực quan các cặp đấu sắp diễn ra kèm đồng hồ đếm ngược tới ngày khai mạc.</p>
+            </div>
+            <span class="badge badge-orange">Matchup Board</span>
+          </div>
+          <div class="tc-matchup-grid" id="tn-matchup-grid"></div>
+        </div>
+
+        <div class="card mb-16" id="tn-ranking-card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Bảng thành tích &amp; Xếp hạng thi đua thể thao các lớp</h2>
+              <p class="text-sm text-muted">Tổng hợp tự động từ huy chương giải đấu trường (HCV 30đ • HCB 20đ • HCĐ 10đ) cộng điểm chuyên cần thực hành của học sinh từng lớp.</p>
+            </div>
+            <div class="tc-filter-row">
+              <input type="search" id="tn-rank-search" class="form-control" aria-label="Tìm tên lớp trong bảng xếp hạng" placeholder="Tìm tên lớp (VD: 11A1)..." style="min-width:190px;">
+              <select id="tn-rank-grade" class="form-control" aria-label="Lọc bảng xếp hạng theo khối">
+                <option value="all">Toàn trường</option>
+                <option value="10">Khối 10</option>
+                <option value="11">Khối 11</option>
+                <option value="12">Khối 12</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="tc-podium-grid" id="tn-podium-grid"></div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Hạng</th>
+                  <th>Lớp</th>
+                  <th>Huy chương giải đấu</th>
+                  <th>Bài thực hành &amp; ĐTB</th>
+                  <th>Tổng điểm thi đua</th>
+                </tr>
+              </thead>
+              <tbody id="tn-ranking-body"></tbody>
+            </table>
+          </div>
         </div>
 
         <div class="card">
           <div class="card-header">
             <h2 class="card-title">Lịch thi đấu thể thao cấp trường</h2>
-            <a class="btn btn-soft btn-sm" href="notifications.html">Đi tới trang Thông báo</a>
+            <div class="tc-state-controls">
+              <button type="button" class="btn btn-soft btn-sm" id="tn-btn-refresh">Làm mới</button>
+              <button type="button" class="btn btn-outline btn-sm" id="tn-btn-sim-error">Kiểm thử lỗi tải</button>
+              <a class="btn btn-soft btn-sm" href="notifications.html">Đi tới trang Thông báo</a>
+            </div>
           </div>
-          <div class="table-wrap">
+
+          <div class="tc-toolbar">
+            <div class="tc-search-wrap">
+              <span class="tc-search-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              </span>
+              <input type="search" id="tn-search" class="form-control tc-search-input" aria-label="Tìm theo tên giải đấu, địa điểm sân bãi, đội tham gia hoặc kết quả" placeholder="Tìm theo tên giải đấu, địa điểm sân bãi, đội tham gia hoặc kết quả...">
+            </div>
+            <div class="tc-filter-row">
+              <select id="tn-filter-sport" class="form-control" aria-label="Lọc theo môn thi đấu"></select>
+              <select id="tn-filter-status" class="form-control" aria-label="Lọc theo trạng thái giải">
+                <option value="all">Tất cả trạng thái</option>
+                <option value="Đang mở đăng ký">Đang mở đăng ký</option>
+                <option value="Sắp diễn ra">Sắp diễn ra</option>
+                <option value="Đã hoàn thành">Đã hoàn thành</option>
+                <option value="Đã hủy">Đã hủy</option>
+              </select>
+              <button type="button" class="btn btn-outline btn-sm" id="tn-btn-reset-filter">Đặt lại</button>
+            </div>
+          </div>
+
+          <div class="tc-meta-bar">
+            <span class="tc-count-pill" id="tn-count-label">0 giải đấu</span>
+            <span>Nhấn Đăng thông báo để phát lịch thi đấu trực tiếp sang bảng tin toàn trường.</span>
+          </div>
+
+          <div id="tn-state-host"></div>
+          <div class="table-wrap" id="tn-table-wrap">
             <table>
               <thead>
                 <tr>
@@ -79,7 +201,7 @@
                   <th>Môn</th>
                   <th>Thời gian</th>
                   <th>Địa điểm</th>
-                  <th>Trạng thái &amp; Kết quả</th>
+                  <th>Trạng thái &amp; Huy chương</th>
                   <th>Thao tác</th>
                 </tr>
               </thead>
