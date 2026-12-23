@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đánh giá &amp; Góp ý 7 môn GDTC — SportCoach</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lexend:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/student.css">
+</head>
+<body data-page="visitor-feedback" class="halftone-bg">
+  <header class="public-header" id="public-header"></header>
+
+  <main class="container section-block">
+    <div class="sport-world-shell" id="fb-world-shell" data-sport="badminton">
+      <div class="sport-world-inner">
+        <div class="world-hero-bar">
+          <div>
+            <span class="scenic-pill gold">Cổng Phản hồi Cộng đồng • 7 Môn GDTC THPT</span>
+            <h1 class="mt-12">Đánh giá &amp; Góp ý Môn Thể thao</h1>
+            <p class="mt-12">Tham khảo cảm nhận thực tế về bài học 3D, dụng cụ sân bãi và gửi đề xuất cải tiến chương trình chuẩn 2 tiết / tuần.</p>
+          </div>
+          <div class="table-actions">
+            <a class="btn btn-outline" href="visitor-moves.html">Xem mô phỏng 3D</a>
+            <a class="btn btn-accent" href="login.html">Đăng nhập hệ thống</a>
+          </div>
+        </div>
+
+        <div class="fb-kpi-grid mb-16">
+          <div class="fb-kpi-box">
+            <span>Tổng lượt đánh giá</span>
+            <strong id="fb-stat-total">0</strong>
+          </div>
+          <div class="fb-kpi-box is-gold">
+            <span>Điểm hài lòng trung bình</span>
+            <strong id="fb-stat-avg">0.0 ★</strong>
+          </div>
+          <div class="fb-kpi-box">
+            <span>Môn nổi bật nhất</span>
+            <strong id="fb-stat-top">--</strong>
+          </div>
+          <div class="fb-kpi-box">
+            <span>Tỷ lệ hài lòng (≥ 4★)</span>
+            <strong id="fb-stat-positive">0%</strong>
+          </div>
+        </div>
+
+        <div class="pill-tabs" id="fb-sport-tabs" role="tablist" aria-label="Lọc đánh giá theo môn"></div>
+
+        <div class="fb-workspace">
+          <div class="fb-left-col">
+            <div class="glass-panel mb-16">
+              <div class="flex-between mb-16" style="gap:10px;flex-wrap:wrap;">
+                <h2 class="card-title" style="margin:0;">Điểm đánh giá theo 7 môn GDTC</h2>
+                <span class="text-sm text-muted">Cập nhật trực tiếp từ cộng đồng</span>
+              </div>
+              <div class="fb-rating-bars" id="fb-rating-bars"></div>
+            </div>
+
+            <div class="glass-panel">
+              <div class="flex-between mb-16" style="gap:10px;flex-wrap:wrap;">
+                <h2 class="card-title" style="margin:0;">Danh sách đánh giá &amp; góp ý</h2>
+                <div class="fb-filter-controls">
+                  <select id="fb-filter-rating" class="form-control" aria-label="Lọc theo số sao">
+                    <option value="all">Tất cả mức sao</option>
+                    <option value="5">Chỉ 5 sao</option>
+                    <option value="4">Từ 4 sao trở lên</option>
+                    <option value="3">Từ 3 sao trở xuống</option>
+                  </select>
+                  <input type="search" id="fb-search" class="form-control" placeholder="Tìm theo từ khóa hoặc tên..." aria-label="Tìm kiếm góp ý">
+                </div>
+              </div>
+              <div class="fb-feed-list" id="fb-feed-list"></div>
+            </div>
+          </div>
+
+          <div class="fb-right-col">
+            <div class="glass-panel">
+              <h2 class="card-title mb-16">Gửi đánh giá &amp; góp ý mới</h2>
+              <form id="fb-form" novalidate>
+                <div class="form-group">
+                  <label class="form-label" for="fb-author">Họ và tên của bạn</label>
+                  <input type="text" id="fb-author" class="form-control" placeholder="Ví dụ: Trần Minh Khoa" required>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label" for="fb-role">Vai trò</label>
+                    <select id="fb-role" class="form-control">
+                      <option value="Khách tham quan">Khách tham quan</option>
+                      <option value="Học sinh THPT">Học sinh THPT</option>
+                      <option value="Phụ huynh">Phụ huynh</option>
+                      <option value="Giáo viên">Giáo viên</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="fb-sport">Môn thể thao</label>
+                    <select id="fb-sport" class="form-control"></select>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="fb-topic">Chủ đề góp ý</label>
+                  <select id="fb-topic" class="form-control">
+                    <option value="Video mô phỏng 3D">Video mô phỏng 3D</option>
+                    <option value="Giáo án 2 tiết / tuần">Giáo án 2 tiết / tuần</option>
+                    <option value="Dụng cụ &amp; Sơ đồ sân bãi">Dụng cụ &amp; Sơ đồ sân bãi</option>
+                    <option value="Gương AI &amp; Tự luyện tập">Gương AI &amp; Tự luyện tập</option>
+                    <option value="Đề xuất cải tiến">Đề xuất cải tiến</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Mức độ hài lòng</label>
+                  <div class="fb-star-picker" id="fb-star-picker" role="radiogroup" aria-label="Chọn số sao đánh giá">
+                    <button type="button" class="fb-star-btn active" data-star="1" aria-label="1 sao">★</button>
+                    <button type="button" class="fb-star-btn active" data-star="2" aria-label="2 sao">★</button>
+                    <button type="button" class="fb-star-btn active" data-star="3" aria-label="3 sao">★</button>
+                    <button type="button" class="fb-star-btn active" data-star="4" aria-label="4 sao">★</button>
+                    <button type="button" class="fb-star-btn active" data-star="5" aria-label="5 sao">★</button>
+                    <span class="fb-star-label" id="fb-star-label">5 / 5 — Rất hài lòng</span>
+                  </div>
+                  <input type="hidden" id="fb-rating-value" value="5">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="fb-message">Nội dung đánh giá / góp ý</label>
+                  <textarea id="fb-message" class="form-control" rows="4" placeholder="Chia sẻ trải nghiệm hoặc đề xuất cải thiện bài học, góc quay 3D, dụng cụ sân tập..." required></textarea>
+                </div>
+                <div class="form-error" id="fb-form-error" role="alert"></div>
+                <button type="submit" class="btn btn-primary btn-block">Gửi đánh giá ngay</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/visitor.js"></script>
+</body>
+</html>
