@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lexend:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/teacher.css">
 </head>
 <body data-page="notifications">
   <div class="app-shell">
@@ -43,9 +44,10 @@
 
         <div class="card">
           <div class="card-header">
-            <h2 class="card-title">Bảng tin thông báo trường học</h2>
+            <h1 class="card-title">Bảng tin thông báo trường học</h1>
             <div class="table-actions">
-              <select id="notif-filter-cat" class="form-control" style="width:auto;">
+              <input type="search" id="notif-search" class="form-control" aria-label="Tìm nhanh thông báo" placeholder="Tìm nhanh thông báo..." style="width:auto;min-width:210px;">
+              <select id="notif-filter-cat" class="form-control" aria-label="Lọc thông báo theo phân loại" style="width:auto;">
                 <option value="all">Tất cả mục</option>
                 <option value="Kiểm tra">Kiểm tra</option>
                 <option value="Giải đấu">Giải đấu</option>
@@ -62,5 +64,6 @@
 
   <script src="../js/api.js"></script>
   <script src="../js/main.js"></script>
+  <script src="../js/modules/teacher.js"></script>
 </body>
 </html>
