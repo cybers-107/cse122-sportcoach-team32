@@ -17,19 +17,55 @@
     <div class="app-main">
       <header class="topbar" id="app-topbar"></header>
       <main class="page-content">
-        <div class="grid-2 mb-16">
+        <div class="stu-kpi-grid-4 mb-16">
           <div class="stat-card">
-            <span class="stat-label">Tổng số buổi tự tập ghi nhận</span>
-            <span class="stat-value" id="log-total-sessions">0</span>
+            <span class="stat-label">Tổng quãng chạy ghi nhận</span>
+            <span class="stat-value" id="log-total-distance">0 m</span>
+            <span class="stat-sub" id="log-avg-distance-sub">TB 0 m / buổi</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Tổng số vòng &amp; buổi tập</span>
+            <span class="stat-value" id="log-total-laps">0 vòng</span>
+            <span class="stat-sub" id="log-total-sessions-sub">0 buổi đã ghi</span>
           </div>
           <div class="stat-card accent">
-            <span class="stat-label">Tổng thời lượng vận động</span>
-            <span class="stat-value" id="log-total-minutes">0 phút</span>
+            <span class="stat-label">Tốc độ trung bình</span>
+            <span class="stat-value" id="log-avg-speed">0.00 m/s</span>
+            <span class="stat-sub" id="log-best-speed-sub">0.0 km/h • Đỉnh 0.00 m/s</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Thời lượng &amp; Chuẩn khối</span>
+            <span class="stat-value" id="log-fitness-level">0%</span>
+            <span class="stat-sub" id="log-fitness-sub">0 / 90 phút tuần</span>
           </div>
         </div>
 
+        <div class="card mb-16" id="log-ai-card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">AI Phân tích nhật ký (Quãng chạy • Số vòng • Thời gian • Tốc độ) vs Chuẩn Khối lớp</h2>
+              <p class="text-sm text-muted">So sánh dữ liệu vận động với chuẩn thể lực THPT để chỉ ra Điểm mạnh, Điểm yếu, Điều chỉnh theo quy tắc JSON giả lập JS hoặc API LLM nâng cao.</p>
+            </div>
+            <div class="table-actions" style="flex-wrap:wrap;">
+              <select id="log-grade-benchmark" class="form-control" style="width:auto;">
+                <option value="10">Chuẩn Khối 10</option>
+                <option value="11">Chuẩn Khối 11</option>
+                <option value="12">Chuẩn Khối 12</option>
+              </select>
+              <button type="button" class="btn btn-accent btn-sm" id="btn-log-ai-suggest">AI phân tích vs Chuẩn khối</button>
+              <button type="button" class="btn btn-glass btn-sm" id="btn-open-llm-config-log">Cấu hình LLM</button>
+            </div>
+          </div>
+          <div id="log-llm-config-box" class="stu-ai-edit-box mb-16" style="display:none;"></div>
+          <div id="log-benchmark-strip" class="stu-bench-grid mb-16"></div>
+          <div id="log-ai-box" style="display:none;"></div>
+        </div>
+
         <div class="card mb-16">
-          <h2 class="card-title mb-16">Ghi nhật ký buổi tự tập mới</h2>
+          <div class="card-header">
+            <h2 class="card-title">Ghi nhật ký buổi tự tập mới</h2>
+            <span class="badge badge-gray" id="log-ai-status-tag">Chế độ: Tự nhập</span>
+          </div>
           <form id="training-log-form">
             <div class="form-row-3">
               <div class="form-group">
@@ -41,14 +77,32 @@
                 <input type="date" id="log-date" class="form-control" required>
               </div>
               <div class="form-group">
-                <label class="form-label" for="log-duration">Thời lượng (phút)</label>
+                <label class="form-label" for="log-duration">Thời lượng buổi tập (phút)</label>
                 <input type="number" id="log-duration" class="form-control" min="5" max="180" value="30" required>
+              </div>
+            </div>
+            <div class="stu-kpi-grid-4">
+              <div class="form-group">
+                <label class="form-label" for="log-distance">Quãng chạy (m)</label>
+                <input type="number" id="log-distance" class="form-control" min="0" max="20000" step="50" value="1200" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="log-laps">Số vòng sân / hiệp</label>
+                <input type="number" id="log-laps" class="form-control" min="0" max="100" step="1" value="3" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="log-run-seconds">Thời gian chạy đo (giây)</label>
+                <input type="number" id="log-run-seconds" class="form-control" min="0" max="7200" step="1" value="320">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="log-speed">Tốc độ TB (m/s — tự tính)</label>
+                <input type="number" id="log-speed" class="form-control" min="0" max="12" step="0.01" value="3.75" required>
               </div>
             </div>
             <div class="form-row">
               <div class="form-group">
                 <label class="form-label" for="log-focus">Nội dung kỹ thuật trọng tâm</label>
-                <input type="text" id="log-focus" class="form-control" placeholder="Ví dụ: Tập bật nhảy Smash 4 hiệp" required>
+                <input type="text" id="log-focus" class="form-control" placeholder="Ví dụ: Chạy bền 1200m (3 vòng) + bật nhảy Smash" required>
               </div>
               <div class="form-group">
                 <label class="form-label" for="log-feeling">Thể trạng sau buổi tập</label>
@@ -62,7 +116,7 @@
             </div>
             <div class="form-group">
               <label class="form-label" for="log-notes">Ghi chú tiến bộ / điều cần sửa</label>
-              <textarea id="log-notes" class="form-control" placeholder="Ghi lại số lần đạt, cảm giác khớp vai/chân..."></textarea>
+              <textarea id="log-notes" class="form-control" placeholder="Ghi lại nhịp thở, tốc độ từng vòng, cảm giác khớp vai/chân..."></textarea>
             </div>
             <button type="submit" class="btn btn-primary">Lưu vào sổ nhật ký</button>
           </form>
@@ -79,9 +133,11 @@
                 <tr>
                   <th>Ngày</th>
                   <th>Môn học</th>
-                  <th>Thời lượng</th>
+                  <th>Quãng chạy &amp; Vòng</th>
+                  <th>Thời gian &amp; Tốc độ</th>
                   <th>Nội dung &amp; Ghi chú</th>
                   <th>Thể trạng</th>
+                  <th>Nguồn / AI</th>
                   <th>Thao tác</th>
                 </tr>
               </thead>
@@ -95,6 +151,7 @@
 
   <script src="../js/api.js"></script>
   <script src="../js/main.js"></script>
+  <script src="../js/modules/student-ai-engine.js"></script>
   <script src="../js/modules/student.js"></script>
 </body>
 </html>

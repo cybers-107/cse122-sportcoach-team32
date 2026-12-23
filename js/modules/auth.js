@@ -1,12 +1,6 @@
 (function () {
   "use strict";
 
-  const QUICK_EMAILS = {
-    student: "hs@sportcoach.vn",
-    teacher: "gv@sportcoach.vn",
-    admin: "admin@sportcoach.vn"
-  };
-
   function loginByEmail(email, password) {
     const user = window.SportAPI.findUserByEmail(email);
     if (!user || String(user.password) !== String(password)) {
@@ -17,15 +11,11 @@
     return user;
   }
 
-  function bindQuickLoginButtons() {
-    document.querySelectorAll("[data-quick-role]").forEach(function (btn) {
+  function bindLoginRedirectButtons() {
+    document.querySelectorAll("[data-login-target]").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        const role = btn.getAttribute("data-quick-role");
-        const email = QUICK_EMAILS[role];
-        const user = loginByEmail(email, "123");
-        if (user) {
-          window.location.href = window.SportApp.getDashboardUrl(user.role);
-        }
+        const target = btn.getAttribute("data-login-target") || "pages/login.html";
+        window.location.href = target;
       });
     });
   }
@@ -33,7 +23,6 @@
   function initLoginPage() {
     const form = document.getElementById("login-form");
     const errorEl = document.getElementById("login-error");
-    bindQuickLoginButtons();
 
     if (!form) return;
     form.addEventListener("submit", function (e) {
@@ -123,6 +112,6 @@
     if (page === "login") initLoginPage();
     if (page === "register") initRegisterPage();
     if (page === "forgot-password") initForgotPage();
-    if (page === "home") bindQuickLoginButtons();
+    if (page === "home") bindLoginRedirectButtons();
   });
 })();

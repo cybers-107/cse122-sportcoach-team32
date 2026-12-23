@@ -36,6 +36,14 @@
             <div class="pill-tabs" id="stu-sport-tabs"></div>
 
             <div class="glass-panel mb-16">
+              <div class="flex-between" style="gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+                <span class="scenic-pill gold">Quy trình luyện tập &amp; duyệt điểm 7 bước</span>
+                <span class="text-sm text-muted" id="stu-lesson-flow-hint">Học 3D → Tập Camera HUD → AI gợi ý → Chấp nhận / Sửa / Từ chối / Lưu → Chờ GV duyệt</span>
+              </div>
+              <div class="stu-flow-track compact" id="stu-lesson-stepper"></div>
+            </div>
+
+            <div class="glass-panel mb-16">
               <div class="flex-between" style="gap:12px;flex-wrap:wrap;">
                 <div style="flex:1;min-width:240px;">
                   <label class="form-label" for="stu-lesson-select">Chọn bài kỹ thuật &amp; video mô phỏng 3D trong môn</label>
@@ -74,16 +82,16 @@
             </div>
 
             <section class="practice-studio glass-panel">
-              <div class="flex-between">
+              <div class="flex-between" style="gap:14px;flex-wrap:wrap;">
                 <div>
-                  <span class="scenic-pill gold mb-16">Tiết 2 • Thực hành &amp; Chấm điểm trực tiếp</span>
-                  <h2>Gương tập luyện Camera HUD &amp; Tự chấm kỹ thuật</h2>
-                  <p class="text-sm text-muted">Bật webcam (hoặc dùng khung HUD mô phỏng) kèm tia quét &amp; lưới căn tư thế, bấm giờ hiệp tập, tích checklist và chấm điểm thang 10 đồng bộ ngay sang Giáo viên.</p>
+                  <span class="scenic-pill gold mb-16">Tiết 2 • AI Camera chấm động tác trực tiếp</span>
+                  <h2>Gương tập luyện Camera AI — Chấm động tác trực tiếp</h2>
+                  <p class="text-sm text-muted">Bật Camera (hoặc dùng chế độ AI mô phỏng) rồi bấm <strong>Bắt đầu AI quét &amp; chấm</strong>: AI sẽ theo dõi chuyển động 3 vùng cơ thể, đo độ khớp từng pha theo Doc động tác, tự đếm hiệp và chấm điểm thang 10 trực tiếp.</p>
                 </div>
                 <div class="stu-rank-box">
                   <div class="stu-rank-emblem rank-c" id="stu-live-rank-emblem">C</div>
                   <div style="text-align:right;">
-                    <div class="text-sm text-muted">Hạng &amp; Điểm dự kiến</div>
+                    <div class="text-sm text-muted">AI Chấm trực tiếp</div>
                     <div class="score-big" id="stu-live-score-preview">0.0 / 10</div>
                   </div>
                 </div>
@@ -91,79 +99,97 @@
 
               <div class="practice-grid">
                 <div>
-                  <div class="camera-stage">
+                  <div class="camera-stage" id="practice-camera-stage">
                     <video id="practice-camera-video" autoplay playsinline muted style="display:none;"></video>
+                    <canvas id="practice-ai-canvas" class="stu-ai-mirror-canvas"></canvas>
+
                     <div class="camera-sim-layer" id="practice-sim-layer">
-                      <svg width="160" height="160" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <circle cx="80" cy="34" r="14" stroke="#38bdf8" stroke-width="3" fill="rgba(56,189,248,0.18)"></circle>
-                        <line x1="80" y1="48" x2="80" y2="96" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round"></line>
-                        <line x1="48" y1="68" x2="112" y2="68" stroke="#facc15" stroke-width="3.5" stroke-linecap="round"></line>
-                        <line x1="80" y1="96" x2="58" y2="140" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round"></line>
-                        <line x1="80" y1="96" x2="102" y2="140" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round"></line>
-                        <circle cx="48" cy="68" r="4" fill="#fde047"></circle>
-                        <circle cx="112" cy="68" r="4" fill="#fde047"></circle>
-                        <circle cx="80" cy="96" r="4.5" fill="#4ade80"></circle>
-                      </svg>
-                      <strong style="color:#fde047;">Khung HUD mô phỏng tư thế thể thao</strong>
-                      <span class="text-sm text-muted">Nhấn "Bật Gương Camera" nếu máy có webcam để soi trực tiếp tư thế của bạn.</span>
+                      <strong style="color:#fde047;">Gương AI sẵn sàng quét &amp; chấm động tác</strong>
+                      <span class="text-sm text-muted">Bấm "Bật Gương Camera" để AI theo dõi chuyển động thật qua webcam, hoặc bấm "Bắt đầu AI quét &amp; chấm" để chạy AI mô phỏng khung xương.</span>
                     </div>
 
                     <div class="hud-scanline"></div>
 
                     <svg class="camera-overlay-svg" id="practice-overlay-svg" viewBox="0 0 400 250" preserveAspectRatio="none">
                       <path d="M24 44 L24 18 L52 18 M376 44 L376 18 L348 18 M24 206 L24 232 L52 232 M376 206 L376 232 L348 232" stroke="#38bdf8" stroke-width="2.6" fill="none" stroke-linecap="round"></path>
-                      <line x1="200" y1="16" x2="200" y2="234" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.85"></line>
-                      <line x1="44" y1="88" x2="356" y2="88" stroke="#facc15" stroke-width="1.4" stroke-dasharray="5 5" opacity="0.85"></line>
-                      <line x1="44" y1="158" x2="356" y2="158" stroke="#4ade80" stroke-width="1.4" stroke-dasharray="5 5" opacity="0.85"></line>
-                      <circle cx="200" cy="52" r="22" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="4 4"></circle>
-                      <rect x="85" y="20" width="230" height="210" rx="12" fill="none" stroke="rgba(255,255,255,0.42)" stroke-width="1.2"></rect>
+                      <line x1="200" y1="16" x2="200" y2="234" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.72"></line>
+                      <line x1="44" y1="88" x2="356" y2="88" stroke="#facc15" stroke-width="1.4" stroke-dasharray="5 5" opacity="0.72"></line>
+                      <line x1="44" y1="158" x2="356" y2="158" stroke="#4ade80" stroke-width="1.4" stroke-dasharray="5 5" opacity="0.72"></line>
+                      <rect x="85" y="20" width="230" height="210" rx="12" fill="none" stroke="rgba(255,255,255,0.34)" stroke-width="1.2"></rect>
                     </svg>
 
                     <div class="camera-status-pill">
                       <span class="status-dot" id="camera-status-dot"></span>
-                      <span id="camera-status-text">HUD Mô phỏng tư thế</span>
+                      <span id="camera-status-text">AI Chờ quét tư thế</span>
+                    </div>
+
+                    <div class="stu-mirror-phase-pill" id="practice-ai-phase-pill">Sẵn sàng • 0%</div>
+
+                    <div class="stu-mirror-coach-ticker" id="practice-ai-live-cue">
+                      Nhấn "Bắt đầu AI quét &amp; chấm" để AI phân tích tư thế trực tiếp theo Doc động tác.
                     </div>
                   </div>
 
-                  <div class="table-actions mt-12">
-                    <button type="button" class="btn btn-accent btn-sm" id="btn-toggle-camera">Bật Gương Camera</button>
+                  <div class="table-actions mt-12" style="flex-wrap:wrap;align-items:center;">
+                    <button type="button" class="btn btn-primary btn-sm" id="btn-toggle-camera">Bật Gương Camera</button>
+                    <button type="button" class="btn btn-accent btn-sm" id="btn-ai-scan-toggle">▶ Bắt đầu AI quét &amp; chấm</button>
+                    <select id="practice-framing-mode" class="form-control" style="width:auto;padding:6px 10px;font-size:0.80rem;">
+                      <option value="auto">Khung hình: Chuẩn theo môn (Khuyên dùng)</option>
+                      <option value="full">Bắt buộc toàn thân (Vai + Tay + Hông + Gối)</option>
+                      <option value="upper">Nửa thân trên (Vẫn bắt buộc Vai + Tay + Hông)</option>
+                    </select>
+                    <button type="button" class="btn btn-glass btn-sm" id="btn-ai-quick-rep">Demo 1 hiệp mẫu</button>
                     <button type="button" class="btn btn-glass btn-sm" id="btn-toggle-guide">Ẩn lưới HUD</button>
+                  </div>
+
+                  <div class="stu-joint-hud-strip" id="practice-joint-hud">
+                    <div class="stu-joint-chip"><span>Khung hình AI</span><strong id="hud-framing-status">Chưa quét</strong></div>
+                    <div class="stu-joint-chip"><span>Vai (T/P)</span><strong id="hud-shoulder-val">-- / --</strong></div>
+                    <div class="stu-joint-chip"><span>Khuỷu (T/P)</span><strong id="hud-elbow-val">-- / --</strong></div>
+                    <div class="stu-joint-chip"><span>Gối gập</span><strong id="hud-knee-val">--°</strong></div>
+                    <div class="stu-joint-chip"><span>Độ đổ thân</span><strong id="hud-torso-val">--°</strong></div>
                   </div>
 
                   <div class="timer-bar">
                     <div>
-                      <div class="text-sm text-muted">Đồng hồ hiệp tập</div>
+                      <div class="text-sm text-muted">Thời gian AI quét</div>
                       <div class="timer-clock" id="practice-timer-display">00:00</div>
                     </div>
                     <div>
-                      <div class="text-sm text-muted">Số hiệp hoàn thành</div>
+                      <div class="text-sm text-muted">Hiệp AI tự đếm</div>
                       <div class="timer-clock" id="practice-rep-count">0</div>
                     </div>
+                    <div>
+                      <div class="text-sm text-muted">Độ khớp chuyển động</div>
+                      <div class="timer-clock" id="practice-ai-accuracy">0%</div>
+                    </div>
                     <div class="table-actions">
-                      <button type="button" class="btn btn-primary btn-sm" id="btn-timer-start">Bắt đầu tập</button>
-                      <button type="button" class="btn btn-glass btn-sm" id="btn-add-rep">+1 hiệp</button>
                       <button type="button" class="btn btn-glass btn-sm" id="btn-timer-reset">Đặt lại</button>
                     </div>
                   </div>
                 </div>
 
                 <div>
-                  <h3 class="mb-16">Checklist tự đánh giá động tác trong lúc tập</h3>
-                  <div id="stu-practice-checklist"></div>
+                  <div class="flex-between mb-16" style="gap:8px;flex-wrap:wrap;">
+                    <h3 style="margin:0;">AI chấm trực tiếp 3 pha &amp; tiêu chí theo Doc</h3>
+                    <span class="badge badge-blue" id="stu-ai-sensor-badge">AI Quét tự động</span>
+                  </div>
+                  <div id="stu-ai-live-criteria" class="stu-live-criteria-list"></div>
 
-                  <div class="form-group mt-12">
-                    <label class="form-label" for="practice-feel-select">Mức độ ổn định tư thế khi tập</label>
-                    <select id="practice-feel-select" class="form-control">
-                      <option value="0.5">Tốt — Giữ thăng bằng và nhịp thở ổn định (+0.5đ)</option>
-                      <option value="0.2">Khá — Còn hơi lúng túng ở bước chuyển (+0.2đ)</option>
-                      <option value="0">Cần tập thêm — Chưa đều nhịp (+0đ)</option>
-                    </select>
+                  <div class="stu-action-stack">
+                    <div class="table-actions" style="gap:8px;flex-wrap:wrap;">
+                      <button type="button" class="btn btn-accent" style="flex:1;" id="btn-ai-analyze-practice">Dừng &amp; AI chốt điểm chi tiết (JSON / LLM)</button>
+                      <button type="button" class="btn btn-glass btn-sm" id="btn-open-llm-config-lesson">Cấu hình LLM</button>
+                    </div>
                   </div>
 
-                  <button type="button" class="btn btn-accent btn-block" id="btn-finish-practice">Hoàn thành &amp; Chấm điểm buổi tập</button>
+                  <div id="stu-llm-config-box" class="stu-ai-edit-box" style="display:none;"></div>
+                  <div id="stu-ai-coach-panel" class="stu-ai-panel" style="display:none;"></div>
                   <div id="stu-practice-result" style="display:none;"></div>
                 </div>
               </div>
+
+              <div id="stu-lesson-submission-status" class="mt-20"></div>
             </section>
 
             <section class="glass-panel">
@@ -189,9 +215,12 @@
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js" crossorigin="anonymous"></script>
   <script src="../js/api.js"></script>
   <script src="../js/main.js"></script>
   <script src="../js/modules/motion-player.js"></script>
+  <script src="../js/modules/ai-pose-coach.js"></script>
+  <script src="../js/modules/student-ai-engine.js"></script>
   <script src="../js/modules/student.js"></script>
 </body>
 </html>
