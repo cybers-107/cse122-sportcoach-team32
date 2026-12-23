@@ -814,7 +814,7 @@
       return null;
     }
     if (Array.isArray(allowedRoles) && allowedRoles.length > 0 && allowedRoles.indexOf(user.role) === -1) {
-      window.location.href = getDashboardUrl(user.role);
+      window.location.href = pageUrl("403.html") + "?required=" + encodeURIComponent(allowedRoles.join(","));
       return null;
     }
     return user;
@@ -1044,7 +1044,8 @@
     const navItems = [
       { key: "home", label: "Trang chủ", href: rootUrl("index.html") },
       { key: "visitor-sports", label: "7 môn GDTC", href: pageUrl("visitor-sports.html") },
-      { key: "visitor-moves", label: "Mô phỏng 3D", href: pageUrl("visitor-moves.html") }
+      { key: "visitor-moves", label: "Mô phỏng 3D", href: pageUrl("visitor-moves.html") },
+      { key: "visitor-feedback", label: "Đánh giá & Góp ý", href: pageUrl("visitor-sport-feedback.html") }
     ];
     header.innerHTML =
       '<div class="container public-header-inner">' +
@@ -1293,6 +1294,45 @@
     renderList();
   }
 
+  function initErrorPage(page) {
+    const sess = getSession();
+    if (page === "error-403") {
+      const curEl = document.getElementById("err-403-current-role");
+      const reqEl = document.getElementById("err-403-required-role");
+      const btnEl = document.getElementById("err-403-primary-btn");
+      const params = new URLSearchParams(window.location.search);
+      const reqRaw = params.get("required") || "";
+      const reqNames = reqRaw
+        .split(",")
+        .map(function (r) { return ROLE_LABELS[r.trim()] || r.trim(); })
+        .filter(Boolean);
+      if (curEl) {
+        curEl.textContent = sess
+          ? (sess.name + " (" + (ROLE_LABELS[sess.role] || sess.role) + ")")
+          : "Chưa đăng nhập";
+      }
+      if (reqEl) {
+        reqEl.textContent = reqNames.length ? reqNames.join(" / ") : "Tài khoản đúng phân quyền";
+      }
+      if (btnEl) {
+        if (sess && sess.role) {
+          btnEl.href = getDashboardUrl(sess.role);
+          btnEl.textContent = "Quay về phân hệ " + (ROLE_LABELS[sess.role] || "");
+        } else {
+          btnEl.href = pageUrl("login.html");
+          btnEl.textContent = "Đăng nhập hệ thống";
+        }
+      }
+    }
+    if (page === "error-404") {
+      const btn404 = document.getElementById("err-404-primary-btn");
+      if (btn404 && sess && sess.role) {
+        btn404.href = getDashboardUrl(sess.role);
+        btn404.textContent = "Quay về phân hệ " + (ROLE_LABELS[sess.role] || "");
+      }
+    }
+  }
+
   document.documentElement.setAttribute("data-season", getSeason());
 
   document.addEventListener("DOMContentLoaded", function () {
@@ -1306,6 +1346,7 @@
     if (page === "profile") initProfilePage();
     if (page === "settings") initSettingsPage();
     if (page === "notifications") initNotificationsPage();
+    if (page === "error-403" || page === "error-404") initErrorPage(page);
     setTimeout(function () {
       ensureSeasonFab();
       bindTiltCards(document);

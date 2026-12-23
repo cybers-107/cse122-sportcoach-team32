@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>403 Không có quyền truy cập — SportCoach</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lexend:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="error-403" class="halftone-bg">
+  <main class="auth-page">
+    <div class="auth-triptych" aria-hidden="true">
+      <div class="auth-trip-pane pane-student"></div>
+      <div class="auth-trip-pane pane-teacher"></div>
+      <div class="auth-trip-pane pane-admin"></div>
+    </div>
+    <section class="auth-card error-card" aria-labelledby="err-403-title">
+      <div class="auth-header">
+        <a class="brand" href="../index.html" style="justify-content:center;">
+          <span class="brand-mark">SC</span>
+          <span>Sport<span class="accent">Coach</span></span>
+        </a>
+        <div class="error-code-badge is-403">403</div>
+        <h1 id="err-403-title">Không đủ quyền truy cập</h1>
+        <p id="err-403-desc">Tài khoản hiện tại không có quyền mở trang chức năng này. Vui lòng quay lại phân hệ đúng vai trò hoặc đăng nhập bằng tài khoản phù hợp.</p>
+      </div>
+
+      <div class="auth-demo-box" id="err-403-meta">
+        <div><strong>Trạng thái phiên:</strong> <span id="err-403-current-role">Đang kiểm tra tài khoản...</span></div>
+        <div><strong>Quyền yêu cầu:</strong> <span id="err-403-required-role">Phân hệ được phân quyền</span></div>
+      </div>
+
+      <div class="error-actions mt-16">
+        <a class="btn btn-primary btn-block" id="err-403-primary-btn" href="../index.html">Quay về phân hệ của tôi</a>
+        <div class="error-actions-row">
+          <a class="btn btn-outline" href="../index.html">Về trang chủ</a>
+          <a class="btn btn-outline" href="login.html">Đổi tài khoản</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

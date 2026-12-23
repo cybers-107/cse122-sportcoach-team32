@@ -6525,6 +6525,84 @@ body[data-page="forgot-password"] .season-fab .season-toggle-btn:hover {
   }
 }
 
+body[data-page="error-403"],
+body[data-page="error-404"] {
+  background: #050811;
+  color: #e2e8f0;
+}
+
+body[data-page="error-403"] .auth-page,
+body[data-page="error-404"] .auth-page {
+  background: #050811;
+}
+
+body[data-page="error-403"] .auth-triptych::after,
+body[data-page="error-404"] .auth-triptych::after {
+  background: radial-gradient(circle at center, rgba(5, 8, 17, 0.50) 0%, rgba(5, 8, 17, 0.86) 100%);
+}
+
+body[data-page="error-403"] .season-fab .season-toggle-btn,
+body[data-page="error-404"] .season-fab .season-toggle-btn {
+  background: rgba(8, 12, 24, 0.94);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 145, 0, 0.44);
+}
+
+.error-card {
+  max-width: 520px;
+}
+
+.error-code-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 14px;
+  padding: 6px 22px;
+  border-radius: 8px;
+  font-family: var(--font-head);
+  font-size: 2.4rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+}
+
+.error-code-badge.is-403 {
+  background: rgba(255, 77, 0, 0.20);
+  border: 1.5px solid rgba(255, 115, 0, 0.65);
+  color: #ffd400;
+}
+
+.error-code-badge.is-404 {
+  background: rgba(56, 189, 248, 0.16);
+  border: 1.5px solid rgba(56, 189, 248, 0.60);
+  color: #7dd3fc;
+}
+
+.error-actions {
+  display: grid;
+  gap: 10px;
+}
+
+.error-actions-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.error-actions-row .btn {
+  flex: 1 1 130px;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid rgba(56, 189, 248, 0.36);
+  color: #f8fafc;
+}
+
+.error-actions-row .btn:hover {
+  border-color: #ffd400;
+  background: rgba(255, 77, 0, 0.22);
+  color: #ffffff;
+}
+
 .g-modes,
 .g-roster,
 .g-tactics {
