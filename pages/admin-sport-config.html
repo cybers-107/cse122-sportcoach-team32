@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" class="is-admin-boot">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lexend:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/admin.css">
 </head>
 <body data-page="admin-sport-config" data-role="admin">
   <div class="app-shell">
@@ -20,8 +21,15 @@
           <div>
             <div class="card mb-16">
               <div class="card-header">
-                <h2 class="card-title">Danh sách 7 môn GDTC THPT (2 tiết / tuần)</h2>
-                <button type="button" class="btn btn-primary btn-sm" id="btn-new-sport">+ Thêm môn mới</button>
+                <h2 class="card-title">Danh sách môn GDTC THPT (2 tiết / tuần)</h2>
+                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                  <select id="cfg-filter-status" class="form-control" style="width:auto;padding:6px 10px;">
+                    <option value="all">Tất cả trạng thái</option>
+                    <option value="active">Đang áp dụng</option>
+                    <option value="disabled">Đã vô hiệu hóa</option>
+                  </select>
+                  <button type="button" class="btn btn-primary btn-sm" id="btn-new-sport">+ Thêm môn mới</button>
+                </div>
               </div>
               <div id="cfg-sport-list"></div>
             </div>
@@ -29,10 +37,17 @@
             <div class="card">
               <div class="card-header">
                 <div>
-                  <h2 class="card-title">Bản đồ sân bãi kỹ thuật số SVG (Nhấp đặt vị trí trực tiếp)</h2>
-                  <p class="text-sm text-muted">Chọn một thiết bị bên dưới rồi nhấp thẳng vào bất kỳ điểm nào trên sân SVG để đặt tọa độ — đồng bộ ngay sang trang học của Học sinh.</p>
+                  <h2 class="card-title">Bản đồ sân bãi 3D &amp; Kỹ thuật số (Tất cả các môn)</h2>
+                  <p class="text-sm text-muted">Kéo chuột để xoay góc nhìn 3D tổng quan toàn sân, hoặc nhấp trực tiếp lên mặt sân để đặt vị trí thiết bị đang chọn.</p>
                 </div>
-                <span class="badge badge-brand">Interactive SVG</span>
+                <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-accent btn-sm" id="btn-court-mode-3d">3D Tổng quan</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-court-mode-2d">2D SVG</button>
+                  <button type="button" class="btn btn-soft btn-sm" id="btn-court-spin">Tự xoay</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-court-zoom-in" title="Phóng to">+</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-court-zoom-out" title="Thu nhỏ">-</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-court-reset" title="Đặt lại góc nhìn">Reset</button>
+                </div>
               </div>
               <div id="cfg-court-preview"></div>
               <div class="equipment-legend" id="cfg-court-legend"></div>
@@ -41,7 +56,8 @@
 
           <div class="card">
             <h2 class="card-title mb-16" id="cfg-form-heading">Cấu hình môn học (2 tiết / tuần) &amp; Thiết lập sân bãi</h2>
-            <form id="cfg-sport-form">
+            <form id="cfg-sport-form" novalidate>
+              <div class="adm-error-box" id="cfg-form-error"></div>
               <input type="hidden" id="cfg-sport-id">
               <div class="form-row">
                 <div class="form-group">
