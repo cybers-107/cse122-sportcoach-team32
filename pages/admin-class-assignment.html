@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="vi" class="is-admin-boot">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phân chia lớp cho Giáo viên — SportCoach</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lexend:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body data-page="admin-class-assignment" data-role="admin">
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="app-main">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="page-content">
+        <div class="grid-4 mb-16">
+          <div class="stat-card">
+            <span class="stat-label">Giáo viên Thể dục</span>
+            <span class="stat-value" id="ca-stat-teachers">0</span>
+            <span class="stat-sub">Đang hoạt động</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Lớp đã phân công</span>
+            <span class="stat-value" id="ca-stat-classes">0 lớp</span>
+            <span class="stat-sub">Khối 10 – 11 – 12</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Tổng học sinh</span>
+            <span class="stat-value" id="ca-stat-students">0</span>
+            <span class="stat-sub">Theo danh sách tài khoản</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Định mức giảng dạy</span>
+            <span class="stat-value">2 tiết / tuần</span>
+            <span class="stat-sub">Chuẩn chương trình THPT</span>
+          </div>
+        </div>
+
+        <div class="card mb-16">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Phân công lớp giảng dạy cho Giáo viên</h2>
+              <p class="text-sm text-muted">Chọn giáo viên và đánh dấu các lớp phụ trách — dữ liệu đồng bộ trực tiếp sang Quản lý tài khoản và phân hệ Giáo viên.</p>
+            </div>
+            <a class="btn btn-soft btn-sm" href="admin-user-management.html">Thêm giáo viên mới</a>
+          </div>
+          <form id="ca-assign-form">
+            <div class="form-row-3">
+              <div class="form-group">
+                <label class="form-label" for="ca-teacher">Chọn Giáo viên</label>
+                <select id="ca-teacher" class="form-control" required></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="ca-grade">Khối phụ trách chính</label>
+                <select id="ca-grade" class="form-control">
+                  <option value="10">Khối 10</option>
+                  <option value="11">Khối 11</option>
+                  <option value="12">Khối 12</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="ca-dept">Tổ chuyên môn / Bộ môn chính</label>
+                <input type="text" id="ca-dept" class="form-control" placeholder="Tổ Thể dục — Điền kinh / Cầu lông">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Chọn nhanh các lớp phụ trách</label>
+              <div class="ca-class-grid" id="ca-class-chips"></div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="ca-custom-classes">Thêm lớp khác (cách nhau bởi dấu phẩy)</label>
+              <input type="text" id="ca-custom-classes" class="form-control" placeholder="Ví dụ: 10A4, 11A4, 12A4">
+            </div>
+
+            <button type="submit" class="btn btn-primary">Lưu phân công lớp</button>
+          </form>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Bảng phân công theo Giáo viên</h2>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <input type="text" id="ca-search" class="form-control" placeholder="Tìm giáo viên, lớp..." style="width:180px;padding:6px 10px;">
+                <select id="ca-filter-grade" class="form-control" style="width:auto;padding:6px 10px;">
+                  <option value="all">Tất cả khối</option>
+                  <option value="10">Khối 10</option>
+                  <option value="11">Khối 11</option>
+                  <option value="12">Khối 12</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Giáo viên</th>
+                    <th>Khối</th>
+                    <th>Các lớp phụ trách</th>
+                    <th>Sĩ số HS</th>
+                    <th>Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="ca-teacher-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Tình trạng phủ Giáo viên theo lớp</h2>
+              <span class="badge badge-brand">Khối 10 – 12</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Lớp</th>
+                    <th>Giáo viên phụ trách</th>
+                    <th>Trạng thái</th>
+                  </tr>
+                </thead>
+                <tbody id="ca-class-coverage"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/admin.js"></script>
+</body>
+</html>
