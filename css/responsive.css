@@ -360,3 +360,333 @@
     clip-path: none;
   }
 }
+
+@media (max-width: 920px) {
+  html,
+  body {
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  body[data-role] .app-shell {
+    z-index: auto !important;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  body[data-role] .page-content {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  body[data-role] .sidebar {
+    transform: translateX(-100%) !important;
+    width: min(280px, 84vw) !important;
+    max-width: 84vw !important;
+    z-index: 160 !important;
+  }
+
+  body[data-role] .sidebar.open {
+    transform: translateX(0) !important;
+  }
+
+  body[data-role] .sidebar-backdrop {
+    z-index: 150 !important;
+  }
+
+  body:has(.sidebar.open) .tc-drive-dock {
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  body[data-role] .sidebar-nav {
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  body[data-role] .sidebar-nav .nav-item {
+    flex-shrink: 0 !important;
+    min-height: 40px !important;
+    line-height: 1.3 !important;
+    white-space: normal;
+  }
+
+  body[data-role] .app-main {
+    margin-left: 0 !important;
+    width: 100% !important;
+    max-width: 100vw !important;
+    min-width: 0 !important;
+  }
+
+  body[data-role] .mobile-menu-btn {
+    display: inline-flex !important;
+    flex-shrink: 0 !important;
+  }
+
+  .tc-drive-dock {
+    z-index: 80 !important;
+    right: 10px !important;
+    bottom: 10px !important;
+    max-width: calc(100vw - 20px) !important;
+  }
+
+  body[data-role="teacher"] .page-content {
+    padding-bottom: 76px !important;
+  }
+
+  .public-header .public-header-inner {
+    flex-wrap: wrap;
+    height: auto !important;
+  }
+
+  .public-header .public-nav {
+    display: flex !important;
+    order: 3;
+    width: 100%;
+    margin-left: 0 !important;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    white-space: nowrap;
+  }
+
+  .public-header .public-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .public-header .public-nav a {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  body[data-page="home"] .public-header .container.public-header-inner {
+    padding: 0 !important;
+    height: auto !important;
+  }
+
+  body[data-page="home"] .public-header .brand {
+    height: 54px;
+    padding: 0 8px 0 14px;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  body[data-page="home"] .public-header .public-actions {
+    height: 54px;
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+
+  body[data-page="home"] .public-header .public-actions .btn {
+    height: 54px;
+    white-space: nowrap;
+  }
+
+  body[data-page="home"] .public-header .public-nav {
+    height: 38px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(6, 10, 20, 0.96);
+  }
+
+  body[data-page="home"] .public-header .public-nav a {
+    height: 38px;
+    padding: 0 14px;
+    font-size: 0.72rem;
+  }
+}
+
+@media (max-width: 640px) {
+  body[data-page="home"] .public-header .brand {
+    font-size: 0.92rem;
+    gap: 6px;
+    padding: 0 6px 0 10px;
+  }
+
+  body[data-page="home"] .public-header .brand-mark {
+    width: 28px;
+    height: 28px;
+    font-size: 0.74rem;
+  }
+
+  body[data-page="home"] .public-header .public-actions .btn {
+    padding: 0 10px !important;
+    font-size: 0.68rem !important;
+    letter-spacing: 0.02em;
+  }
+
+  body:not([data-page="home"]) .public-header .public-header-inner {
+    padding: 8px 12px;
+    gap: 8px;
+  }
+
+  body:not([data-page="home"]) .public-header .brand {
+    font-size: 0.96rem;
+    gap: 7px;
+  }
+
+  body:not([data-page="home"]) .public-header .brand-mark {
+    width: 30px;
+    height: 30px;
+    font-size: 0.78rem;
+  }
+
+  body:not([data-page="home"]) .public-header .public-actions {
+    gap: 6px;
+    margin-left: auto;
+  }
+
+  body:not([data-page="home"]) .public-header .public-actions .btn,
+  body:not([data-page="home"]) .public-header .season-toggle-btn {
+    padding: 6px 10px;
+    font-size: 0.72rem;
+    white-space: nowrap;
+  }
+
+  body:not([data-page="home"]) .public-header .public-nav {
+    padding-top: 6px;
+    gap: 4px;
+    border-top: 1px solid rgba(148, 163, 184, 0.24);
+  }
+
+  body:not([data-page="home"]) .public-header .public-nav a {
+    padding: 6px 10px;
+    font-size: 0.76rem;
+  }
+
+  .g-hero-left {
+    padding: 22px 16px 24px !important;
+  }
+
+  .g-display-title {
+    font-size: 2.55rem !important;
+    line-height: 0.98;
+  }
+
+  .g-action-row {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    width: 100%;
+  }
+
+  .g-action-row .g-btn {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .g-hero-right {
+    padding: 16px 12px 24px !important;
+  }
+
+  .g-car-stage {
+    min-height: 205px !important;
+  }
+
+  body[data-role] .topbar {
+    min-height: 56px;
+    padding: 8px 12px !important;
+    gap: 8px !important;
+    flex-wrap: nowrap;
+  }
+
+  body[data-role] .topbar-left {
+    min-width: 0;
+    flex: 1;
+    gap: 8px;
+  }
+
+  body[data-role] .topbar-title,
+  body[data-role] .topbar-left h1 {
+    font-size: 0.94rem !important;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  body[data-role] .topbar-right {
+    gap: 6px !important;
+    flex-shrink: 0;
+  }
+
+  body[data-role] .topbar .season-toggle-btn {
+    padding: 5px 8px !important;
+    font-size: 0.7rem !important;
+  }
+
+  body[data-role] .topbar .btn-sm {
+    padding: 6px 9px !important;
+    font-size: 0.72rem !important;
+  }
+
+  body[data-role] .topbar .user-chip {
+    padding: 3px !important;
+  }
+
+  .card {
+    padding: 14px;
+  }
+
+  .card-header,
+  .flex-between {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .table-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .auth-page {
+    padding: 16px 12px;
+  }
+
+  .auth-card {
+    padding: 24px 18px;
+    width: 100%;
+  }
+
+  .motion-stage-3d,
+  .tc-mv-3d-wide {
+    min-height: 280px !important;
+  }
+
+  body[data-page="home"] .public-header .public-nav a {
+    height: 36px;
+    padding: 0 9px;
+    font-size: 0.65rem;
+    letter-spacing: 0.02em;
+  }
+
+  body:not([data-page="home"]) .public-header .season-toggle-btn {
+    display: none !important;
+  }
+
+  body[data-role] .topbar .season-toggle-btn {
+    display: none !important;
+  }
+
+  .tc-hero-quick-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .tc-hq-btn {
+    justify-content: flex-start !important;
+    padding: 10px 12px !important;
+    font-size: 0.74rem !important;
+  }
+
+  .tc-drive-dock {
+    padding: 4px !important;
+    gap: 4px !important;
+  }
+
+  .tc-drive-btn {
+    padding: 5px 9px !important;
+    font-size: 0.68rem !important;
+  }
+}
