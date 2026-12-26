@@ -3458,14 +3458,15 @@ body[data-page="home"] .public-nav a {
   height: 100%;
   display: inline-flex;
   align-items: center;
-  padding: 0 22px;
+  padding: 0 20px;
   border-radius: 0;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(255, 255, 255, 0.76);
   font-family: var(--font-head);
   font-size: 0.82rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
   border-bottom: 4px solid transparent;
   transform: none;
   transition: color 0.16s, background 0.16s, border-color 0.16s;
@@ -4352,6 +4353,8 @@ body[data-page="home"] .g-mosaic-grid .scenic-actions .btn-accent:hover {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .g-tactics-head {
@@ -4392,25 +4395,25 @@ body[data-page="home"] .g-mosaic-grid .scenic-actions .btn-accent:hover {
 .g-court-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 3px;
+  gap: 4px;
   margin-bottom: 16px;
   background: #0a0d14;
-  padding: 3px;
+  padding: 4px;
   border: 1px solid #222a3b;
 }
 
 .g-ctab {
-  flex: 1 1 auto;
+  flex: 0 1 auto;
   background: #161c2b;
-  color: rgba(255, 255, 255, 0.78);
+  color: rgba(255, 255, 255, 0.84);
   border: none;
   border-radius: 0;
-  padding: 9px 12px;
+  padding: 8px 9px;
   font-family: var(--font-head);
-  font-size: 0.72rem;
+  font-size: 0.65rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
   transition: background 0.15s, color 0.15s;
   white-space: nowrap;
 }
@@ -4436,6 +4439,8 @@ body[data-page="home"] .g-mosaic-grid .scenic-actions .btn-accent:hover {
   display: flex;
   flex-direction: column;
   border-left: 3px solid #0a0d14;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .g-tac-block {
@@ -4597,6 +4602,17 @@ body[data-page="home"] .g-mosaic-grid .scenic-actions .btn-accent:hover {
 .g-tac-cta:hover {
   background: #ff4d00;
   color: #ffffff;
+}
+
+.g-tac-actions .g-tac-cta-orange {
+  background: #ff4d00;
+  color: #ffffff;
+  border-right: 2px solid #0a0d14;
+}
+
+.g-tac-actions .g-tac-cta-orange:hover {
+  background: #ffd400;
+  color: #0a0d14;
 }
 
 .g-footer {
@@ -5241,9 +5257,9 @@ body[data-page="home"] .g-mosaic-grid .scenic-card:hover .scenic-fg {
 }
 
 .g-reveal {
-  opacity: 0;
-  transform: translateY(26px);
-  transition: opacity 0.5s var(--ease-anime), transform 0.5s var(--ease-anime);
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.35s var(--ease-anime), transform 0.35s var(--ease-anime);
 }
 
 .g-reveal.is-visible {
@@ -5511,10 +5527,10 @@ body[data-page="home"] .public-actions .btn-primary:hover {
 }
 
 .g-btn-line:hover {
-  background: #00d4ff;
-  border-color: #00d4ff;
-  color: #060a14;
-  box-shadow: 0 0 24px rgba(0, 212, 255, 0.48);
+  background: rgba(255, 212, 0, 0.15);
+  border-color: #ffd400;
+  color: #ffd400;
+  box-shadow: 0 0 18px rgba(255, 212, 0, 0.28);
 }
 
 .g-quick-btns {
@@ -5843,10 +5859,9 @@ body[data-page="home"] .public-actions .btn-primary:hover {
 
 .g-hero,
 .g-modes,
-.g-ticker,
 .g-roster,
 .g-tactics {
-  contain: layout style paint;
+  contain: layout style;
 }
 
 body[data-page="home"] .public-header {
@@ -6093,7 +6108,7 @@ body[data-page="home"] .g-mosaic-grid .scenic-card:hover .scenic-fg {
 
 .g-modes:hover .g-mode-slab {
   filter: none;
-  opacity: 0.82;
+  opacity: 1;
 }
 
 .g-modes .g-mode-slab:hover {
@@ -6352,11 +6367,30 @@ body[data-page="forgot-password"] .season-fab .season-toggle-btn:hover {
 
 .g-car-halo,
 .g-car-plate::before,
-.g-sp,
-.g-ticker-track,
-.g-roster-chev {
+.g-sp {
   animation: none !important;
   will-change: auto !important;
+}
+
+.g-ticker-track {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: max-content;
+  animation: tickerScrollGpu 24s linear infinite !important;
+  will-change: transform;
+}
+
+.g-ticker:hover .g-ticker-track {
+  animation-play-state: paused !important;
+}
+
+@keyframes tickerScrollGpu {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+.g-roster-chev {
+  animation: chevShift 1.6s ease-in-out infinite !important;
 }
 
 .g-car-sparks,
@@ -6606,6 +6640,5 @@ body[data-page="error-404"] .season-fab .season-toggle-btn {
 .g-modes,
 .g-roster,
 .g-tactics {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 560px;
+  content-visibility: visible;
 }
