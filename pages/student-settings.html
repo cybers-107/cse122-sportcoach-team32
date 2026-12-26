@@ -65,12 +65,23 @@
             <button type="button" class="btn btn-outline mt-16" id="btn-reset-demo-data">Khôi phục dữ liệu mẫu mặc định</button>
           </div>
         </div>
+        <div class="card mt-16" id="stu-llm-settings-card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Cấu hình AI chấm động tác &amp; phân tích nhật ký (JSON / API LLM)</h2>
+              <p class="text-sm text-muted">Mặc định chạy bằng JSON giả lập JS theo quy tắc chuẩn Khối lớp; tùy chọn nâng cao cho phép kết nối Endpoint API LLM thật chuẩn OpenAI-compatible.</p>
+            </div>
+            <span class="badge badge-blue" id="stu-llm-mode-badge">JSON giả lập JS</span>
+          </div>
+          <div id="stu-llm-settings-host"></div>
+        </div>
       </main>
     </div>
   </div>
 
   <script src="../js/api.js"></script>
   <script src="../js/main.js"></script>
+  <script src="../js/modules/student-ai-engine.js"></script>
   <script src="../js/modules/student.js"></script>
 </body>
 </html>

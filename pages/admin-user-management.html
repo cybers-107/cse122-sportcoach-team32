@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" class="is-admin-boot">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lexend:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/admin.css">
 </head>
 <body data-page="admin-user-management" data-role="admin">
   <div class="app-shell">
@@ -21,7 +22,8 @@
             <h2 class="card-title" id="u-form-heading">Tạo tài khoản mới</h2>
             <button type="button" class="btn btn-outline btn-sm" id="u-cancel-edit" style="display:none;">Hủy sửa</button>
           </div>
-          <form id="adm-user-form">
+          <form id="adm-user-form" novalidate>
+            <div class="adm-error-box" id="u-form-error"></div>
             <input type="hidden" id="u-edit-id">
             <div class="form-row-3">
               <div class="form-group">
@@ -89,6 +91,12 @@
               <option value="11">Khối 11</option>
               <option value="12">Khối 12</option>
             </select>
+            <select id="u-filter-status" class="form-control">
+              <option value="all">Tất cả trạng thái</option>
+              <option value="active">Đang hoạt động</option>
+              <option value="archived">Đã lưu trữ</option>
+              <option value="disabled">Vô hiệu hóa</option>
+            </select>
           </div>
 
           <div class="table-wrap">
@@ -99,6 +107,7 @@
                   <th>Vai trò</th>
                   <th>Gán khối &amp; lớp</th>
                   <th>Đơn vị</th>
+                  <th>Trạng thái</th>
                   <th>Ngày tạo</th>
                   <th>Thao tác</th>
                 </tr>

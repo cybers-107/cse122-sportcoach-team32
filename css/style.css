@@ -6124,3 +6124,488 @@ body[data-page="home"] .g-mosaic-grid .scenic-card:hover .scenic-fg {
 .g-car-underglow { z-index: 5; }
 .g-car-shadow { z-index: 6; }
 .g-car-mover { z-index: 12; }
+
+.public-header,
+.btn-glass,
+.anime-ribbon,
+.scenic-pill,
+.sport-world-shell,
+.sport-world-shell .pill-tab,
+.impersonate-bar,
+.season-mini-badge,
+.mp-hint,
+.motion-phase-pill,
+.motion-time-pill,
+.auth-card,
+body[data-role] .sidebar,
+body[data-role] .topbar,
+.role-kpi-dock,
+body[data-role] .card,
+body[data-role] .stat-card,
+.modal-card,
+.modal-backdrop,
+.quick-demo-bar,
+.hero-float-card {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.public-header {
+  background: rgba(255, 255, 255, 0.96);
+}
+
+.auth-card {
+  background: linear-gradient(155deg, rgba(8, 12, 24, 0.96) 0%, rgba(13, 19, 36, 0.96) 100%);
+  border: 1.5px solid rgba(255, 145, 0, 0.42);
+  border-radius: 14px;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65);
+  color: #e2e8f0;
+  overflow: hidden;
+}
+
+.auth-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #ff2e00 0%, #ff8800 45%, #ffd400 78%, #38bdf8 100%);
+}
+
+body[data-page="login"],
+body[data-page="register"],
+body[data-page="forgot-password"] {
+  background: #050811;
+  color: #e2e8f0;
+}
+
+body[data-page="login"] .auth-page,
+body[data-page="register"] .auth-page,
+body[data-page="forgot-password"] .auth-page {
+  background: #050811;
+}
+
+body[data-page="login"] .auth-triptych::after,
+body[data-page="register"] .auth-triptych::after,
+body[data-page="forgot-password"] .auth-triptych::after {
+  background: radial-gradient(circle at center, rgba(5, 8, 17, 0.48) 0%, rgba(5, 8, 17, 0.84) 100%);
+}
+
+.auth-card .brand {
+  color: #ffffff;
+}
+
+.auth-card .brand-mark {
+  background: linear-gradient(130deg, #ff3300 0%, #ff8800 62%, #ffe600 100%);
+  color: #050811;
+  box-shadow: 0 4px 14px rgba(255, 77, 0, 0.45);
+}
+
+.auth-card .brand .accent {
+  color: #ff8800;
+}
+
+.auth-card .auth-header h1 {
+  color: #ffffff;
+  letter-spacing: -0.015em;
+}
+
+.auth-card .auth-header p {
+  color: #94a3b8;
+}
+
+.auth-card .form-label {
+  color: #e2e8f0;
+}
+
+.auth-card .form-control {
+  background: rgba(5, 9, 19, 0.92);
+  border: 1.5px solid rgba(255, 145, 0, 0.30);
+  color: #f8fafc;
+}
+
+.auth-card .form-control::placeholder {
+  color: #64748b;
+}
+
+.auth-card .form-control:focus {
+  border-color: #ffd400;
+  box-shadow: 0 0 0 3px rgba(255, 102, 0, 0.25);
+  background: #050914;
+}
+
+.auth-card .form-control option {
+  background: #0a1020;
+  color: #f8fafc;
+}
+
+.auth-card .btn-primary {
+  background: linear-gradient(112deg, #ff2600 0%, #ff6f00 56%, #ffbf00 100%);
+  border: 1px solid rgba(255, 212, 0, 0.52);
+  color: #ffffff;
+  font-family: var(--font-head);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  box-shadow: 0 8px 22px rgba(255, 77, 0, 0.38);
+}
+
+.auth-card .btn-primary:hover {
+  background: linear-gradient(112deg, #ffe600 0%, #ff9900 100%);
+  color: #060a14;
+  border-color: #ffe600;
+}
+
+.auth-demo-box {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(5, 9, 19, 0.88);
+  border: 1px solid rgba(255, 145, 0, 0.28);
+  border-left: 3px solid #ff6a00;
+  font-size: 0.82rem;
+  color: #cbd5e1;
+  display: grid;
+  gap: 5px;
+}
+
+.auth-demo-box strong {
+  color: #ffd400;
+}
+
+.auth-demo-box span {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.auth-card .form-error {
+  color: #fca5a5;
+}
+
+.auth-success-msg {
+  color: #4ade80;
+  font-weight: 700;
+  font-size: 0.88rem;
+  margin-top: 6px;
+}
+
+.auth-card .auth-links {
+  color: #fdba74;
+}
+
+.auth-card .auth-links a {
+  color: #ffd400;
+}
+
+.auth-card .auth-links a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+body[data-page="login"] .season-fab .season-toggle-btn,
+body[data-page="register"] .season-fab .season-toggle-btn,
+body[data-page="forgot-password"] .season-fab .season-toggle-btn {
+  background: rgba(8, 12, 24, 0.94);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 145, 0, 0.44);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+}
+
+body[data-page="login"] .season-fab .season-toggle-btn:hover,
+body[data-page="register"] .season-fab .season-toggle-btn:hover,
+body[data-page="forgot-password"] .season-fab .season-toggle-btn:hover {
+  border-color: #ffd400;
+  color: #ffd400;
+}
+
+.role-art-backdrop {
+  contain: strict;
+  transform: translateZ(0);
+}
+
+.role-art-photo {
+  inset: 0;
+  animation: none !important;
+  filter: none !important;
+  will-change: auto;
+}
+
+.hud-scanline {
+  animation: none !important;
+  display: none;
+}
+
+.card-glare {
+  display: none !important;
+}
+
+.scenic-card,
+.portal-card {
+  contain: layout style paint;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.scenic-card:hover,
+.portal-card:hover {
+  transform: translateY(-3px);
+}
+
+.g-car-halo,
+.g-car-plate::before,
+.g-sp,
+.g-ticker-track,
+.g-roster-chev {
+  animation: none !important;
+  will-change: auto !important;
+}
+
+.g-car-sparks,
+.sl-4,
+.sl-5,
+.sl-6 {
+  display: none;
+}
+
+.g-scroll-bar,
+.g-car-plate-back {
+  will-change: auto !important;
+}
+
+.g-hero-slab-black::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.022) 0px,
+    rgba(255, 255, 255, 0.022) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  opacity: 0.7;
+}
+
+.g-hud-corner {
+  width: 24px;
+  height: 24px;
+  border-color: rgba(255, 212, 0, 0.72);
+}
+
+.g-slab-scan {
+  display: block;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, rgba(56, 189, 248, 0.55) 35%, rgba(255, 212, 0, 0.75) 68%, transparent 100%);
+  animation: slabScanGpu 7.5s linear infinite;
+  will-change: transform, opacity;
+}
+
+.g-live-pulse {
+  animation: liveBlink 1.8s ease-in-out infinite;
+}
+
+.g-kicker-chev {
+  animation: chevShift 1.6s ease-in-out infinite;
+}
+
+.g-btn-play::before {
+  left: 0;
+  animation: sweepGpu 4.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.g-car-speedlines {
+  display: block;
+}
+
+.g-sl {
+  left: 0;
+  animation: streakGpu 2.4s linear infinite;
+  will-change: transform, opacity;
+}
+
+.sl-1 { animation-duration: 2.2s; opacity: 0.75; }
+.sl-2 { animation-duration: 2.8s; opacity: 0.65; }
+.sl-3 { animation-duration: 2.5s; opacity: 0.7; }
+
+.g-car-float {
+  animation: carIdleSmooth 4.2s ease-in-out 0.9s infinite;
+  will-change: transform;
+}
+
+@keyframes carIdleSmooth {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(5px, -8px, 0) rotate(-0.45deg);
+  }
+}
+
+.g-car-shadow {
+  animation: carShadowSmooth 4.2s ease-in-out 0.9s infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes carShadowSmooth {
+  0%, 100% {
+    transform: scaleX(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scaleX(0.94);
+    opacity: 0.68;
+  }
+}
+
+.g-car-underglow {
+  animation: carGlowSmooth 4.2s ease-in-out 0.9s infinite;
+  will-change: opacity;
+}
+
+@keyframes carGlowSmooth {
+  0%, 100% {
+    opacity: 0.78;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.g-hl-flare {
+  animation: hlSmooth 2.8s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+@keyframes hlSmooth {
+  0% {
+    transform: translate(-50%, -50%) scale(0.92);
+    opacity: 0.78;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.08);
+    opacity: 1;
+  }
+}
+
+.g-display-title .g-title-fire {
+  filter: none;
+  text-shadow: 0 4px 18px rgba(255, 98, 0, 0.34);
+}
+
+.g-hero-supercar {
+  filter: brightness(1.09) contrast(1.09) saturate(1.26);
+  transform: translateZ(0);
+}
+
+.g-hero.is-offscreen .g-slab-scan,
+.g-hero.is-offscreen .g-live-pulse,
+.g-hero.is-offscreen .g-kicker-chev,
+.g-hero.is-offscreen .g-btn-play::before,
+.g-hero.is-offscreen .g-sl,
+.g-hero.is-offscreen .g-car-float,
+.g-hero.is-offscreen .g-car-shadow,
+.g-hero.is-offscreen .g-car-underglow,
+.g-hero.is-offscreen .g-hl-flare {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .g-slab-scan,
+  .g-live-pulse,
+  .g-kicker-chev,
+  .g-btn-play::before,
+  .g-sl,
+  .g-car-float,
+  .g-car-shadow,
+  .g-car-underglow,
+  .g-hl-flare {
+    animation: none !important;
+  }
+}
+
+body[data-page="error-403"],
+body[data-page="error-404"] {
+  background: #050811;
+  color: #e2e8f0;
+}
+
+body[data-page="error-403"] .auth-page,
+body[data-page="error-404"] .auth-page {
+  background: #050811;
+}
+
+body[data-page="error-403"] .auth-triptych::after,
+body[data-page="error-404"] .auth-triptych::after {
+  background: radial-gradient(circle at center, rgba(5, 8, 17, 0.50) 0%, rgba(5, 8, 17, 0.86) 100%);
+}
+
+body[data-page="error-403"] .season-fab .season-toggle-btn,
+body[data-page="error-404"] .season-fab .season-toggle-btn {
+  background: rgba(8, 12, 24, 0.94);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 145, 0, 0.44);
+}
+
+.error-card {
+  max-width: 520px;
+}
+
+.error-code-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 14px;
+  padding: 6px 22px;
+  border-radius: 8px;
+  font-family: var(--font-head);
+  font-size: 2.4rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+}
+
+.error-code-badge.is-403 {
+  background: rgba(255, 77, 0, 0.20);
+  border: 1.5px solid rgba(255, 115, 0, 0.65);
+  color: #ffd400;
+}
+
+.error-code-badge.is-404 {
+  background: rgba(56, 189, 248, 0.16);
+  border: 1.5px solid rgba(56, 189, 248, 0.60);
+  color: #7dd3fc;
+}
+
+.error-actions {
+  display: grid;
+  gap: 10px;
+}
+
+.error-actions-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.error-actions-row .btn {
+  flex: 1 1 130px;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid rgba(56, 189, 248, 0.36);
+  color: #f8fafc;
+}
+
+.error-actions-row .btn:hover {
+  border-color: #ffd400;
+  background: rgba(255, 77, 0, 0.22);
+  color: #ffffff;
+}
+
+.g-modes,
+.g-roster,
+.g-tactics {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 560px;
+}

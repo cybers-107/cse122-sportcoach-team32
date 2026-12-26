@@ -193,8 +193,8 @@
     const hero = document.querySelector(".g-hero");
     const mover = document.getElementById("home-car-mover");
     const plate = document.getElementById("home-car-plate");
-    const plateBack = document.getElementById("home-car-plate-back");
     if (!hero || !mover) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let rect = hero.getBoundingClientRect();
     let targetX = 0;
@@ -208,19 +208,17 @@
     }
 
     function step() {
-      curX += (targetX - curX) * 0.14;
-      curY += (targetY - curY) * 0.14;
-      mover.style.transform =
-        "perspective(1200px) translate3d(" + (-curX * 26).toFixed(2) + "px," + (-curY * 14).toFixed(2) + "px,0) rotateY(" + (curX * 9).toFixed(2) + "deg) rotateX(" + (-curY * 6).toFixed(2) + "deg)";
+      if (hero.classList.contains("is-offscreen")) {
+        rafId = null;
+        return;
+      }
+      curX += (targetX - curX) * 0.1;
+      curY += (targetY - curY) * 0.1;
+      mover.style.transform = "translate3d(" + (-curX * 16).toFixed(1) + "px," + (-curY * 8).toFixed(1) + "px,0)";
       if (plate) {
-        plate.style.transform =
-          "translate3d(" + (curX * 16).toFixed(2) + "px," + (curY * 10).toFixed(2) + "px,0) skewX(-16deg)";
+        plate.style.transform = "translate3d(" + (curX * 10).toFixed(1) + "px," + (curY * 5).toFixed(1) + "px,0) skewX(-16deg)";
       }
-      if (plateBack) {
-        plateBack.style.transform =
-          "translate3d(" + (curX * 26).toFixed(2) + "px," + (curY * 16).toFixed(2) + "px,0) skewX(-16deg)";
-      }
-      if (Math.abs(targetX - curX) > 0.0008 || Math.abs(targetY - curY) > 0.0008) {
+      if (Math.abs(targetX - curX) > 0.002 || Math.abs(targetY - curY) > 0.002) {
         rafId = window.requestAnimationFrame(step);
       } else {
         rafId = null;
@@ -228,13 +226,15 @@
     }
 
     function kick() {
-      if (!rafId) rafId = window.requestAnimationFrame(step);
+      if (!rafId && !hero.classList.contains("is-offscreen")) {
+        rafId = window.requestAnimationFrame(step);
+      }
     }
 
     hero.addEventListener("pointerenter", refreshRect);
     window.addEventListener("resize", refreshRect);
     hero.addEventListener("pointermove", function (e) {
-      if (window.innerWidth <= 960) return;
+      if (window.innerWidth <= 960 || hero.classList.contains("is-offscreen")) return;
       targetX = Math.max(-0.5, Math.min(0.5, (e.clientX - rect.left) / Math.max(1, rect.width) - 0.5));
       targetY = Math.max(-0.5, Math.min(0.5, (e.clientY - rect.top) / Math.max(1, rect.height) - 0.5));
       kick();
@@ -439,10 +439,252 @@
     renderLessonList();
   }
 
+  function initVisitorFeedbackPage() {
+    window.SportApp.renderPublicHeader("visitor-feedback");
+    const FEEDBACK_KEY = "sportcoach_sport_feedbacks";
+    const sports = window.SportAPI.getSports();
+    const defaultFeedbacks = [
+      { id: "fb_1", sportId: "badminton", author: "Lê Hoàng Nam", role: "Học sinh THPT", topic: "Video mô phỏng 3D", rating: 5, message: "10 bài Cầu lông xoay 360° và tua chậm 0.25x rất dễ nhìn góc khuỷu tay khi phông cầu và đập cầu.", date: "2026-10-14", helpful: 12 },
+      { id: "fb_2", sportId: "football", author: "Nguyễn Gia Huy", role: "Học sinh THPT", topic: "Giáo án 2 tiết / tuần", rating: 5, message: "Phân bổ Tiết 1 xem mô phỏng 3D và Tiết 2 thực hành dẫn bóng, chuyền lòng trong trên sân cực kỳ hợp lý.", date: "2026-10-13", helpful: 9 },
+      { id: "fb_3", sportId: "basketball", author: "Phạm Minh Anh", role: "Khách tham quan", topic: "Video mô phỏng 3D", rating: 4, message: "Bài ném rổ B.E.E.F và lên rổ 2 bước thể hiện quỹ đạo bóng vào bảng rổ rõ ràng, mong bổ sung thêm góc nhìn sau lưng.", date: "2026-10-12", helpful: 7 },
+      { id: "fb_4", sportId: "volleyball", author: "Cô Trần Thu Hà", role: "Giáo viên", topic: "Dụng cụ & Sơ đồ sân bãi", rating: 5, message: "Bản đồ sân 18m x 9m kèm chú thích vị trí lưới, vạch 3m giúp học sinh dễ hình dung đội hình xoay vòng 6 vị trí.", date: "2026-10-11", helpful: 11 },
+      { id: "fb_5", sportId: "athletics", author: "Đặng Quốc Khánh", role: "Học sinh THPT", topic: "Gương AI & Tự luyện tập", rating: 5, message: "Nhật ký ghi quãng chạy, số vòng và tốc độ m/s so với chuẩn khối 11 giúp mình biết rõ cần cải thiện chạy nước rút 100m.", date: "2026-10-10", helpful: 8 },
+      { id: "fb_6", sportId: "shuttlecock", author: "Bùi Thanh Trúc", role: "Phụ huynh", topic: "Giáo án 2 tiết / tuần", rating: 4, message: "Con em tự ôn kỹ thuật tâng cầu đùi và mu bàn chân ở nhà theo từng pha rất hào hứng, giao diện tối dễ nhìn.", date: "2026-10-09", helpful: 6 },
+      { id: "fb_7", sportId: "aerobics", author: "Vũ Bảo Ngọc", role: "Học sinh THPT", topic: "Đề xuất cải tiến", rating: 5, message: "Chuỗi 7 bước cơ bản từ March đến Jumping Jack chia nhịp 4/4 dễ tập theo nhóm, đề xuất thêm gợi ý nhịp BPM từng bài.", date: "2026-10-08", helpful: 10 }
+    ];
+
+    function readFeedbacks() {
+      try {
+        const raw = localStorage.getItem(FEEDBACK_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length) return parsed;
+        }
+      } catch (e) {}
+      localStorage.setItem(FEEDBACK_KEY, JSON.stringify(defaultFeedbacks));
+      return defaultFeedbacks.slice();
+    }
+
+    function saveFeedbacks(list) {
+      localStorage.setItem(FEEDBACK_KEY, JSON.stringify(list));
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    let activeSport = params.get("sport") || "all";
+    if (activeSport !== "all" && !sports.some(function (s) { return s.id === activeSport; })) {
+      activeSport = "all";
+    }
+
+    const tabsEl = document.getElementById("fb-sport-tabs");
+    const barsEl = document.getElementById("fb-rating-bars");
+    const feedEl = document.getElementById("fb-feed-list");
+    const ratingFilterEl = document.getElementById("fb-filter-rating");
+    const searchEl = document.getElementById("fb-search");
+    const sportSelEl = document.getElementById("fb-sport");
+    const authorEl = document.getElementById("fb-author");
+    const roleEl = document.getElementById("fb-role");
+    const topicEl = document.getElementById("fb-topic");
+    const msgEl = document.getElementById("fb-message");
+    const errEl = document.getElementById("fb-form-error");
+    const ratingValEl = document.getElementById("fb-rating-value");
+    const starLabelEl = document.getElementById("fb-star-label");
+    const starBtns = Array.from(document.querySelectorAll("#fb-star-picker [data-star]"));
+
+    const STAR_LABELS = {
+      1: "1 / 5 — Cần cải thiện nhiều",
+      2: "2 / 5 — Chưa hài lòng",
+      3: "3 / 5 — Bình thường",
+      4: "4 / 5 — Khá tốt",
+      5: "5 / 5 — Rất hài lòng"
+    };
+
+    if (sportSelEl) {
+      sportSelEl.innerHTML = sports.map(function (s) {
+        return '<option value="' + s.id + '">' + window.SportApp.escapeHtml(s.name) + '</option>';
+      }).join("");
+      if (activeSport !== "all") sportSelEl.value = activeSport;
+    }
+
+    const sess = window.SportApp.getSession();
+    if (sess && authorEl && !authorEl.value) {
+      authorEl.value = sess.name || "";
+      if (roleEl) {
+        roleEl.value = sess.role === "teacher" ? "Giáo viên" : (sess.role === "student" ? "Học sinh THPT" : "Khách tham quan");
+      }
+    }
+
+    function setStarPicker(val) {
+      const n = Math.max(1, Math.min(5, Number(val) || 5));
+      if (ratingValEl) ratingValEl.value = String(n);
+      if (starLabelEl) starLabelEl.textContent = STAR_LABELS[n] || STAR_LABELS[5];
+      starBtns.forEach(function (b) {
+        b.classList.toggle("active", Number(b.getAttribute("data-star")) <= n);
+      });
+    }
+
+    starBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        setStarPicker(btn.getAttribute("data-star"));
+      });
+    });
+    setStarPicker(5);
+
+    function renderAll() {
+      const all = readFeedbacks();
+      const total = all.length;
+      const avg = total
+        ? (all.reduce(function (a, b) { return a + (Number(b.rating) || 0); }, 0) / total)
+        : 0;
+      const positive = total
+        ? Math.round((all.filter(function (x) { return Number(x.rating) >= 4; }).length / total) * 100)
+        : 0;
+
+      const bySport = sports.map(function (sp) {
+        const items = all.filter(function (f) { return f.sportId === sp.id; });
+        const spAvg = items.length
+          ? items.reduce(function (a, b) { return a + (Number(b.rating) || 0); }, 0) / items.length
+          : 0;
+        return { sport: sp, count: items.length, avg: spAvg };
+      });
+      const best = bySport.slice().sort(function (a, b) {
+        return (b.avg - a.avg) || (b.count - a.count);
+      })[0];
+
+      const statTotal = document.getElementById("fb-stat-total");
+      const statAvg = document.getElementById("fb-stat-avg");
+      const statTop = document.getElementById("fb-stat-top");
+      const statPos = document.getElementById("fb-stat-positive");
+      if (statTotal) statTotal.textContent = String(total);
+      if (statAvg) statAvg.textContent = avg.toFixed(1) + " ★";
+      if (statTop) statTop.textContent = best && best.count ? best.sport.name : "--";
+      if (statPos) statPos.textContent = positive + "%";
+
+      if (tabsEl) {
+        const tabHtml = ['<button type="button" class="pill-tab ' + (activeSport === "all" ? "active" : "") + '" data-fb-sport="all">Tất cả 7 môn (' + total + ')</button>']
+          .concat(bySport.map(function (item) {
+            return '<button type="button" class="pill-tab ' + (activeSport === item.sport.id ? "active" : "") + '" data-fb-sport="' + item.sport.id + '">' + window.SportApp.escapeHtml(item.sport.name) + ' (' + item.count + ')</button>';
+          }));
+        tabsEl.innerHTML = tabHtml.join("");
+        tabsEl.querySelectorAll("[data-fb-sport]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            activeSport = btn.getAttribute("data-fb-sport");
+            if (activeSport !== "all" && sportSelEl) sportSelEl.value = activeSport;
+            renderAll();
+          });
+        });
+      }
+
+      if (barsEl) {
+        barsEl.innerHTML = bySport.map(function (item) {
+          const pct = Math.round((item.avg / 5) * 100);
+          return (
+            '<div class="fb-bar-row">' +
+            '<div class="fb-bar-name">' + window.SportApp.escapeHtml(item.sport.name) + '</div>' +
+            '<div class="fb-bar-track"><div class="fb-bar-fill" style="width:' + pct + '%;"></div></div>' +
+            '<div class="fb-bar-score">' + (item.count ? item.avg.toFixed(1) + ' ★ (' + item.count + ')' : 'Chưa có') + '</div>' +
+            '</div>'
+          );
+        }).join("");
+      }
+
+      const rFilter = ratingFilterEl ? ratingFilterEl.value : "all";
+      const kw = String(searchEl ? searchEl.value : "").trim().toLowerCase();
+      const filtered = all.filter(function (item) {
+        const matchSp = activeSport === "all" || item.sportId === activeSport;
+        const r = Number(item.rating) || 0;
+        const matchR = rFilter === "all" || (rFilter === "5" && r === 5) || (rFilter === "4" && r >= 4) || (rFilter === "3" && r <= 3);
+        const matchKw = !kw ||
+          String(item.author || "").toLowerCase().indexOf(kw) !== -1 ||
+          String(item.message || "").toLowerCase().indexOf(kw) !== -1 ||
+          String(item.topic || "").toLowerCase().indexOf(kw) !== -1;
+        return matchSp && matchR && matchKw;
+      });
+
+      if (feedEl) {
+        if (!filtered.length) {
+          feedEl.innerHTML = '<div class="empty-state">Chưa có đánh giá nào khớp bộ lọc. Hãy là người đầu tiên gửi góp ý!</div>';
+        } else {
+          feedEl.innerHTML = filtered.map(function (item) {
+            const sp = sports.find(function (s) { return s.id === item.sportId; });
+            const stars = "★".repeat(Math.max(1, Math.min(5, Number(item.rating) || 5))) + "☆".repeat(5 - Math.max(1, Math.min(5, Number(item.rating) || 5)));
+            return (
+              '<article class="fb-feed-card">' +
+              '<div class="fb-feed-head">' +
+              '<div>' +
+              '<strong>' + window.SportApp.escapeHtml(item.author) + '</strong>' +
+              '<span class="badge badge-blue" style="margin-left:8px;">' + window.SportApp.escapeHtml(item.role || "Khách tham quan") + '</span>' +
+              '</div>' +
+              '<span class="fb-stars-inline">' + stars + '</span>' +
+              '</div>' +
+              '<div class="fb-feed-tags">' +
+              '<span class="badge badge-brand">' + window.SportApp.escapeHtml(sp ? sp.name : item.sportId) + '</span>' +
+              '<span class="badge badge-orange">' + window.SportApp.escapeHtml(item.topic || "Góp ý chung") + '</span>' +
+              '<span class="text-sm text-muted">' + window.SportApp.escapeHtml(item.date || "") + '</span>' +
+              '</div>' +
+              '<p class="fb-feed-msg">' + window.SportApp.escapeHtml(item.message) + '</p>' +
+              '<div class="fb-feed-foot">' +
+              '<button type="button" class="btn btn-outline btn-sm" data-fb-helpful="' + item.id + '">Hữu ích (' + (Number(item.helpful) || 0) + ')</button>' +
+              '</div>' +
+              '</article>'
+            );
+          }).join("");
+
+          feedEl.querySelectorAll("[data-fb-helpful]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              const id = btn.getAttribute("data-fb-helpful");
+              const list = readFeedbacks();
+              const target = list.find(function (x) { return x.id === id; });
+              if (!target) return;
+              target.helpful = (Number(target.helpful) || 0) + 1;
+              saveFeedbacks(list);
+              renderAll();
+            });
+          });
+        }
+      }
+    }
+
+    const form = document.getElementById("fb-form");
+    if (form) {
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (errEl) errEl.textContent = "";
+        const author = String(authorEl ? authorEl.value : "").trim();
+        const message = String(msgEl ? msgEl.value : "").trim();
+        if (!author || message.length < 8) {
+          if (errEl) errEl.textContent = "Vui lòng nhập họ tên và nội dung góp ý tối thiểu 8 ký tự.";
+          return;
+        }
+        const list = readFeedbacks();
+        list.unshift({
+          id: window.SportAPI.uid("fb"),
+          sportId: sportSelEl ? sportSelEl.value : "badminton",
+          author: author,
+          role: roleEl ? roleEl.value : "Khách tham quan",
+          topic: topicEl ? topicEl.value : "Đề xuất cải tiến",
+          rating: Number(ratingValEl ? ratingValEl.value : 5) || 5,
+          message: message,
+          date: window.SportAPI.todayStr(),
+          helpful: 1
+        });
+        saveFeedbacks(list);
+        if (msgEl) msgEl.value = "";
+        setStarPicker(5);
+        window.SportApp.toast("Cảm ơn bạn! Đánh giá & góp ý đã được ghi nhận công khai.");
+        renderAll();
+      });
+    }
+
+    if (ratingFilterEl) ratingFilterEl.addEventListener("change", renderAll);
+    if (searchEl) searchEl.addEventListener("input", renderAll);
+    renderAll();
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     const page = document.body.getAttribute("data-page");
     if (page === "home") initHomePage();
     if (page === "visitor-sports") initVisitorSportsPage();
     if (page === "visitor-moves") initVisitorMovesPage();
+    if (page === "visitor-feedback") initVisitorFeedbackPage();
   });
 })();

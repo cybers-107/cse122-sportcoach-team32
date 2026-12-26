@@ -2089,6 +2089,10 @@
     this.focusX = 0.7;
     this.focusZ = 0;
     this.lastImpactIdx = -1;
+    this.inView = true;
+    this.needsRender = true;
+    this.lastRenderTs = 0;
+    this.lastHudKey = "";
     this.view = Object.assign({}, CAMS.side);
     this.viewGoal = Object.assign({}, CAMS.side);
     this.size = { w: 640, h: 360 };
@@ -2166,17 +2170,13 @@
     this.timeline = this.container.querySelector(".mp-timeline");
 
     this.playBtn.addEventListener("click", function () {
-      self.playing = !self.playing;
-      self.playBtn.textContent = self.playing ? "Tạm dừng" : "Phát tiếp";
-      self.playBtn.classList.toggle("active", self.playing);
+      self.setPlaying(!self.playing);
     });
 
     this.container.querySelector(".mp-replay-btn").addEventListener("click", function () {
       self.progress = 0;
       self.trail = [];
-      self.playing = true;
-      self.playBtn.textContent = "Tạm dừng";
-      self.playBtn.classList.add("active");
+      self.setPlaying(true);
     });
 
     this.container.querySelectorAll(".mp-speed-btn").forEach(function (btn) {
@@ -2198,6 +2198,7 @@
       self.showAngles = !self.showAngles;
       self.angleBtn.textContent = self.showAngles ? "Góc khớp 3D (°): Bật" : "Góc khớp 3D (°): Tắt";
       self.angleBtn.classList.toggle("active", self.showAngles);
+      self.needsRender = true;
     });
 
     this.subsBtn.addEventListener("click", function () {
@@ -2211,7 +2212,17 @@
       const rect = self.timeline.getBoundingClientRect();
       self.progress = clamp((ev.clientX - rect.left) / Math.max(1, rect.width), 0, 0.999);
       self.trail = [];
+      self.needsRender = true;
     });
+  };
+
+  MotionPlayer.prototype.setPlaying = function (flag) {
+    this.playing = Boolean(flag);
+    this.needsRender = true;
+    if (this.playBtn) {
+      this.playBtn.textContent = this.playing ? "Tạm dừng" : "Phát tiếp";
+      this.playBtn.classList.toggle("active", this.playing);
+    }
   };
 
   MotionPlayer.prototype.showFallback = function (title, text) {
@@ -2226,7 +2237,7 @@
       return;
     }
     try {
-      this.renderer = new THREE.WebGLRenderer({ antialias: true });
+      this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
     } catch (e) {
       this.renderer = null;
       this.showFallback("Trình duyệt chưa hỗ trợ WebGL", "Hãy bật tăng tốc phần cứng hoặc dùng trình duyệt Chrome, Edge, Firefox bản mới để xem mô phỏng 3D.");
@@ -2235,9 +2246,9 @@
 
     const self = this;
     const r = this.renderer;
-    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
     r.shadowMap.enabled = true;
-    r.shadowMap.type = THREE.PCFSoftShadowMap;
+    r.shadowMap.type = THREE.BasicShadowMap;
     this.host.appendChild(r.domElement);
 
     this.tmp = {
@@ -2258,7 +2269,7 @@
     this.sun = new THREE.DirectionalLight("#ffffff", 0.85);
     this.sun.position.set(4, 10, 6);
     this.sun.castShadow = true;
-    this.sun.shadow.mapSize.set(1024, 1024);
+    this.sun.shadow.mapSize.set(512, 512);
     this.sun.shadow.camera.left = -9;
     this.sun.shadow.camera.right = 9;
     this.sun.shadow.camera.top = 9;
@@ -2349,6 +2360,15 @@
       new ResizeObserver(function () { self.handleResize(); }).observe(this.stage);
     } else {
       window.addEventListener("resize", function () { self.handleResize(); });
+    }
+    if ("IntersectionObserver" in window && this.stage) {
+      this.viewObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          self.inView = entry.isIntersecting;
+          if (self.inView) self.needsRender = true;
+        });
+      }, { threshold: 0.02 });
+      this.viewObserver.observe(this.stage);
     }
     this.applySport(this.sportId);
   };
@@ -2564,7 +2584,7 @@
 
     if (this.ground.material.map) this.ground.material.map.dispose();
     const tex = makeCourtTexture(this.sportId, th);
-    tex.anisotropy = this.renderer.capabilities.getMaxAnisotropy();
+    tex.anisotropy = Math.min(4, this.renderer.capabilities.getMaxAnisotropy());
     this.ground.material.map = tex;
     this.ground.material.needsUpdate = true;
 
@@ -2614,6 +2634,7 @@
     this.impactFired = false;
     this.lastImpactIdx = -1;
     this.lastPhase = -1;
+    this.needsRender = true;
   };
 
   MotionPlayer.prototype.rebuildMotionProps = function (m) {
@@ -2633,6 +2654,7 @@
     this.limbTrail = [];
     this.impactFired = idx > 1;
     this.lastImpactIdx = -1;
+    this.needsRender = true;
   };
 
   MotionPlayer.prototype.onPhaseChange = function (fn) {
@@ -2642,6 +2664,7 @@
   MotionPlayer.prototype.setCamera = function (name) {
     const preset = CAMS[name] || CAMS.side;
     this.viewGoal = Object.assign({}, preset);
+    this.needsRender = true;
     this.container.querySelectorAll(".mp-cam-btn").forEach(function (b) {
       b.classList.toggle("active", b.getAttribute("data-cam") === name);
     });
@@ -2669,6 +2692,7 @@
       ly = e.clientY;
       self.viewGoal.theta -= dx * 0.009;
       self.viewGoal.phi = clamp(self.viewGoal.phi - dy * 0.006, 0.28, 1.52);
+      self.needsRender = true;
       self.container.querySelectorAll(".mp-cam-btn").forEach(function (b) { b.classList.remove("active"); });
     });
     const end = function () {
@@ -2681,6 +2705,7 @@
     el.addEventListener("wheel", function (e) {
       e.preventDefault();
       self.viewGoal.radius = clamp(self.viewGoal.radius + e.deltaY * 0.006, 2.6, 15);
+      self.needsRender = true;
     }, { passive: false });
   };
 
@@ -2692,6 +2717,7 @@
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
+    this.needsRender = true;
   };
 
   MotionPlayer.prototype.getPhaseInfo = function (t) {
@@ -2747,11 +2773,16 @@
     const dur = m.duration || DURATION;
     const sec = t * dur;
     const fmt = function (v) { return (v < 10 ? "0" : "") + v.toFixed(1); };
-    this.phaseBadge.textContent = phase.name;
-    this.timeBadge.textContent = "00:" + fmt(sec) + " / 00:" + fmt(dur) + " • " + this.speed + "x";
-    this.subTag.textContent = "PHA " + (phase.idx + 1);
-    this.subText.textContent = phase.subtitle;
-    this.playhead.style.left = (t * 100).toFixed(2) + "%";
+    const timeText = "00:" + fmt(sec) + " / 00:" + fmt(dur) + " • " + this.speed + "x";
+    const hudKey = phase.idx + "|" + timeText + "|" + phase.subtitle;
+    if (hudKey !== this.lastHudKey) {
+      this.lastHudKey = hudKey;
+      this.phaseBadge.textContent = phase.name;
+      this.timeBadge.textContent = timeText;
+      this.subTag.textContent = "PHA " + (phase.idx + 1);
+      this.subText.textContent = phase.subtitle;
+    }
+    this.playhead.style.left = (t * 100).toFixed(1) + "%";
     if (phase.idx !== this.lastPhase) {
       this.lastPhase = phase.idx;
       this.phaseListeners.forEach(function (fn) { fn(phase.idx); });
@@ -2907,6 +2938,15 @@
   MotionPlayer.prototype.startLoop = function () {
     const self = this;
     const step = function (ts) {
+      if (document.hidden || !self.inView) {
+        self.lastTs = null;
+        self.rafId = window.requestAnimationFrame(step);
+        return;
+      }
+      if (self.lastRenderTs && (ts - self.lastRenderTs) < 26 && !self.isUserDragging && !self.needsRender) {
+        self.rafId = window.requestAnimationFrame(step);
+        return;
+      }
       if (self.lastTs == null) self.lastTs = ts;
       const dt = Math.min(0.08, (ts - self.lastTs) / 1000);
       self.lastTs = ts;
@@ -2922,8 +2962,17 @@
           self.impactFired = false;
           self.lastImpactIdx = -1;
         }
+        self.needsRender = true;
       }
-      self.renderFrame(ts);
+      const camMoving = self.isUserDragging ||
+        Math.abs(self.view.theta - self.viewGoal.theta) > 0.002 ||
+        Math.abs(self.view.phi - self.viewGoal.phi) > 0.002 ||
+        Math.abs(self.view.radius - self.viewGoal.radius) > 0.015;
+      if (self.needsRender || camMoving) {
+        self.needsRender = false;
+        self.lastRenderTs = ts;
+        self.renderFrame(ts);
+      }
       self.rafId = window.requestAnimationFrame(step);
     };
     this.rafId = window.requestAnimationFrame(step);
@@ -2931,6 +2980,7 @@
 
   MotionPlayer.prototype.destroy = function () {
     if (this.rafId) window.cancelAnimationFrame(this.rafId);
+    if (this.viewObserver) this.viewObserver.disconnect();
   };
 
   const BADMINTON_CURRICULUM_FLAG = "sportcoach_badminton_10_v1";
@@ -3235,7 +3285,9 @@
       });
     }
     try {
-      if (localStorage.getItem(BADMINTON_CURRICULUM_FLAG) === "1") return;
+      const has10Ls = api.getLessonsBySport("badminton").length >= 10;
+      const has10Lp = api.getLessonPlans().filter(function (p) { return p.sportId === "badminton"; }).length >= 10;
+      if (localStorage.getItem(BADMINTON_CURRICULUM_FLAG) === "1" && has10Ls && has10Lp) return;
       const oldIds = BADMINTON_LESSONS_10.map(function (l) { return l.id; });
       const existingLessons = api.getLessons().filter(function (l) {
         return oldIds.indexOf(l.id) === -1;
@@ -3555,7 +3607,9 @@
       });
     }
     try {
-      if (localStorage.getItem(FOOTBALL_CURRICULUM_FLAG) === "1") return;
+      const has10Ls = api.getLessonsBySport("football").length >= 10;
+      const has10Lp = api.getLessonPlans().filter(function (p) { return p.sportId === "football"; }).length >= 10;
+      if (localStorage.getItem(FOOTBALL_CURRICULUM_FLAG) === "1" && has10Ls && has10Lp) return;
       const oldIds = FOOTBALL_LESSONS_10.map(function (l) { return l.id; });
       const existingLessons = api.getLessons().filter(function (l) {
         return oldIds.indexOf(l.id) === -1;
@@ -3879,7 +3933,9 @@
       });
     }
     try {
-      if (localStorage.getItem(BASKETBALL_CURRICULUM_FLAG) === "1") return;
+      const has10Ls = api.getLessonsBySport("basketball").length >= 10;
+      const has10Lp = api.getLessonPlans().filter(function (p) { return p.sportId === "basketball"; }).length >= 10;
+      if (localStorage.getItem(BASKETBALL_CURRICULUM_FLAG) === "1" && has10Ls && has10Lp) return;
       const oldIds = BASKETBALL_LESSONS_10.map(function (l) { return l.id; });
       const existingLessons = api.getLessons().filter(function (l) {
         return oldIds.indexOf(l.id) === -1;
@@ -3964,7 +4020,9 @@
       });
     }
     try {
-      if (localStorage.getItem(cfg.flag) === "1") return;
+      const has10Ls = api.getLessonsBySport(cfg.sportId).length >= 10;
+      const has10Lp = api.getLessonPlans().filter(function (p) { return p.sportId === cfg.sportId; }).length >= 10;
+      if (localStorage.getItem(cfg.flag) === "1" && has10Ls && has10Lp) return;
       const oldLs = pack.lessons.map(function (l) { return l.id; });
       const keepLs = api.getLessons().filter(function (l) { return oldLs.indexOf(l.id) === -1; });
       const beforeLs = keepLs.filter(function (l) { return cfg.before.indexOf(l.sportId) !== -1; });
@@ -4474,15 +4532,20 @@
     ]
   };
 
-  syncBadmintonCurriculum();
-  syncFootballCurriculum();
-  syncBasketballCurriculum();
-  syncSportPack(VOLLEYBALL_PACK_CFG);
-  syncSportPack(ATHLETICS_PACK_CFG);
-  syncSportPack(SHUTTLECOCK_PACK_CFG);
-  syncSportPack(AEROBICS_PACK_CFG);
+  function syncAllCurricula() {
+    syncBadmintonCurriculum();
+    syncFootballCurriculum();
+    syncBasketballCurriculum();
+    syncSportPack(VOLLEYBALL_PACK_CFG);
+    syncSportPack(ATHLETICS_PACK_CFG);
+    syncSportPack(SHUTTLECOCK_PACK_CFG);
+    syncSportPack(AEROBICS_PACK_CFG);
+  }
+
+  syncAllCurricula();
 
   MotionPlayer.MOTION_KEYS = Object.keys(MOTIONS);
+  MotionPlayer.syncAllCurricula = syncAllCurricula;
   MotionPlayer.syncBadmintonCurriculum = syncBadmintonCurriculum;
   MotionPlayer.syncFootballCurriculum = syncFootballCurriculum;
   MotionPlayer.syncBasketballCurriculum = syncBasketballCurriculum;

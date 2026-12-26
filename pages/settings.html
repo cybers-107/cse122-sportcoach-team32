@@ -9,8 +9,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lexend:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/teacher.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <script>try{if(JSON.parse(localStorage.getItem("sportcoach_session")||"{}").role==="admin"){document.documentElement.classList.add("is-admin-boot");}}catch(e){}</script>
 </head>
-<body data-page="settings">
+<body data-page="settings"><script>if(document.documentElement.classList.contains("is-admin-boot"))document.body.setAttribute("data-role","admin");</script>
   <div class="app-shell">
     <aside class="sidebar" id="app-sidebar"></aside>
     <div class="app-main">
@@ -57,7 +60,7 @@
 
           <div class="card">
             <h2 class="card-title mb-16">Dữ liệu đồng bộ cục bộ (localStorage)</h2>
-            <p class="text-sm text-muted">Toàn bộ tài khoản, 7 môn GDTC chuẩn 2 tiết / tuần, 14 bài mô phỏng 3D Three.js, giáo án tuần, điểm tập luyện và bản đồ sân bãi SVG được lưu giữ tức thì trên trình duyệt.</p>
+            <p class="text-sm text-muted">Toàn bộ tài khoản, 7 môn GDTC chuẩn 2 tiết / tuần, 70 bài mô phỏng 3D Three.js, giáo án tuần, điểm tập luyện và bản đồ sân bãi SVG được lưu giữ tức thì trên trình duyệt.</p>
             <div class="mistake-box mt-16">
               Nhấn nút bên dưới để khôi phục dữ liệu mẫu mặc định (7 môn chuẩn 2 tiết / tuần, 3 tài khoản cố định mật khẩu 123 và chủ đề Mùa Xuân).
             </div>
@@ -70,5 +73,7 @@
 
   <script src="../js/api.js"></script>
   <script src="../js/main.js"></script>
+  <script src="../js/modules/teacher.js"></script>
+  <script src="../js/modules/admin.js"></script>
 </body>
 </html>
