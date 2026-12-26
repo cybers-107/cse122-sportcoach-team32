@@ -58,6 +58,10 @@
         errorEl.textContent = "Vui lòng nhập đầy đủ họ tên, email và mật khẩu.";
         return;
       }
+      if (password.trim().length < 8 || password.length < 8) {
+        errorEl.textContent = "Mật khẩu đăng ký phải có tối thiểu 8 ký tự.";
+        return;
+      }
       if (window.SportAPI.findUserByEmail(email)) {
         errorEl.textContent = "Email này đã được đăng ký trong hệ thống.";
         return;
@@ -90,18 +94,26 @@
       errorEl.textContent = "";
       successEl.textContent = "";
       const email = document.getElementById("forgot-email").value.trim();
-      const newPass = document.getElementById("forgot-new-password").value.trim();
+      const newPass = document.getElementById("forgot-new-password").value;
       const user = window.SportAPI.findUserByEmail(email);
 
       if (!user) {
         errorEl.textContent = "Không có tài khoản như vậy";
         return;
       }
-      if (newPass.length < 3) {
-        errorEl.textContent = "Mật khẩu mới cần tối thiểu 3 ký tự.";
+      if (String(newPass) === String(user.password)) {
+        errorEl.textContent = "Mật khẩu mới không được trùng với mật khẩu hiện tại.";
         return;
       }
-      window.SportAPI.updateUser(user.id, { password: newPass });
+      if (newPass.trim().length < 8 || newPass.length < 8) {
+        errorEl.textContent = "Mật khẩu mới phải có tối thiểu 8 ký tự.";
+        return;
+      }
+      const updated = window.SportAPI.updateUser(user.id, { password: newPass });
+      const curSess = window.SportApp.getSession();
+      if (updated && curSess && curSess.id === user.id) {
+        window.SportApp.setSession(updated);
+      }
       successEl.textContent = "Đã đặt lại mật khẩu thành công cho " + user.email + ". Bạn có thể đăng nhập ngay.";
       form.reset();
     });

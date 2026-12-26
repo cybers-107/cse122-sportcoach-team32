@@ -1066,8 +1066,8 @@
   }
 
   function initProfilePage() {
-    const user = requireAuth(["student", "teacher", "admin"]);
-    if (!user) return;
+    let activeUser = requireAuth(["student", "teacher", "admin"]);
+    if (!activeUser) return;
     renderShell("profile", "Hồ sơ cá nhân");
 
     const nameInput = document.getElementById("profile-name");
@@ -1079,26 +1079,27 @@
     const avatarBig = document.getElementById("profile-avatar");
     const headingName = document.getElementById("profile-heading-name");
 
-    if (avatarBig) avatarBig.textContent = getInitials(user.name);
-    if (headingName) headingName.textContent = user.name;
-    if (roleBadge) roleBadge.textContent = ROLE_LABELS[user.role] || user.role;
-    if (nameInput) nameInput.value = user.name || "";
-    if (emailInput) emailInput.value = user.email || "";
-    if (phoneInput) phoneInput.value = user.phone || "";
-    if (classInput) classInput.value = user.className || "";
-    if (deptInput) deptInput.value = user.department || "";
+    if (avatarBig) avatarBig.textContent = getInitials(activeUser.name);
+    if (headingName) headingName.textContent = activeUser.name;
+    if (roleBadge) roleBadge.textContent = ROLE_LABELS[activeUser.role] || activeUser.role;
+    if (nameInput) nameInput.value = activeUser.name || "";
+    if (emailInput) emailInput.value = activeUser.email || "";
+    if (phoneInput) phoneInput.value = activeUser.phone || "";
+    if (classInput) classInput.value = activeUser.className || "";
+    if (deptInput) deptInput.value = activeUser.department || "";
 
     const infoForm = document.getElementById("profile-info-form");
     if (infoForm) {
       infoForm.addEventListener("submit", function (e) {
         e.preventDefault();
-        const updated = window.SportAPI.updateUser(user.id, {
-          name: nameInput.value.trim() || user.name,
+        const updated = window.SportAPI.updateUser(activeUser.id, {
+          name: nameInput.value.trim() || activeUser.name,
           phone: phoneInput.value.trim(),
           className: classInput.value.trim(),
           department: deptInput.value.trim()
         });
         if (updated) {
+          activeUser = updated;
           setSession(updated);
           if (headingName) headingName.textContent = updated.name;
           if (avatarBig) avatarBig.textContent = getInitials(updated.name);
@@ -1117,20 +1118,34 @@
         const confirmPw = document.getElementById("confirm-password").value;
         const errEl = document.getElementById("pass-error");
         errEl.textContent = "";
-        if (oldPw !== user.password) {
+
+        const latestUser = window.SportAPI.getUsers().find(function (u) {
+          return u.id === activeUser.id;
+        }) || getSession() || activeUser;
+
+        if (!oldPw || !newPw || !confirmPw) {
+          errEl.textContent = "Vui lòng nhập đầy đủ mật khẩu hiện tại và mật khẩu mới.";
+          return;
+        }
+        if (String(oldPw) !== String(latestUser.password)) {
           errEl.textContent = "Mật khẩu hiện tại chưa đúng.";
           return;
         }
-        if (newPw.length < 3) {
-          errEl.textContent = "Mật khẩu mới cần tối thiểu 3 ký tự.";
+        if (String(newPw) === String(latestUser.password)) {
+          errEl.textContent = "Mật khẩu mới không được trùng với mật khẩu hiện tại.";
+          return;
+        }
+        if (newPw.trim().length < 8 || newPw.length < 8) {
+          errEl.textContent = "Mật khẩu mới phải có tối thiểu 8 ký tự.";
           return;
         }
         if (newPw !== confirmPw) {
           errEl.textContent = "Xác nhận mật khẩu mới không khớp.";
           return;
         }
-        const updated = window.SportAPI.updateUser(user.id, { password: newPw });
+        const updated = window.SportAPI.updateUser(latestUser.id, { password: newPw });
         if (updated) {
+          activeUser = updated;
           setSession(updated);
           passForm.reset();
           toast("Đã đổi mật khẩu thành công.");

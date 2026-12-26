@@ -62,19 +62,19 @@
 
           <div class="card">
             <h3 class="card-title mb-16">Đổi mật khẩu</h3>
-            <form id="profile-pass-form">
+            <form id="profile-pass-form" novalidate>
               <div class="form-group">
                 <label class="form-label" for="old-password">Mật khẩu hiện tại</label>
-                <input type="password" id="old-password" class="form-control" required>
+                <input type="password" id="old-password" class="form-control" placeholder="Nhập mật khẩu hiện tại" required>
               </div>
               <div class="form-group">
                 <label class="form-label" for="new-password">Mật khẩu mới</label>
-                <input type="password" id="new-password" class="form-control" required>
+                <input type="password" id="new-password" class="form-control" placeholder="Tối thiểu 8 ký tự, khác mật khẩu cũ" minlength="8" required>
               </div>
               <div class="form-group">
                 <label class="form-label" for="confirm-password">Nhập lại mật khẩu mới</label>
-                <input type="password" id="confirm-password" class="form-control" required>
-                <div class="form-error" id="pass-error"></div>
+                <input type="password" id="confirm-password" class="form-control" placeholder="Nhập lại mật khẩu mới" minlength="8" required>
+                <div class="form-error" id="pass-error" role="alert"></div>
               </div>
               <button type="submit" class="btn btn-accent">Cập nhật mật khẩu</button>
             </form>
