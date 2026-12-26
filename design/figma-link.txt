@@ -1,0 +1,23 @@
+# Liên kết Bản Thiết kế UI/UX Canva — SportCoach (Nhóm 32 — CSE122)
+
+1. Bản Thiết kế UI/UX, Wireframe & Mockup chính thức trên Canva (9 trang Artboard 1920×1080 — đủ 8/8 hạng mục Mục 19):
+   - Link xem (View — dùng để nộp bài & chia sẻ): https://www.canva.com/d/F4QrVcGQTY4vr8Y
+   - Link chỉnh sửa (Edit): https://www.canva.com/d/RIxSABnEToOP2_e
+   - Link rút gọn: https://canva.link/x3i5h2eu1gks5xj
+   - Design ID: DAHey-jAssw
+
+2. Cấu trúc 9 trang trong Bản Thiết kế UI/UX (đồng bộ 9 file PNG độ nét cao trong design/mockups/):
+   - Trang 01 — Bìa Hồ sơ Thiết kế UI/UX & Mockup SportCoach với 3 phân hệ thực tế & mục lục 8 trang (00-cover.png)
+   - Trang 02 — Artboard 01: Sơ đồ 27 màn hình (Sitemap) & Luồng người dùng 7 bước (01-sitemap-userflow.png)
+   - Trang 03 — Artboard 02: Wireframe Lo-Fi (Home, Login, App Shell), Bảng màu 3 phân hệ & 7 Trạng thái UI Mục 19 (02-wireframe-design-system.png)
+   - Trang 04 — Artboard 03: Mockup Desktop Dùng chung & Khách tham quan — Home, Login, Feedback 7 môn, 403 (03-mockup-common-visitor.png)
+   - Trang 05 — Artboard 04: Mockup Desktop Phần 1 — Phân hệ Học sinh SV1 Nguyễn Viết Thạch, sân khấu 3D & Gương AI (04-mockup-sv1-student.png)
+   - Trang 06 — Artboard 05: Mockup Desktop Phần 2 — Phân hệ Giáo viên SV2 Lê Thành Đạt (05-mockup-sv2-teacher.png)
+   - Trang 07 — Artboard 06: Mockup Desktop Phần 3 — Phân hệ Quản trị SV3 Phạm Quang Phát (06-mockup-sv3-admin.png)
+   - Trang 08 — Artboard 07: Bản Thiết kế Responsive Tablet (768px) & Mobile (390px) trong khung thiết bị thật (07-mockup-responsive.png)
+   - Trang 09 — Artboard 08: Bảng Kiểm kê 27 Màn hình (Mục 19), Đối chiếu 3 tệp, Kho dữ liệu db.json & Bàn giao Nhóm 32 (08-spec-handoff.png)
+
+3. Tài liệu bổ trợ — Slide thuyết trình tóm tắt trên Canva (10 trang):
+   - Link xem: https://www.canva.com/d/ayXhwW2riBaf65I
+   - Link chỉnh sửa: https://www.canva.com/d/Frg4d2lTBis6JEe
+   - Design ID: DAHeyr8EAps
