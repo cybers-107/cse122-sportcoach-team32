@@ -168,6 +168,48 @@
 }
 
 
+@media (max-width: 1260px) {
+  body[data-page="home"] .public-header .container.public-header-inner {
+    padding-left: 16px;
+  }
+
+  body[data-page="home"] .public-nav {
+    margin-left: 14px;
+  }
+
+  body[data-page="home"] .public-nav a {
+    padding: 0 12px;
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+
+  body[data-page="home"] .public-actions .btn {
+    padding: 0 16px;
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+
+  .g-hero-left {
+    padding: 24px 24px 20px;
+  }
+
+  .g-display-title {
+    font-size: clamp(2.85rem, 4.8vw, 4.3rem);
+  }
+
+  .g-title-rule {
+    margin: 14px 0 18px;
+  }
+
+  .g-hud-bar {
+    height: auto;
+  }
+
+  .g-hud-cell {
+    padding: 12px 18px;
+  }
+}
+
 @media (max-width: 1180px) {
   .g-mosaic-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -193,41 +235,46 @@
 @media (max-width: 960px) {
   .g-hero {
     min-height: auto;
+    background: #070b14;
   }
 
   .g-hero-blade-volt,
   .g-hero-blade-orange,
   .g-hero-slab-black,
   .g-hero-wedge-blue,
-  .g-hero-wedge-volt {
-    display: none;
+  .g-hero-wedge-volt,
+  .g-slab-scan,
+  .g-hero-bg-word,
+  .g-hero-bg-num {
+    display: none !important;
   }
 
   .g-hero-stage {
     grid-template-columns: 1fr;
     min-height: auto;
+    background: radial-gradient(ellipse at 50% 62%, rgba(255, 92, 0, 0.22) 0%, rgba(12, 18, 34, 0.96) 56%, #070b14 100%);
   }
 
   .g-hero-left {
-    background: #0a0d14;
-    border-bottom: 8px solid #ff4d00;
-    padding: 36px 22px;
+    background: transparent;
+    border-bottom: none;
+    padding: 28px 20px 12px;
   }
 
   .g-hero-right {
-    background: #ffffff;
-    padding: 28px 18px 34px;
+    background: transparent;
+    padding: 6px 14px 26px;
     overflow: hidden;
   }
 
   .g-car-stage {
-    min-height: 290px;
+    min-height: 220px;
   }
 
   .g-car-mover {
     margin-left: 0;
     width: 100%;
-    max-width: 640px;
+    max-width: 560px;
   }
 
   .g-hero-supercar {
@@ -235,19 +282,27 @@
   }
 
   .g-car-plate {
-    width: 78%;
-    height: 66%;
-    right: 11%;
-    top: 14%;
+    width: 82%;
+    height: 64%;
+    right: 9%;
+    top: 16%;
+    border-radius: 14px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+  }
+
+  .g-car-plate-back {
+    border-radius: 14px;
+    opacity: 0.72;
   }
 
   .g-hud-bar {
     height: auto;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
+    border-top: 2px solid rgba(255, 115, 0, 0.45);
   }
 
   .g-hud-cell {
-    padding: 16px 20px;
+    padding: 14px 16px;
     border-bottom: 1px solid #222a3b;
   }
 
@@ -259,8 +314,8 @@
   .g-mode-slab {
     border-right: none;
     border-bottom: 3px solid #0a0d14;
-    min-height: 240px;
-    padding: 34px 24px;
+    min-height: 205px;
+    padding: 26px 20px;
   }
 
   .g-tactics-right {
@@ -553,34 +608,167 @@
     font-size: 0.76rem;
   }
 
+  body[data-page="home"] .public-header .public-nav {
+    justify-content: space-between;
+    padding: 0 4px;
+  }
+
+  body[data-page="home"] .public-header .public-nav a {
+    height: 36px;
+    padding: 0 6px;
+    font-size: 0.62rem;
+    letter-spacing: 0.01em;
+  }
+
   .g-hero-left {
-    padding: 22px 16px 24px !important;
+    padding: 20px 16px 10px !important;
   }
 
   .g-display-title {
-    font-size: 2.55rem !important;
-    line-height: 0.98;
+    font-size: 2.38rem !important;
+    line-height: 0.96;
+  }
+
+  .g-title-rule {
+    margin: 14px 0 18px !important;
   }
 
   .g-action-row {
-    flex-direction: column !important;
-    align-items: stretch !important;
+    display: grid !important;
+    grid-template-columns: 1fr !important;
     gap: 10px !important;
     width: 100%;
   }
 
   .g-action-row .g-btn {
     width: 100%;
+    min-height: 46px;
+    padding: 11px 16px !important;
+    font-size: 0.84rem !important;
+    border-radius: 10px !important;
+    clip-path: none !important;
     justify-content: center;
     text-align: center;
   }
 
+  .g-action-row .g-btn-line {
+    background: rgba(15, 23, 42, 0.84) !important;
+    border: 1.5px solid rgba(255, 212, 0, 0.42) !important;
+    color: #f8fafc !important;
+  }
+
   .g-hero-right {
-    padding: 16px 12px 24px !important;
+    padding: 4px 12px 22px !important;
   }
 
   .g-car-stage {
-    min-height: 205px !important;
+    min-height: 190px !important;
+  }
+
+  .g-hud-bar {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  .g-hud-cell {
+    padding: 12px 12px !important;
+  }
+
+  .g-hud-cell strong {
+    font-size: 1.05rem !important;
+  }
+
+  .g-hud-cell span {
+    font-size: 0.62rem !important;
+  }
+
+  .g-mode-slab {
+    min-height: 180px !important;
+    padding: 20px 16px !important;
+  }
+
+  .g-mode-slab h2 {
+    font-size: 1.48rem !important;
+  }
+
+  .g-mode-slab p {
+    font-size: 0.84rem !important;
+    margin-bottom: 14px !important;
+  }
+
+  .g-mode-num {
+    font-size: 4.2rem !important;
+    right: 16px !important;
+  }
+
+  .g-roster-bar {
+    padding: 18px 14px !important;
+    gap: 12px !important;
+  }
+
+  .g-roster-bar h2,
+  .g-tactics-head h2 {
+    font-size: 1.38rem !important;
+  }
+
+  .g-tactics-left {
+    padding: 20px 14px !important;
+  }
+
+  .g-court-tabs {
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .g-court-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .g-court-stage,
+  .g-court-frame {
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .g-court-frame .court-svg {
+    width: 100% !important;
+    height: auto !important;
+    display: block;
+  }
+
+  .g-tac-block {
+    padding: 18px 14px !important;
+  }
+
+  .g-tac-actions {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    width: 100% !important;
+  }
+
+  .g-tac-cta {
+    padding: 14px 10px !important;
+    font-size: 0.74rem !important;
+  }
+
+  .g-footer {
+    padding: 22px 16px !important;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+  }
+
+  .g-footer-nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 16px !important;
+  }
+
+  .g-footer-nav a {
+    white-space: nowrap;
   }
 
   body[data-role] .topbar {
@@ -653,13 +841,6 @@
   .motion-stage-3d,
   .tc-mv-3d-wide {
     min-height: 280px !important;
-  }
-
-  body[data-page="home"] .public-header .public-nav a {
-    height: 36px;
-    padding: 0 9px;
-    font-size: 0.65rem;
-    letter-spacing: 0.02em;
   }
 
   body:not([data-page="home"]) .public-header .season-toggle-btn {
